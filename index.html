@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="คู่มือครีเอเตอร์ Rubii — สร้างผลงานให้คนอยากติดตาม พร้อมรู้กติกาและสิทธิประโยชน์แบบเข้าใจง่าย" />
+    <title>Rubii Creator Guide</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+    <div class="ambient-decor" aria-hidden="true">
+      <span class="ambient-dot ambient-dot-one"></span>
+      <span class="ambient-dot ambient-dot-two"></span>
+      <span class="ambient-spark ambient-spark-one">✦</span>
+      <span class="ambient-spark ambient-spark-two">✧</span>
+    </div>
+    <div class="site-shell">
+      <header class="site-header" data-header>
+        <a class="brand" href="#top" aria-label="Rubii Creator Guide หน้าแรก">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>
+            <strong>Rubii</strong>
+            <small>Creator Guide</small>
+          </span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+          <span class="sr-only">เปิดเมนู</span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+          <a href="#levels">ระดับผู้สร้าง</a>
+          <a href="#rules">กติกาคอนเทนต์</a>
+          <a href="#workflow">แนวทางเริ่มต้น</a>
+          <a href="#faq">คำถามที่พบบ่อย</a>
+          <a class="nav-cta" href="https://rubii.gitbook.io" target="_blank" rel="noreferrer">ไปที่ Rubii <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title" data-hero>
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> คู่มือสำหรับ Creator รุ่นใหม่</p>
+            <h1 id="hero-title">สร้างคาแรกเตอร์ของคุณ<br /><em>ให้คนอยากติดตาม</em></h1>
+            <p class="hero-lede">
+              ทำความรู้จักระบบระดับผู้สร้าง สิทธิประโยชน์ และกติกาคอนเทนต์ของ Rubii
+              ในหน้าเดียว แล้วเปลี่ยนผลงานของคุณให้กลายเป็นคอมมูนิตี้ที่มีชีวิต
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#levels">ดูระดับผู้สร้าง <span aria-hidden="true">↓</span></a>
+              <a class="button button-quiet" href="#rules">อ่านกติกาก่อนเริ่ม</a>
+            </div>
+
+            <div class="hero-note">
+              <span class="note-icon" aria-hidden="true">✦</span>
+              <span>เริ่มจากผลงานคุณภาพ 1 ชิ้น แล้วค่อย ๆ สร้างฐานผู้ติดตามของคุณ</span>
+            </div>
+
+            <div class="proof-row" aria-label="ข้อมูลสำคัญ">
+              <div class="proof-item"><strong>12%</strong><span>ส่วนแบ่งรายได้<br />สำหรับผู้สร้าง</span></div>
+              <div class="proof-item"><strong>3</strong><span>ระดับ Creator<br />พร้อมรางวัล</span></div>
+              <div class="proof-item"><strong>24/7</strong><span>คอมมูนิตี้<br />ที่พร้อมซัพพอร์ต</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <div class="art-backdrop"></div>
+            <div class="art-orb art-orb-one"></div>
+            <div class="art-orb art-orb-two"></div>
+            <div class="art-card art-card-top"><span>RUBII CREATOR</span><strong>Signature<br />Edition</strong></div>
+            <img
+              class="art-image"
+              src="https://i.ibb.co/YBjXSkZ6/IMG-1549.png"
+              alt="ภาพตัวละครครีเอเตอร์ Rubii"
+              width="1200"
+              height="1200"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div class="art-sticker sticker-heart" aria-hidden="true">♥</div>
+            <div class="art-sticker sticker-star" aria-hidden="true">✦</div>
+            <span class="art-gem art-gem-one" aria-hidden="true"></span>
+            <span class="art-gem art-gem-two" aria-hidden="true"></span>
+            <span class="art-spark art-spark-one" aria-hidden="true">✦</span>
+            <span class="art-spark art-spark-two" aria-hidden="true">✧</span>
+            <div class="art-caption"><span class="caption-line"></span><span>สร้าง • แชร์ • เติบโตไปด้วยกัน</span></div>
+          </div>
+        </section>
+
+        <section class="section levels-section" id="levels" aria-labelledby="levels-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Creator path</p>
+              <h2 id="levels-title">เส้นทางผู้สร้าง<br /><span>ที่เติบโตไปพร้อมกับคุณ</span></h2>
+            </div>
+            <p class="section-intro">ทุกผลงานที่คุณปล่อยออกมา คืออีกหนึ่งก้าวของการสร้างคอมมูนิตี้ เลือกดูรายละเอียดระดับที่ตรงกับเส้นทางของคุณได้เลย</p>
+          </div>
+
+          <div class="tab-list" role="tablist" aria-label="ข้อมูลครีเอเตอร์">
+            <button class="tab-button is-active" id="tab-levels" role="tab" aria-selected="true" aria-controls="panel-levels">ระดับและรางวัล</button>
+            <button class="tab-button" id="tab-rules" role="tab" aria-selected="false" aria-controls="panel-rules">กติกาแบบย่อ</button>
+          </div>
+
+          <div class="tab-panel is-visible" id="panel-levels" role="tabpanel" aria-labelledby="tab-levels">
+            <div class="level-grid" data-reveal-list>
+              <article class="level-card level-one">
+                <div class="level-card-head">
+                  <span class="level-index">01</span>
+                  <div><p>LEVEL</p><h3>Creator</h3></div>
+                  <span class="level-badge" aria-hidden="true">✦</span>
+                </div>
+                <div class="level-rule"></div>
+                <p class="level-lede">ก้าวแรกของการทำให้ผลงานของคุณมีที่ยืนในคอมมูนิตี้</p>
+                <ul class="check-list">
+                  <li>มี Character หรือ Moment อย่างน้อย 1 วัน</li>
+                  <li>มียอดรวมอย่างน้อย <a href="#faq">500 Connectors</a></li>
+                </ul>
+                <div class="reward-block">
+                  <span class="reward-label">รางวัลที่ได้รับ</span>
+                  <div class="reward-row"><span class="reward-icon">◈</span><span>Badge Creator Level 1</span></div>
+                  <div class="reward-row"><span class="reward-icon">♕</span><span>สมาชิก Rubii+ ฟรี 1 เดือน</span></div>
+                </div>
+              </article>
+
+              <article class="level-card level-two">
+                <div class="level-card-head">
+                  <span class="level-index">02</span>
+                  <div><p>LEVEL</p><h3>Builder</h3></div>
+                  <span class="level-badge" aria-hidden="true">✧</span>
+                </div>
+                <div class="level-rule"></div>
+                <div class="milestone"><span>เงื่อนไขการเลื่อนขั้น</span><strong>1,000 <small>Connectors</small></strong></div>
+                <ul class="check-list compact">
+                  <li>มีผลงานต่อเนื่องอย่างน้อย 1 วัน</li>
+                  <li>ยอดรวมในโปรไฟล์แตะ 6,000 Connectors</li>
+                </ul>
+                <div class="reward-block">
+                  <span class="reward-label">สิทธิประโยชน์</span>
+                  <div class="reward-row"><span class="reward-icon">◈</span><span>Badge Creator Level 2</span></div>
+                  <div class="reward-row"><span class="reward-icon">◉</span><span>Avatar Frame Level 2</span></div>
+                  <div class="reward-row"><span class="reward-icon">♕</span><span>Rubii+ ฟรี ตลอดตราบใดที่ยัง Verified</span></div>
+                  <div class="reward-row"><span class="reward-icon">✈</span><span>ปล่อยตัวละคร Publish ได้ก่อน Content Review</span></div>
+                </div>
+              </article>
+
+              <article class="level-card level-three">
+                <div class="level-card-head">
+                  <span class="level-index">03</span>
+                  <div><p>LEVEL</p><h3>Studio</h3></div>
+                  <span class="level-badge" aria-hidden="true">★</span>
+                </div>
+                <div class="level-rule"></div>
+                <div class="level-highlight"><strong>12,000</strong><span>Connectors รวม</span></div>
+                <ul class="check-list compact">
+                  <li>สร้าง Character หรือ Moment อย่างน้อย 1 วัน</li>
+                  <li>ผ่านเกณฑ์คอมมูนิตี้อย่างสม่ำเสมอ</li>
+                </ul>
+                <div class="reward-block">
+                  <span class="reward-label">สิทธิประโยชน์เด่น</span>
+                  <div class="reward-row"><span class="reward-icon">♛</span><span>Badge + Avatar Frame Level 3</span></div>
+                  <div class="reward-row"><span class="reward-icon">☼</span><span>เอฟเฟกต์ชื่อ (Username Effects)</span></div>
+                  <div class="reward-row"><span class="reward-icon">◌</span><span>ทดสอบ Moment ของตัวเองฟรี 30 ข้อความต่อโมเดล (WIP)</span></div>
+                  <div class="reward-row"><span class="reward-icon">✓</span><span>ตั้งชื่อครีเอเตอร์ Verified ได้</span></div>
+                </div>
+              </article>
+            </div>
+
+            <div class="levels-footnote"><span class="footnote-mark">i</span><p>Connectors คือผู้ติดตามที่กดติดตามผลงานของคุณ และต้องเป็นผลงานแบบ <strong>Public</strong> เท่านั้น เกณฑ์และรางวัลอาจมีการปรับตามการเติบโตของแพลตฟอร์ม</p></div>
+          </div>
+
+          <div class="tab-panel" id="panel-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+            <div class="rules-summary-grid" data-reveal-list>
+              <article class="summary-card summary-green"><span class="summary-code">PG</span><h3>ทุกวัย</h3><p>คอนเทนต์ทั่วไปที่ทุกคนเปิดดูได้</p></article>
+              <article class="summary-card summary-blue"><span class="summary-code">PG13</span><h3>13 ปีขึ้นไป</h3><p>มีประเด็นเข้มขึ้นเล็กน้อย พร้อมคำเตือน</p></article>
+              <article class="summary-card summary-orange"><span class="summary-code">R/R+</span><h3>เนื้อหาอ่อนไหว</h3><p>ต้องติดป้ายชัดเจนและจัดการการมองเห็น</p></article>
+              <article class="summary-card summary-pink"><span class="summary-code">X</span><h3>สำหรับผู้ใหญ่</h3><p>ต้องเป็นไปตามข้อกำหนดและกฎหมาย</p></article>
+            </div>
+            <div class="rules-callout"><strong>หลักง่าย ๆ ก่อนโพสต์</strong><span>เคารพผู้อื่น • ไม่ละเมิดสิทธิ์ • ใส่ป้ายให้ชัด • พร้อมรับผิดชอบผลงานของตัวเอง</span></div>
+          </div>
+        </section>
+
+        <section class="section rules-section" id="rules" aria-labelledby="rules-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-signature"><span aria-hidden="true">♡</span> พื้นที่ปลอดภัยสำหรับทุกคน</p>
+              <h2 id="rules-title">กติกาที่ช่วยให้<br /><span>ทุกคนสร้างสรรค์ได้อย่างสบายใจ</span></h2>
+            </div>
+            <p class="section-intro">อ่านให้ครบก่อนปล่อยงาน เพื่อให้ผลงานของคุณไปถึงคนที่ใช่ และช่วยให้พื้นที่นี้เป็นคอมมูนิตี้ที่น่าอยู่สำหรับทุกคน</p>
+          </div>
+
+          <div class="rules-layout">
+            <div class="rule-feature">
+              <div class="feature-number">01</div>
+              <h3>ระบบตรวจสอบ<br />ที่โปร่งใส</h3>
+              <p>Rubii ใช้ทั้งระบบ AI และทีมงานตรวจสอบเนื้อหา เพื่อจับประเด็นที่อาจมีความอ่อนไหว โดยมีการจัดเรตที่อ่านเข้าใจได้ในครั้งเดียว</p>
+              <a class="text-link" href="mailto:moderator@rubii.ai">ติดต่อทีม Moderation <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="rule-columns" data-reveal-list>
+              <article class="rule-list-card">
+                <h3><span class="rule-icon">♡</span> สิ่งที่ควรทำ</h3>
+                <ul>
+                  <li><strong>ปฏิบัติตามกฎหมาย</strong> ของท้องถิ่นและกฎหมายสากลที่เกี่ยวข้อง</li>
+                  <li><strong>เคารพผู้อื่น</strong> ไม่ใช้ข้อความหรือภาพที่เหยียด หยาบคาย หรือดูหมิ่น</li>
+                  <li><strong>แชร์ผลงานของตัวเอง</strong> หรือได้รับอนุญาตจากเจ้าของงานแล้ว</li>
+                  <li><strong>ใส่คำเตือน</strong> เมื่อคอนเทนต์มีประเด็นอ่อนไหว</li>
+                </ul>
+              </article>
+              <article class="rule-list-card rule-list-card-alert">
+                <h3><span class="rule-icon">⊘</span> สิ่งที่ห้ามทำ</h3>
+                <ul>
+                  <li>เนื้อหาที่ละเมิดสิทธิ์ หรือใช้ผลงานผู้อื่นโดยไม่ได้รับอนุญาต</li>
+                  <li>การคุกคาม ความรุนแรง หรือการชักจูงให้เกิดอันตราย</li>
+                  <li>Deepfake หรือข้อมูลปลอมที่สร้างความเสียหาย</li>
+                  <li>การหลอกลวง สแปม หรือการทำบัญชีซ้ำเพื่อหลบเลี่ยงกฎ</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <div class="sensitive-strip"><span class="strip-label">เนื้อหาอ่อนไหว</span><p>ตัวเลือก “Show Sensitive Content” ช่วยให้ผู้ใช้เลือกรับชมได้ด้วยตัวเอง หากพบว่าละเมิดกฎอย่างชัดเจน สามารถกด <a href="#faq">Appeal</a> ได้ที่หน้ารายละเอียดเนื้อหา</p></div>
+        </section>
+
+        <section class="section workflow-section" id="workflow" aria-labelledby="workflow-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="section-signature"><span aria-hidden="true">✦</span> เริ่มต้นแบบมืออาชีพ</p>
+              <h2 id="workflow-title">เริ่มสร้างคอมมูนิตี้<br /><span>ได้ใน 3 จังหวะ</span></h2>
+            </div>
+            <p class="section-intro">ไม่ต้องรอให้พร้อม 100% แค่เริ่มจากสิ่งที่อยากเล่า แล้วให้คนที่ใช่ค่อย ๆ เดินเข้ามาหาคุณ</p>
+          </div>
+
+          <div class="workflow-grid" data-reveal-list>
+            <article class="workflow-step"><span class="step-chip">01</span><h3>ปล่อยงานที่เป็นคุณ</h3><p>สร้าง Character หรือ Moment ที่คุณอยากเห็นในโลกของตัวเอง พร้อมเขียนคำอธิบายให้คนเข้าใจได้ในไม่กี่บรรทัด</p><span class="step-line"></span></article>
+            <article class="workflow-step"><span class="step-chip">02</span><h3>เล่าเรื่องต่อเนื่อง</h3><p>ชวนคนติดตามผ่านตอนใหม่ บันทึกเบื้องหลัง หรือคอนเทนต์สั้น ๆ ที่ทำให้พวกเขาอยากกลับมาอีกครั้ง</p><span class="step-line"></span></article>
+            <article class="workflow-step"><span class="step-chip">03</span><h3>ดูแลคนที่ติดตาม</h3><p>ตอบกลับอย่างสม่ำเสมอ รับฟีดแบ็ก และใช้ข้อมูลจากคอมมูนิตี้เป็นแรงส่งให้ผลงานชิ้นถัดไปดีขึ้น</p></article>
+          </div>
+        </section>
+
+        <section class="section faq-section" id="faq" aria-labelledby="faq-title">
+          <div class="faq-intro"><p class="section-signature"><span aria-hidden="true">?</span> มีคำถาม เรายินดีช่วย</p><h2 id="faq-title">คำถามที่<br /><span>ครีเอเตอร์ถามบ่อย</span></h2><p>ยังไม่แน่ใจว่าเนื้อหาของคุณอยู่ระดับไหน หรืออยากขอคำแนะนำก่อนโพสต์? เริ่มจากคำถามด้านล่างได้เลย</p><a class="button button-primary" href="mailto:moderator@rubii.ai">คุยกับทีมงาน <span aria-hidden="true">↗</span></a></div>
+          <div class="faq-list">
+            <details open><summary>ต้องมียอดเท่าไรถึงจะเลื่อนระดับได้?</summary><p>Level 1 เริ่มที่ 500 Connectors, Level 2 ใช้ 1,000 Connectors ต่อผลงานและยอดรวม 6,000 และ Level 3 ต้องมียอดรวม 12,000 Connectors โดยผลงานต้องเป็น Public</p></details>
+            <details><summary>ถ้างานถูกจัดเรตผิด ขอทบทวนได้ไหม?</summary><p>ได้ คุณสามารถส่ง Appeal ได้จากหน้ารายละเอียดเนื้อหา พร้อมอธิบายบริบทและแนบข้อมูลที่เกี่ยวข้อง ทีมงานจะตรวจสอบและแจ้งผลกลับ</p></details>
+            <details><summary>ผลงานที่ใช้ AI ต้องระบุหรือไม่?</summary><p>ควรระบุให้ชัดเจนว่าใช้ AI ในส่วนใด และต้องตรวจสอบไม่ให้เนื้อหาละเมิดสิทธิ์หรือทำให้เกิดความเสียหายต่อผู้อื่น</p></details>
+            <details><summary>ติดต่อทีม Rubii ได้ที่ไหน?</summary><p>ส่งอีเมลไปที่ <a href="mailto:moderator@rubii.ai">moderator@rubii.ai</a> หรืออ่านรายละเอียดเพิ่มเติมได้ที่ <a href="https://rubii.gitbook.io" target="_blank" rel="noreferrer">rubii.gitbook.io</a></p></details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">R</span><span><strong>Rubii</strong><small>Creator Guide</small></span></a><p>สร้างพื้นที่ให้เรื่องเล่าของคุณเติบโตไปพร้อมกับผู้คนที่เชื่อในมัน</p></div>
+        <div class="footer-meta"><span>@IIKHAEDAz</span><a href="https://rubii.gitbook.io" target="_blank" rel="noreferrer">rubii.gitbook.io ↗</a><span>© 2026 Rubii</span></div>
+      </footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

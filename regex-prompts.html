@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>พรอมต์แปลง HTML สำหรับ Rubii</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a12;--glass:rgba(255,255,255,.065);--glass-hi:rgba(255,255,255,.12);--edge:rgba(255,255,255,.16);--text:#f0eff7;--muted:#b0aebf;--accent:#c7acff;--accent2:#8fb8ff;--accent-ink:#140b29;--ok:#8fe3b0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font-family:"Noto Sans Thai","Sarabun","Thonburi",system-ui,sans-serif;line-height:1.7;font-size:16px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 60vmax at 8% -8%,rgba(139,99,255,.50),transparent 60%),radial-gradient(52vmax 52vmax at 105% 18%,rgba(70,130,255,.34),transparent 60%),radial-gradient(60vmax 60vmax at 25% 112%,rgba(255,110,200,.26),transparent 60%),var(--bg)}
+.glass,.tabs,.steps,.box,.mini{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.tabs,.steps,.box,.mini{background:rgba(36,34,52,.92)}}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 130px}
+h1{font-size:1.4rem;margin:6px 0 4px;line-height:1.4;background:linear-gradient(90deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:18px;margin-bottom:18px}
+.tab{flex:1;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;font-weight:500;padding:10px 8px;border-radius:13px;cursor:pointer;min-height:46px;transition:background .2s,color .2s}
+.tab[aria-selected=true]{background:rgba(199,172,255,.18);border-color:rgba(199,172,255,.5);color:#fff;box-shadow:0 0 18px rgba(167,130,255,.28),inset 0 1px 0 rgba(255,255,255,.2)}
+.tab:focus-visible,.copy:focus-visible,.mini:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section[hidden]{display:none}
+h2{font-size:1.1rem;margin:0 0 6px}
+.when{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.steps{margin:0 0 16px;padding:14px 16px 14px 38px;border-radius:18px;font-size:.95rem;color:var(--muted)}
+.steps b{color:var(--text);font-weight:500}
+.steps a{color:var(--accent2)}
+.box{border-radius:20px;overflow:hidden}
+.box-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 10px 16px;border-bottom:1px solid var(--edge);color:var(--muted);font-size:.9rem;background:rgba(255,255,255,.04)}
+.mini{color:var(--text);font:inherit;font-size:.9rem;padding:6px 16px;border-radius:999px;cursor:pointer;min-height:36px;background:var(--glass-hi)}
+pre{margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;font-family:"Noto Sans Thai",system-ui,sans-serif;font-size:.92rem;line-height:1.75;color:#e2e1ec;max-height:60vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(11,10,18,.85) 40%,rgba(11,10,18,0))}
+.copy{display:block;width:100%;max-width:720px;margin:0 auto;border:1px solid rgba(255,255,255,.35);border-radius:18px;background:linear-gradient(135deg,rgba(199,172,255,.92),rgba(143,184,255,.9));color:var(--accent-ink);font:inherit;font-weight:700;font-size:1.05rem;padding:15px;min-height:54px;cursor:pointer;box-shadow:0 10px 30px rgba(139,99,255,.4),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .1s}
+.copy:active{transform:scale(.985)}
+.copy.done{background:linear-gradient(135deg,rgba(143,227,176,.95),rgba(120,210,200,.9));box-shadow:0 10px 30px rgba(90,200,150,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.hint{color:var(--muted);font-size:.85rem;margin:10px 2px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>พรอมต์แปลง HTML สำหรับ Rubii</h1>
+  <p class="sub">เลือกแบบที่ต้องการ กดคัดลอก แล้วเอาไปวางที่ Claude พร้อมโค้ด HTML ของคุณ</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-regex" aria-selected="true" aria-controls="s-regex">Regex หลายช่อง</button>
+    <button class="tab" role="tab" id="t-tag" aria-selected="false" aria-controls="s-tag">แท็กตัวเดียว</button>
+  </div>
+
+  <section id="s-regex" role="tabpanel" aria-labelledby="t-regex">
+    <h2>แบบที่ 1: Regex (แท็บ Regex)</h2>
+    <p class="when">ใช้เมื่อกล่องมีค่าที่เปลี่ยนได้หลายจุด เช่น ข้อความ ตัวเลข ไอคอน ความกว้างแถบ</p>
+    <ol class="steps">
+      <li>เข้า <a href="https://claude.ai/login" target="_blank" rel="noopener">claude.ai/login</a></li>
+      <li>กด <b>คัดลอก</b> แล้ววางพรอมต์</li>
+      <li>แทนที่ <b>[วางโค้ดตรงนี้]</b> ด้วยโค้ด HTML ของคุณ แล้วทำตามที่ AI แนะนำ</li>
+    </ol>
+    <div class="box">
+      <div class="box-head"><span>พรอมต์ (แตะค้างเพื่อเลือกเองได้)</span><button class="mini" data-copy="p-regex">คัดลอก</button></div>
+      <pre id="v-regex"></pre>
+    </div>
+  </section>
+
+  <section id="s-tag" role="tabpanel" aria-labelledby="t-tag" hidden>
+    <h2>แบบที่ 2: แท็กตัวเดียว (แท็บ แท็กตกแต่ง)</h2>
+    <p class="when">ใช้เมื่อกล่องเปลี่ยนค่าได้จุดเดียว เช่น กล่องโน้ต การ์ดคำพูด ป้ายประกาศ แอปสร้าง regex ให้เอง ถ้ามีหลายช่องให้ใช้แบบที่ 1</p>
+    <ol class="steps">
+      <li>เข้า <a href="https://claude.ai/login" target="_blank" rel="noopener">claude.ai/login</a></li>
+      <li>กด <b>คัดลอก</b> แล้ววางพรอมต์</li>
+      <li>แทนที่ <b>[วางโค้ดตรงนี้]</b> ด้วยโค้ด HTML ของคุณ แล้วเอาผลลัพธ์ใส่ช่อง ชื่อแท็ก / เทมเพลต HTML / ใช้กับ</li>
+    </ol>
+    <div class="box">
+      <div class="box-head"><span>พรอมต์ (แตะค้างเพื่อเลือกเองได้)</span><button class="mini" data-copy="p-tag">คัดลอก</button></div>
+      <pre id="v-tag"></pre>
+    </div>
+  </section>
+  <p class="hint">ปุ่มด้านล่างคัดลอกพรอมต์ของแบบที่เปิดอยู่</p>
+</main>
+
+<div class="bar"><button class="copy" id="main-copy">คัดลอกพรอมต์</button></div>
+
+<script type="text/plain" id="p-regex">ช่วยแปลงโค้ด HTML ด้านล่างให้เป็นระบบ Regex สำหรับแอป Rubii (ฟีเจอร์แทนที่ข้อความด้วย regex)
+
+https://rubii.ai/blog/styles-and-regex
+https://rubii.ai/blog/styles-cookbook
+
+
+เป้าหมาย: ให้ AI ตัวละครเอาท์พุตแท็กสั้นๆ ท้ายข้อความ แล้ว regex แปลงแท็กนั้นเป็นกล่อง HTML หน้าตาเหมือนโค้ดต้นฉบับทุกประการ
+
+ขั้นตอนที่ต้องทำ:
+1. อ่านโค้ด HTML แล้วระบุ "ส่วนที่เปลี่ยนค่าได้" (เช่น ข้อความ ตัวเลข ไอคอน ความกว้างของแถบ) ส่วนที่เป็นสไตล์หรือโครงสร้างให้คงเดิมทั้งหมด ห้ามแก้ สี ฟอนต์ ระยะห่าง หรืออีโมจิ
+2. ออกแบบรูปแบบแท็กที่ AI จะเอาท์พุต ใช้แบบ [เลือกหนึ่ง: เส้นคั่น | / มีชื่อช่อง] ตั้งชื่อแท็กเป็น [ชื่อแท็ก เช่น mira]
+3. เขียน regex โดยแต่ละส่วนที่เปลี่ยนได้เป็น capture group ตามลำดับ
+4. เขียนข้อความแทนที่ (Replace With) เป็น HTML บรรทัดเดียว โดยใส่ $1, $2, $3... ในตำแหน่งที่เปลี่ยนค่า
+
+ข้อกำหนดของ Rubii ที่ต้องทำตาม:
+- ช่องนิพจน์ต้องเป็นรูปแบบ /pattern/flags บรรทัดเดียว ขึ้นต้นด้วย / ลงท้ายด้วย /g
+- เครื่องหมาย / ที่อยู่ในตัว pattern ต้องใส่ \ นำหน้า เช่น <\/mira>
+- ถ้าใช้เส้นคั่น ต้องเขียน \| และใช้ [^|]* จับแต่ละช่อง
+- ถ้าใช้แบบมีชื่อช่อง ให้ใช้ \s* และ ([\s\S]*?) จับข้อความหลายบรรทัด
+- ช่องที่เป็นตัวเลขให้ใช้ (\d+)
+- ตัวเลขที่ต้องไปใช้ในสไตล์ เช่น width ของแถบ ให้ใช้ $n ใส่ตรงๆ ได้เลย
+- HTML ในช่องแทนที่ต้องอยู่บรรทัดเดียว ไม่มีการขึ้นบรรทัดใหม่
+
+ผลลัพธ์ที่ต้องส่งกลับ (แยกเป็นหัวข้อ ใส่ในโค้ดบล็อกแต่ละส่วนเพื่อให้คัดลอกง่าย):
+1. ข้อความสำหรับใส่ใน Prompt ตัวละคร (บอก AI ว่าต้องเอาท์พุตแท็กรูปแบบไหน พร้อมกฎและตัวอย่าง 2 ตัวอย่างที่ค่าต่างกัน)
+2. Regex สำหรับช่องนิพจน์ (/pattern/flags)
+3. HTML สำหรับช่องข้อความแทนที่
+4. ตารางสรุปว่า $1, $2, $3... แต่ละตัวคือช่องอะไร
+5. ตัวอย่างเอาท์พุตจาก AI 1 ตัวอย่าง ที่ใช้ทดสอบกับ regex ได้ทันที
+
+โค้ด HTML ต้นฉบับ:
+[วางโค้ดตรงนี้]</script>
+
+<script type="text/plain" id="p-tag">ช่วยแปลงโค้ด HTML ด้านล่างให้เป็น "แท็กตกแต่ง" สำหรับแอป Rubii (แท็บ สไตล์และ Regex > แท็กตกแต่ง)
+
+https://rubii.ai/blog/styles-and-regex
+https://rubii.ai/blog/styles-cookbook
+
+เป้าหมาย: ให้ AI ตัวละครครอบข้อความด้วยแท็กตัวเดียว เช่น <ชื่อแท็ก>ข้อความ</ชื่อแท็ก> แล้วแอปแปลงเป็นกล่อง HTML หน้าตาเหมือนโค้ดต้นฉบับทุกประการ โดยมีส่วนเนื้อหาที่เปลี่ยนได้ "จุดเดียว"
+
+ขั้นตอนที่ต้องทำ:
+1. อ่านโค้ด HTML แล้วเลือกส่วนเนื้อหาหลักที่เปลี่ยนค่าได้ 1 จุด ส่วนอื่นทั้งหมดให้คงเดิม ห้ามแก้ สี ฟอนต์ ระยะห่าง หรืออีโมจิ
+2. ตั้งชื่อแท็กเป็น [ชื่อแท็ก เช่น note] เป็นภาษาอังกฤษตัวพิมพ์เล็ก ไม่มีเว้นวรรค
+3. ทำเทมเพลต HTML โดยใส่ $1 แทนเนื้อหาที่เปลี่ยนได้ เพียงตำแหน่งเดียวเท่านั้น
+
+ข้อกำหนดของ Rubii ที่ต้องทำตาม:
+- ห้ามเขียน regex แอปสร้างให้เองจากชื่อแท็ก
+- ใน HTML ใช้ $1 ได้เพียง 1 ตำแหน่ง ห้ามมี $2, $3
+- ถ้าโค้ดต้นฉบับมีส่วนที่เปลี่ยนได้หลายจุด ให้คงจุดอื่นเป็นค่าตายตัว แล้วบอกฉันว่าตัดจุดไหนออก และแนะนำว่าควรใช้แบบ Regex แทนหรือไม่
+- ถ้ามี <style> หรือ class ให้แปลงเป็น inline style ให้ครบ (หรือแยกส่วน CSS ไว้บอกว่าให้ใส่ในแท็บ CSS ส่วนกลาง)
+- ใช้ HTML บรรทัดเดียว ไม่ขึ้นบรรทัดใหม่
+
+ผลลัพธ์ที่ต้องส่งกลับ (แยกหัวข้อ ใส่ในโค้ดบล็อกแต่ละส่วนเพื่อให้คัดลอกง่าย):
+1. ข้อความสำหรับใส่ใน Prompt ตัวละคร (บอก AI ว่าต้องครอบข้อความด้วยแท็กไหน ใช้ตอนไหน พร้อมกฎและตัวอย่าง 2 ตัวอย่างที่เนื้อหาต่างกัน)
+2. ชื่อแท็ก (สำหรับช่อง "ชื่อแท็ก")
+3. เทมเพลต HTML (สำหรับช่อง "เทมเพลต HTML")
+4. ค่าที่แนะนำสำหรับช่อง "ใช้กับ"
+5. ตัวอย่างเอาท์พุตจาก AI 1 ตัวอย่าง ที่ใช้ทดสอบกับปุ่ม "ดูตัวอย่าง" ได้ทันที
+
+โค้ด HTML ต้นฉบับ:
+[วางโค้ดตรงนี้]</script>
+
+<script>
+(function(){
+  var ids=['regex','tag'], current='regex';
+  var main=document.getElementById('main-copy'), timer=null;
+  ids.forEach(function(k){document.getElementById('v-'+k).textContent=document.getElementById('p-'+k).textContent.trim();});
+
+  function show(k){
+    current=ids.indexOf(k)<0?'regex':k;
+    ids.forEach(function(i){
+      document.getElementById('s-'+i).hidden=(i!==current);
+      document.getElementById('t-'+i).setAttribute('aria-selected',i===current?'true':'false');
+    });
+    window.scrollTo(0,0);
+  }
+  ids.forEach(function(k){document.getElementById('t-'+k).addEventListener('click',function(){
+    show(k);
+    try{ if(location.hash!=='#'+k) history.replaceState(null,'','#'+k); }catch(e){}
+  });});
+  window.addEventListener('hashchange',function(){show(location.hash.replace('#',''));});
+  show(location.hash.replace('#',''));
+
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function copy(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){return true;},function(){return fallback(text);});
+    }
+    return Promise.resolve(fallback(text));
+  }
+  function flash(ok){
+    main.textContent=ok?'คัดลอกแล้ว ✓':'คัดลอกไม่ได้ ลองแตะค้างที่ข้อความ';
+    main.classList.toggle('done',ok);
+    clearTimeout(timer);
+    timer=setTimeout(function(){main.textContent='คัดลอกพรอมต์';main.classList.remove('done');},2200);
+  }
+  function doCopy(k){copy(document.getElementById('p-'+k).textContent.trim()).then(flash);}
+  main.addEventListener('click',function(){doCopy(current);});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    b.addEventListener('click',function(){doCopy(b.getAttribute('data-copy').replace('p-',''));});
+  });
+})();
+</script>
+</body>
+</html>

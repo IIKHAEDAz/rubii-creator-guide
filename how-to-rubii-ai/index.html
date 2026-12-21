@@ -76,7 +76,7 @@
     }
 
     /* Smooth custom scrollbar */
-    .app-scroll::-webkit-scrollbar { width: 3px; }
+    .app-scroll::-webkit-scrollbar { width: 3px; height: 3px; }
     .app-scroll::-webkit-scrollbar-thumb { background: #2D2B38; border-radius: 9999px; }
 
     /* Authentic Rubii Input Box */
@@ -242,6 +242,30 @@
       margin-bottom: 2px;
     }
 
+    /* Live Preview Styles for datecardF */
+    .datecardF {
+      position: relative;
+      width: calc(100% - 8px);
+      margin: 8px auto 12px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-sizing: border-box;
+      background: linear-gradient(rgba(8,10,16,.16), rgba(8,10,16,.26)), url("https://s.showimg.link/0VqTdXAtNqc6.gif") center / cover no-repeat;
+      border: 1.5px solid rgba(255,255,255,.24);
+      box-shadow: 0 8px 20px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.06);
+      color: #fff;
+    }
+    .datecardF * { box-sizing: border-box; }
+    .datecardF b { color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 2px 8px rgba(0,0,0,.52); }
+    .datecardF-inner { padding: 18px 15px 15px; text-align: center; }
+    .datecardF-date b { font-size: 9px; font-weight: 800; letter-spacing: .8px; }
+    .datecardF-time { margin: 3px 0 9px; }
+    .datecardF-time b { display: block; font-size: 31px; line-height: 1; font-weight: 900; }
+    .datecardF-line { width: 42px; height: 1px; margin: 0 auto 9px; background: rgba(255,255,255,.48); }
+    .datecardF-location b { font-size: 11px; font-weight: 800; }
+    .datecardF-weather { margin-top: 6px; }
+    .datecardF-weather b { font-size: 9px; font-weight: 700; }
+
     .fade-in {
       animation: fadeIn 0.2s ease-out;
     }
@@ -306,15 +330,20 @@
       <div id="step1View" class="fade-in space-y-3.5">
 
         <!-- Step Indicator Pill -->
-        <div class="flex items-center justify-center gap-2.5 py-2">
-          <button onclick="switchStep(1)" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-xs font-medium">
+        <div class="flex items-center justify-center gap-2 py-2 flex-wrap">
+          <button onclick="switchStep(1)" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-[11px] font-medium">
             <span class="w-4 h-4 rounded-full bg-rubiiPurple text-rubiiBg text-[10px] font-bold flex items-center justify-center">1</span>
-            <span>ตัวละครคือใคร</span>
+            <span>ตัวละคร</span>
           </button>
-          <span class="w-4 h-[1px] bg-rubiiBorder"></span>
-          <button onclick="switchStep(2)" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rubiiCard text-rubiiMuted text-xs font-medium hover:text-rubiiText transition">
+          <span class="w-3 h-[1px] bg-rubiiBorder"></span>
+          <button onclick="switchStep(2)" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rubiiCard text-rubiiMuted text-[11px] font-medium hover:text-rubiiText transition">
             <span class="w-4 h-4 rounded-full bg-rubiiInput text-rubiiMuted text-[10px] font-bold flex items-center justify-center">2</span>
             <span>โมเมนต์แรก</span>
+          </button>
+          <span class="w-3 h-[1px] bg-rubiiBorder"></span>
+          <button onclick="openChatScreen()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rubiiCard border border-rubiiPurple/30 text-rubiiPurple text-[11px] font-medium hover:bg-rubiiPurpleSoft transition">
+            <i data-lucide="message-circle" class="w-3 h-3"></i>
+            <span>หน้าแชท</span>
           </button>
         </div>
 
@@ -386,7 +415,7 @@
             </div>
           </div>
 
-          <!-- การตั้งค่าตัวละคร (13-Category Character Sheet Integrated) -->
+          <!-- การตั้งค่าตัวละคร (13-Category Sheet) -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <label class="text-sm font-medium text-rubiiText">การตั้งค่าตัวละคร <span class="text-rubiiMuted">*</span></label>
@@ -400,24 +429,23 @@
               </div>
             </div>
 
-            <!-- Guide Hint -->
-            <div class="guide-hint p-2.5 mb-2.5 text-[11px] text-rubiiMuted leading-relaxed">
-              ใส่โครงสร้าง <span class="text-rubiiText font-medium">Character Sheet 13 หมวด</span> ลงในช่องนี้ได้เลย (หมวดไหนไม่ได้ใช้ เช่น เวทมนตร์ หรือ เทคโนโลยี ให้ลบทิ้งเพื่อประหยัดโควต้าคำ) ส่วนกฎ OOC / แท็ก UI ให้ไปใส่ที่ <span class="text-rubiiPurple">การตั้งค่าโมเมนต์ (หน้า 2)</span>
-            </div>
-
-            <!-- Preset Switcher Tabs for Character Setting -->
-            <div class="flex items-center gap-1.5 mb-2 text-[10px]">
+            <!-- Preset Switcher Tabs (Original 2 Tabs + Prominent Red Multi-Char/World Button) -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2 text-[10px]">
               <button onclick="setCharPreset('template13', this)" class="char-preset-tab px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition">
-                เทมเพลต 13 หมวด (พร้อมกรอก)
+                เทมเพลต 13 หมวด (เปล่า)
               </button>
               <button onclick="setCharPreset('example13', this)" class="char-preset-tab px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">
                 ตัวอย่างกรอกแล้ว (ลูน่า)
+              </button>
+              <button onclick="openSheet('multiCharSheet')" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-red-500 text-white font-semibold shadow-md shadow-rose-500/35 hover:brightness-110 active:scale-95 transition inline-flex items-center gap-1">
+                <i data-lucide="flame" class="w-3 h-3"></i>
+                <span>เทมเพลตโลกบอทแยกแนว</span>
               </button>
             </div>
 
             <!-- Authentic Combined Box (Textarea + Divider + Ref Images) -->
             <div class="bg-rubiiInput rounded-2xl p-3 border border-transparent focus-within:border-rubiiPurple/50 transition">
-              <textarea id="charSettingInput" rows="13" placeholder="กรอกข้อมูลตัวละคร..." class="w-full bg-transparent text-[11px] font-sans text-rubiiText leading-relaxed resize-y focus:outline-none app-scroll"></textarea>
+              <textarea id="charSettingInput" rows="15" placeholder="กรอกข้อมูลตัวละคร..." class="w-full bg-transparent text-[11px] font-sans text-rubiiText leading-relaxed resize-y focus:outline-none app-scroll"></textarea>
 
               <!-- Quick Action Chips inside the box -->
               <div class="flex flex-wrap gap-1.5 pt-2 pb-2.5 border-b border-white/10">
@@ -535,15 +563,20 @@
         <!-- Sheet Grabber + Step Indicator -->
         <div class="pt-1">
           <div class="w-10 h-1 rounded-full bg-rubiiInput mx-auto mb-3"></div>
-          <div class="flex items-center justify-center gap-2.5 pb-2">
-            <button onclick="switchStep(1)" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rubiiCard text-rubiiMuted text-xs font-medium hover:text-rubiiText transition">
+          <div class="flex items-center justify-center gap-2 pb-2 flex-wrap">
+            <button onclick="switchStep(1)" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rubiiCard text-rubiiMuted text-[11px] font-medium hover:text-rubiiText transition">
               <span class="w-4 h-4 rounded-full bg-rubiiInput text-rubiiMuted text-[10px] font-bold flex items-center justify-center">1</span>
-              <span>ตัวละครคือใคร</span>
+              <span>ตัวละคร</span>
             </button>
-            <span class="w-4 h-[1px] bg-rubiiBorder"></span>
-            <button onclick="switchStep(2)" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-xs font-medium">
+            <span class="w-3 h-[1px] bg-rubiiBorder"></span>
+            <button onclick="switchStep(2)" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-[11px] font-medium">
               <span class="w-4 h-4 rounded-full bg-rubiiPurple text-rubiiBg text-[10px] font-bold flex items-center justify-center">2</span>
               <span>โมเมนต์แรก</span>
+            </button>
+            <span class="w-3 h-[1px] bg-rubiiBorder"></span>
+            <button onclick="openChatScreen()" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rubiiCard border border-rubiiPurple/30 text-rubiiPurple text-[11px] font-medium hover:bg-rubiiPurpleSoft transition">
+              <i data-lucide="message-circle" class="w-3 h-3"></i>
+              <span>หน้าแชท</span>
             </button>
           </div>
         </div>
@@ -595,62 +628,216 @@
             </div>
 
             <div class="guide-hint p-2 mb-2 text-[11px] text-rubiiMuted flex items-center justify-between gap-2">
-              <span>ใส่ข้อความธรรมดา หรือวางโค้ด <span class="text-rubiiPurple font-semibold">HTML ทำการ์ด</span> ได้!</span>
+              <span>ใส่ข้อความธรรมดา หรือวางโค้ด <span class="text-rubiiPurple font-semibold">HTML/CSS/SVG/JS ทำการ์ดยาว</span> ได้!</span>
               <button onclick="openSheet('previewSheet')" class="shrink-0 text-[10px] text-rubiiPurple underline">ดูพรีวิว</button>
             </div>
 
-            <textarea id="momentBlurbInput" rows="7" placeholder="ห้าทุ่ม กะดึกที่ร้านสะดวกซื้อ ตัวละครเดินเข้ามาเปียกโชก......" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-y app-scroll">&lt;div style="max-width:340px;margin:0 auto;padding:14px;border-radius:24px;background:linear-gradient(155deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.08) 55%,rgba(255,255,255,0.14) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.34);box-shadow:0 16px 36px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.45);color:#FFFFFF;font-family:'Noto Sans Thai',sans-serif;"&gt;
-  &lt;div style="display:flex;align-items:center;justify-content:space-between;padding:5px 6px 5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.24);margin-bottom:12px;"&gt;
-    &lt;span style="font-size:9px;letter-spacing:0.12em;color:rgba(255,255,255,0.88);"&gt;✦ PROFILE • @LUNA.VNT&lt;/span&gt;
-    &lt;span style="font-size:9px;font-weight:700;background:#FFFFFF;color:#111115;padding:3px 9px;border-radius:999px;"&gt;01 →&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:12px;"&gt;
-    &lt;div&gt;
-      &lt;div style="font-size:26px;font-weight:800;line-height:0.95;letter-spacing:-0.03em;text-shadow:0 2px 12px rgba(255,255,255,0.25);"&gt;Luna&lt;/div&gt;
-      &lt;div style="display:flex;gap:4px;margin-top:6px;"&gt;
-        &lt;span style="width:28px;height:2px;background:#FFFFFF;border-radius:2px;"&gt;&lt;/span&gt;
-        &lt;span style="width:8px;height:2px;background:rgba(255,255,255,0.55);border-radius:2px;"&gt;&lt;/span&gt;
-        &lt;span style="width:4px;height:2px;background:rgba(255,255,255,0.35);border-radius:2px;"&gt;&lt;/span&gt;
+            <textarea id="momentBlurbInput" rows="9" placeholder="ห้าทุ่ม กะดึกที่ร้านสะดวกซื้อ ตัวละครเดินเข้ามาเปียกโชก......" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-y app-scroll">&lt;style&gt;
+  .lc-wrap{position:relative;max-width:348px;margin:0 auto;padding:16px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0.06) 45%,rgba(255,255,255,0.16) 100%);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,0.34);box-shadow:0 24px 54px rgba(0,0,0,0.58),inset 0 1px 0 rgba(255,255,255,0.55);color:#fff;font-family:'Noto Sans Thai',sans-serif;overflow:hidden;box-sizing:border-box}
+  .lc-wrap *{box-sizing:border-box}
+  .lc-orb{position:absolute;border-radius:50%;filter:blur(36px);pointer-events:none;z-index:0}
+  .lc-orb-1{width:170px;height:170px;top:-40px;right:-40px;background:rgba(255,255,255,0.22);animation:lcFloat 6s ease-in-out infinite}
+  .lc-orb-2{width:150px;height:150px;bottom:140px;left:-50px;background:rgba(196,165,255,0.22);animation:lcFloat 8s ease-in-out infinite reverse}
+  @keyframes lcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
+  @keyframes lcShimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+  @keyframes lcPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+  @keyframes lcEq{0%,100%{height:4px}50%{height:15px}}
+  @keyframes lcSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .lc-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px}
+  .lc-top{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.26)}
+  .lc-dot{width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;display:inline-block;animation:lcPulse 1.8s infinite}
+  .lc-title{font-size:34px;font-weight:800;line-height:.92;letter-spacing:-0.04em;background:linear-gradient(110deg,#ffffff 20%,#cfc9d9 45%,#ffffff 65%,#dcd6ff 90%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:lcShimmer 4.5s linear infinite}
+  .lc-hero{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,0.38);height:320px;background:#121117;box-shadow:0 14px 32px rgba(0,0,0,0.45)}
+  .lc-hero img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .6s ease}
+  .lc-hero:hover img{transform:scale(1.03)}
+  .lc-hero-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,12,0.88) 0%,rgba(8,8,12,0.18) 45%,transparent 75%)}
+  .lc-glass{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:12px;backdrop-filter:blur(10px)}
+  .lc-card-white{background:rgba(255,255,255,0.93);color:#111116;border-radius:18px;padding:11px 12px;box-shadow:0 8px 22px rgba(0,0,0,0.25)}
+  .lc-sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .lc-sec-num{font-size:9px;font-weight:800;letter-spacing:0.14em;color:rgba(255,255,255,0.72)}
+  .lc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .lc-mini{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:13px;padding:8px 10px}
+  .lc-mini-k{font-size:8.5px;color:rgba(255,255,255,0.62);letter-spacing:0.06em;margin-bottom:2px}
+  .lc-mini-v{font-size:11px;font-weight:600;color:#fff;line-height:1.35}
+  .lc-bar-bg{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,0.16);overflow:hidden;margin-top:4px}
+  .lc-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#ffffff 0%,#d7c4ff 100%)}
+  .lc-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:rgba(0,0,0,0.22);padding:4px;border-radius:999px;border:1px solid rgba(255,255,255,0.16)}
+  .lc-tab{border:none;background:transparent;color:rgba(255,255,255,0.72);font-size:10px;font-weight:600;padding:6px 4px;border-radius:999px;cursor:pointer;transition:all .2s ease;font-family:inherit}
+  .lc-tab.active{background:#fff;color:#111116;box-shadow:0 3px 10px rgba(255,255,255,0.25)}
+  .lc-panel{display:none;font-size:11px;line-height:1.6;color:rgba(255,255,255,0.88);padding-top:10px}
+  .lc-panel.active{display:block}
+  .lc-eq{display:flex;align-items:flex-end;gap:2.5px;height:15px}
+  .lc-eq span{width:2.5px;background:#111116;border-radius:2px;height:4px}
+  .lc-playing .lc-eq span:nth-child(1){animation:lcEq .7s ease-in-out infinite}
+  .lc-playing .lc-eq span:nth-child(2){animation:lcEq .5s ease-in-out .15s infinite}
+  .lc-playing .lc-eq span:nth-child(3){animation:lcEq .85s ease-in-out .05s infinite}
+  .lc-playing .lc-eq span:nth-child(4){animation:lcEq .6s ease-in-out .25s infinite}
+  .lc-playing .lc-disc{animation:lcSpin 4s linear infinite}
+  .lc-step{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,0.15)}
+  .lc-step:last-child{border-bottom:none;padding-bottom:0}
+  .lc-step-n{width:22px;height:22px;border-radius:999px;background:#fff;color:#111116;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+&lt;/style&gt;
+
+&lt;div class="lc-wrap" id="lunaGrandCard"&gt;
+  &lt;div class="lc-orb lc-orb-1"&gt;&lt;/div&gt;
+  &lt;div class="lc-orb lc-orb-2"&gt;&lt;/div&gt;
+
+  &lt;div class="lc-body"&gt;
+    &lt;!-- TOP BAR --&gt;
+    &lt;div class="lc-top"&gt;
+      &lt;span style="display:flex;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:0.12em;color:rgba(255,255,255,0.9);"&gt;
+        &lt;span class="lc-dot"&gt;&lt;/span&gt; ARCHIVE 010 • @LUNA.VNT
+      &lt;/span&gt;
+      &lt;span style="font-size:9px;font-weight:800;background:#fff;color:#111;padding:3px 9px;border-radius:999px;"&gt;OC • 2026&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;!-- EDITORIAL HEADER --&gt;
+    &lt;div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 2px;"&gt;
+      &lt;div&gt;
+        &lt;div class="lc-title"&gt;LUNA&lt;/div&gt;
+        &lt;div style="font-size:10px;color:rgba(255,255,255,0.74);margin-top:4px;letter-spacing:0.06em;"&gt;ลูน่า วรินทร • SILVER GLAM&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;svg width="34" height="34" viewBox="0 0 36 36" fill="none" style="flex-shrink:0;"&gt;
+        &lt;path d="M18 2L21.2 14.8L34 18L21.2 21.2L18 34L14.8 21.2L2 18L14.8 14.8L18 2Z" fill="white" fill-opacity="0.92"/&gt;
+        &lt;circle cx="18" cy="18" r="14.5" stroke="white" stroke-opacity="0.28" stroke-dasharray="2 3"/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;!-- HERO PORTRAIT --&gt;
+    &lt;div class="lc-hero"&gt;
+      &lt;img src="https://s.showimg.link/FgXDq6ogSIH1.webp" alt="Luna Portrait" /&gt;
+      &lt;div class="lc-hero-grad"&gt;&lt;/div&gt;
+      &lt;div style="position:absolute;top:10px;left:10px;display:flex;gap:5px;"&gt;
+        &lt;span style="background:rgba(255,255,255,0.88);color:#111;font-size:8.5px;font-weight:800;padding:3px 8px;border-radius:999px;"&gt;21 YRS&lt;/span&gt;
+        &lt;span style="background:rgba(15,15,20,0.62);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:8.5px;font-weight:600;padding:3px 8px;border-radius:999px;"&gt;168 CM • 47 KG&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style="position:absolute;bottom:12px;left:12px;right:12px;"&gt;
+        &lt;div style="font-size:9px;letter-spacing:0.14em;color:rgba(255,255,255,0.72);margin-bottom:3px;"&gt;✦ AFTER MIDNIGHT • VIP LOUNGE&lt;/div&gt;
+        &lt;div style="font-size:13px;font-weight:700;line-height:1.4;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,0.6);"&gt;“มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้วซะอีก”&lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div style="text-align:right;"&gt;
-      &lt;div style="font-size:12px;font-weight:600;color:#FFFFFF;"&gt;ลูน่า วรินทร&lt;/div&gt;
-      &lt;div style="font-size:9px;color:rgba(255,255,255,0.72);"&gt;21 yrs • Model / Night Owl&lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:9px;margin-bottom:10px;"&gt;
-    &lt;div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"&gt;
-      &lt;div style="font-size:10px;line-height:1.45;color:rgba(255,255,255,0.88);"&gt;สาวผมเงินหน้าเหวี่ยงที่ใคร ๆ ว่าเข้าถึงยาก แต่แอบอ่อนโยนกับเซฟโซนคนเดียว&lt;/div&gt;
-      &lt;div style="display:flex;flex-direction:column;gap:5px;"&gt;
-        &lt;div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.92);color:#111115;padding:3px 4px 3px 8px;border-radius:999px;font-size:9px;font-weight:600;"&gt;
-          &lt;span&gt;168 cm • ตาเทา&lt;/span&gt;
-          &lt;span style="background:#111115;color:#FFF;padding:1px 5px;border-radius:999px;font-size:8px;"&gt;01&lt;/span&gt;
+
+    &lt;!-- INTERACTIVE MUSIC / MOOD PLAYER (JS + SVG) --&gt;
+    &lt;div id="lcPlayer" class="lc-card-white lc-playing" style="display:flex;align-items:center;justify-content:space-between;gap:10px;"&gt;
+      &lt;div style="display:flex;align-items:center;gap:9px;min-width:0;"&gt;
+        &lt;svg class="lc-disc" width="32" height="32" viewBox="0 0 32 32" fill="none" style="flex-shrink:0;"&gt;
+          &lt;circle cx="16" cy="16" r="15" fill="#14131A" stroke="#14131A"/&gt;
+          &lt;circle cx="16" cy="16" r="10" stroke="white" stroke-opacity="0.22" stroke-dasharray="4 3"/&gt;
+          &lt;circle cx="16" cy="16" r="4.5" fill="#C4A5FF"/&gt;
+          &lt;circle cx="16" cy="16" r="1.5" fill="#14131A"/&gt;
+        &lt;/svg&gt;
+        &lt;div style="min-width:0;"&gt;
+          &lt;div style="font-size:8px;font-weight:800;letter-spacing:0.1em;color:#666;" id="lcTrackStatus"&gt;NOW PLAYING • R&amp;amp;B NIGHT&lt;/div&gt;
+          &lt;div style="font-size:11px;font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"&gt;Midnight Sugar — Luna’s Mood&lt;/div&gt;
         &lt;/div&gt;
-        &lt;div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.22);color:#FFF;padding:3px 4px 3px 8px;border-radius:999px;font-size:9px;"&gt;
-          &lt;span&gt;คาบอมยิ้ม • ซึนเดเระ&lt;/span&gt;
-          &lt;span style="background:rgba(255,255,255,0.9);color:#111;padding:1px 5px;border-radius:999px;font-size:8px;font-weight:700;"&gt;02&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"&gt;
+        &lt;div class="lc-eq"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;button type="button" onclick="var p=document.getElementById('lcPlayer');var s=document.getElementById('lcTrackStatus');var on=p.classList.toggle('lc-playing');this.textContent=on?'PAUSE':'PLAY ▸';s.textContent=on?'NOW PLAYING • R&amp;B NIGHT':'PAUSED • 00:15 AM';" style="border:none;background:#111116;color:#fff;font-size:9px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer;"&gt;PAUSE&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- SECTION 01: DOSSIER --&gt;
+    &lt;div class="lc-glass"&gt;
+      &lt;div class="lc-sec-head"&gt;
+        &lt;span class="lc-sec-num"&gt;01 // CHARACTER DOSSIER&lt;/span&gt;
+        &lt;span style="font-size:9px;color:rgba(255,255,255,0.65);"&gt;ข้อมูลพื้นฐาน&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="lc-grid2"&gt;
+        &lt;div class="lc-mini"&gt;&lt;div class="lc-mini-k"&gt;บทบาท / อาชีพ&lt;/div&gt;&lt;div class="lc-mini-v"&gt;นางแบบอิสระ &amp;amp; นิเทศฯ ปี 3&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="lc-mini"&gt;&lt;div class="lc-mini-k"&gt;บุคลิกหลัก&lt;/div&gt;&lt;div class="lc-mini-v"&gt;ซึนเดเระ ปากแข็งแต่แคร์มาก&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="lc-mini"&gt;&lt;div class="lc-mini-k"&gt;จุดเด่นภายนอก&lt;/div&gt;&lt;div class="lc-mini-v"&gt;ผมเงิน ตาเทา โชกเกอร์โซ่&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="lc-mini"&gt;&lt;div class="lc-mini-k"&gt;ความสัมพันธ์&lt;/div&gt;&lt;div class="lc-mini-v"&gt;เซฟโซนคนเดียวของเธอ&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- SECTION 02: PERSONALITY METERS --&gt;
+    &lt;div class="lc-glass"&gt;
+      &lt;div class="lc-sec-head"&gt;
+        &lt;span class="lc-sec-num"&gt;02 // TRAIT SPECTRUM&lt;/span&gt;
+        &lt;span style="font-size:9px;color:rgba(255,255,255,0.65);"&gt;ดัชนีนิสัย&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div style="display:flex;flex-direction:column;gap:8px;font-size:10px;"&gt;
+        &lt;div&gt;
+          &lt;div style="display:flex;justify-content:space-between;"&gt;&lt;span&gt;ความปากแข็ง / หน้าเหวี่ยง&lt;/span&gt;&lt;b&gt;96%&lt;/b&gt;&lt;/div&gt;
+          &lt;div class="lc-bar-bg"&gt;&lt;div class="lc-bar-fill" style="width:96%;"&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div style="display:flex;justify-content:space-between;"&gt;&lt;span&gt;ความขี้หวงเงียบ&lt;/span&gt;&lt;b&gt;92%&lt;/b&gt;&lt;/div&gt;
+          &lt;div class="lc-bar-bg"&gt;&lt;div class="lc-bar-fill" style="width:92%;"&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div&gt;
+          &lt;div style="display:flex;justify-content:space-between;"&gt;&lt;span&gt;โหมดขี้อ้อน (เฉพาะตอนอยู่สองคน)&lt;/span&gt;&lt;b&gt;88%&lt;/b&gt;&lt;/div&gt;
+          &lt;div class="lc-bar-bg"&gt;&lt;div class="lc-bar-fill" style="width:88%;"&gt;&lt;/div&gt;&lt;/div&gt;
         &lt;/div&gt;
       &lt;/div&gt;
     &lt;/div&gt;
-    &lt;div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.35);min-height:142px;background:#141319;"&gt;
-      &lt;img src="https://s.showimg.link/FgXDq6ogSIH1.webp" alt="Luna" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" /&gt;
-      &lt;div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 48%);"&gt;&lt;/div&gt;
-      &lt;span style="position:absolute;bottom:6px;left:6px;right:6px;text-align:center;font-size:8px;letter-spacing:0.08em;background:rgba(255,255,255,0.86);color:#111;padding:2px 6px;border-radius:999px;font-weight:700;"&gt;SILVER • GLAM&lt;/span&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;div style="display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:10px;"&gt;
-    &lt;span style="background:#FFFFFF;color:#111;font-size:9px;font-weight:700;padding:3px 9px;border-radius:999px;"&gt;✦ dark glam&lt;/span&gt;
-    &lt;span style="background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.26);color:#FFF;font-size:9px;padding:3px 9px;border-radius:999px;"&gt;after midnight&lt;/span&gt;
-    &lt;span style="margin-left:auto;font-size:10px;color:rgba(255,255,255,0.7);font-weight:700;"&gt;010&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div style="background:rgba(255,255,255,0.92);color:#111115;border-radius:16px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,0.22);"&gt;
-    &lt;div&gt;
-      &lt;div style="font-size:8px;font-weight:700;letter-spacing:0.08em;color:#555;display:flex;align-items:center;gap:4px;"&gt;
-        &lt;span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:#111;"&gt;&lt;/span&gt; REC • 00:15 AM
+
+    &lt;!-- SECTION 03: INTERACTIVE TABS (JS) --&gt;
+    &lt;div class="lc-glass"&gt;
+      &lt;div class="lc-sec-head"&gt;
+        &lt;span class="lc-sec-num"&gt;03 // INTERACTIVE FILE&lt;/span&gt;
+        &lt;span style="font-size:9px;color:rgba(255,255,255,0.65);"&gt;แตะสลับอ่าน&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div style="font-size:10px;font-weight:600;margin-top:2px;line-height:1.35;"&gt;“มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้ว”&lt;/div&gt;
+      &lt;div class="lc-tabs"&gt;
+        &lt;button type="button" class="lc-tab active" onclick="var r=this.closest('.lc-glass');r.querySelectorAll('.lc-tab').forEach(function(b){b.classList.remove('active')});r.querySelectorAll('.lc-panel').forEach(function(p){p.classList.remove('active')});this.classList.add('active');r.querySelector('[data-p=bg]').classList.add('active');"&gt;เบื้องหลัง&lt;/button&gt;
+        &lt;button type="button" class="lc-tab" onclick="var r=this.closest('.lc-glass');r.querySelectorAll('.lc-tab').forEach(function(b){b.classList.remove('active')});r.querySelectorAll('.lc-panel').forEach(function(p){p.classList.remove('active')});this.classList.add('active');r.querySelector('[data-p=sec]').classList.add('active');"&gt;ความลับ&lt;/button&gt;
+        &lt;button type="button" class="lc-tab" onclick="var r=this.closest('.lc-glass');r.querySelectorAll('.lc-tab').forEach(function(b){b.classList.remove('active')});r.querySelectorAll('.lc-panel').forEach(function(p){p.classList.remove('active')});this.classList.add('active');r.querySelector('[data-p=rp]').classList.add('active');"&gt;ข้อมูลบอท&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="lc-panel active" data-p="bg"&gt;
+        เริ่มถ่ายแบบตั้งแต่อายุ 17 จนชินกับคนใส่หน้ากากในวงการแฟชั่น เธอจึงสร้างเกราะหน้านิ่งขึ้นมาป้องกันตัว แต่กับคุณ... เธอจำได้ทุกอย่างตั้งแต่กาแฟที่คุณชอบยันเวลาที่คุณนอนไม่หลับ
+      &lt;/div&gt;
+      &lt;div class="lc-panel" data-p="sec"&gt;
+        &lt;b style="color:#fff;"&gt;ความลับที่เธอไม่ยอมรับ:&lt;/b&gt; ที่คาบอมยิ้มตลอดเพราะแพ้ควันบุหรี่และเอาไว้แก้ประหม่าเวลาอยู่ใกล้คุณ แถมคืนนี้เธอตั้งใจแต่งตัวจัดเต็มเพราะรู้ว่าคุณจะมารับ
+      &lt;/div&gt;
+      &lt;div class="lc-panel" data-p="rp"&gt;
+        • โรลได้ทุกเพศ (AnyPOV) • แนวโรแมนติกสมัยใหม่ / ซึนเดเระ / Slow Burn&lt;br/&gt;
+        • รองรับ UI การ์ดวันที่ &lt;b&gt;&amp;lt;datecardF&amp;gt;&lt;/b&gt; + กล่องภารกิจ &lt;b&gt;&amp;lt;quest&amp;gt;&lt;/b&gt; + สีบทพูดไล่เฉดม่วง
+      &lt;/div&gt;
     &lt;/div&gt;
-    &lt;span style="flex-shrink:0;background:#111115;color:#FFFFFF;font-size:9px;font-weight:700;padding:4px 9px;border-radius:999px;"&gt;PLAY ▸&lt;/span&gt;
+
+    &lt;!-- SECTION 04: SCENE TIMELINE --&gt;
+    &lt;div class="lc-glass"&gt;
+      &lt;div class="lc-sec-head"&gt;
+        &lt;span class="lc-sec-num"&gt;04 // MOMENT SCENARIO&lt;/span&gt;
+        &lt;span style="font-size:9px;color:rgba(255,255,255,0.65);"&gt;เปิดฉากคืนนี้&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="lc-step"&gt;
+        &lt;span class="lc-step-n"&gt;01&lt;/span&gt;
+        &lt;div style="font-size:10.5px;line-height:1.45;color:rgba(255,255,255,0.88);"&gt;&lt;b style="color:#fff;"&gt;00:03 น. — แชตด่วนจากลูน่า:&lt;/b&gt; ส่งพิกัดห้องแต่งตัว VIP หลังเลานจ์ย่านทองหล่อ บอกแค่ว่าเบื่อคนข้างนอก&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="lc-step"&gt;
+        &lt;span class="lc-step-n"&gt;02&lt;/span&gt;
+        &lt;div style="font-size:10.5px;line-height:1.45;color:rgba(255,255,255,0.88);"&gt;&lt;b style="color:#fff;"&gt;00:15 น. — หน้ากระจก:&lt;/b&gt; เธอแกล้งทำเป็นถ่ายรูปเช็กเมคอัพ ทั้งที่จริง ๆ ชะเง้อรอเสียงเปิดประตูมาสิบกว่านาทีแล้ว&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="lc-step"&gt;
+        &lt;span class="lc-step-n"&gt;03&lt;/span&gt;
+        &lt;div style="font-size:10.5px;line-height:1.45;color:rgba(255,255,255,0.88);"&gt;&lt;b style="color:#fff;"&gt;ภารกิจของคุณ:&lt;/b&gt; ง้อคนปากแข็งตรงหน้า หรือพาเธอหนีจากอาฟเตอร์ปาร์ตี้นี้ไปด้วยกัน&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- SECTION 05: LIKES &amp; DISLIKES --&gt;
+    &lt;div class="lc-grid2"&gt;
+      &lt;div class="lc-glass" style="padding:10px;"&gt;
+        &lt;div style="font-size:9px;font-weight:800;letter-spacing:0.1em;color:#fff;margin-bottom:5px;"&gt;✦ LIKES&lt;/div&gt;
+        &lt;div style="font-size:10px;line-height:1.55;color:rgba(255,255,255,0.82);"&gt;• อมยิ้มนมสตรอว์เบอร์รี&lt;br/&gt;• กาแฟเย็นไม่หวาน&lt;br/&gt;• นั่งรถเล่นตอนดึก&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="lc-glass" style="padding:10px;"&gt;
+        &lt;div style="font-size:9px;font-weight:800;letter-spacing:0.1em;color:rgba(255,255,255,0.72);margin-bottom:5px;"&gt;✕ DISLIKES&lt;/div&gt;
+        &lt;div style="font-size:10px;line-height:1.55;color:rgba(255,255,255,0.75);"&gt;• ควันบุหรี่&lt;br/&gt;• คนพูดจาเสแสร้ง&lt;br/&gt;• การถูกปล่อยให้รอ&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- FOOTER BARCODE SVG --&gt;
+    &lt;div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);"&gt;
+      &lt;div&gt;
+        &lt;div style="font-size:8px;letter-spacing:0.16em;color:rgba(255,255,255,0.65);"&gt;RUBII AI • CHARACTER CARD&lt;/div&gt;
+        &lt;div style="font-size:10px;font-weight:700;color:#fff;margin-top:1px;"&gt;LUNA.VNT // EDITION 010&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;svg width="78" height="24" viewBox="0 0 78 24" fill="white" fill-opacity="0.85"&gt;
+        &lt;rect x="0" y="2" width="2" height="20"/&gt;&lt;rect x="4" y="2" width="1" height="20"/&gt;&lt;rect x="7" y="2" width="3" height="20"/&gt;&lt;rect x="12" y="2" width="1.5" height="20"/&gt;&lt;rect x="16" y="2" width="2.5" height="20"/&gt;&lt;rect x="21" y="2" width="1" height="20"/&gt;&lt;rect x="24" y="2" width="3" height="20"/&gt;&lt;rect x="29" y="2" width="1" height="20"/&gt;&lt;rect x="33" y="2" width="2" height="20"/&gt;&lt;rect x="37" y="2" width="1.5" height="20"/&gt;&lt;rect x="41" y="2" width="3" height="20"/&gt;&lt;rect x="46" y="2" width="1" height="20"/&gt;&lt;rect x="50" y="2" width="2" height="20"/&gt;&lt;rect x="54" y="2" width="2.5" height="20"/&gt;&lt;rect x="59" y="2" width="1" height="20"/&gt;&lt;rect x="63" y="2" width="3" height="20"/&gt;&lt;rect x="68" y="2" width="1.5" height="20"/&gt;&lt;rect x="72" y="2" width="2" height="20"/&gt;&lt;rect x="76" y="2" width="2" height="20"/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea>
 
@@ -676,20 +863,18 @@
             </div>
 
             <div class="guide-hint p-2.5 mb-2 text-[11px] text-rubiiMuted leading-relaxed">
-              <span class="text-rubiiText font-medium">จุดนำทาง AI ที่สำคัญที่สุด:</span> ปูฉากบรรยายแบบนิยาย (ไม่ต้องใส่ *) และวางตัวอย่างแท็ก HUD (<code class="text-rubiiPurple">&lt;world&gt;</code>, <code class="text-rubiiPurple">&lt;quest&gt;</code>) ให้ตรงกับกฎในสไตล์และ Regex
+              <span class="text-rubiiText font-medium">จุดนำทาง AI ที่สำคัญที่สุด:</span> ปูฉากบรรยายแบบนิยาย (ไม่ต้องใส่ *) และวางตัวอย่างแท็ก <code class="text-rubiiPurple">&lt;datecardF&gt;</code> กับ <code class="text-rubiiPurple">&lt;quest&gt;</code> ให้ตรงกับกฎในช่องการตั้งค่าโมเมนต์
             </div>
 
-            <textarea id="momentOpeningInput" rows="7" placeholder="ประโยคแรกของตัวละครในฉากนี้" class="w-full rubii-field p-3 text-xs leading-relaxed resize-none">&lt;world&gt;ห้องแต่งตัวโซน VIP คลับย่านทองหล่อ :: 00:15 น. :: เสียงเบสด้านนอกดังแผ่ว ๆ แอร์เย็นจัด&lt;/world&gt;
-
+            <textarea id="momentOpeningInput" rows="8" placeholder="ประโยคแรกของตัวละครในฉากนี้" class="w-full rubii-field p-3 text-xs leading-relaxed resize-none">&lt;datecardF&gt;วันอาทิตย์ 4 ตุลาคม 2026|ห้องแต่งตัว VIP ทองหล่อ|00:15|25°C · แอร์เย็นจัด&lt;/datecardF&gt;
 แสงไฟสีขาวนวลหน้ากระจกสะท้อนร่างของหญิงสาวผมยาวสีเงินในชุดเกาะอกสีดำและโชกเกอร์โซ่เส้นหนา ปลายนิ้วเรียวที่ติดอะไหล่สีเงินถือไอโฟนสีดำค้างไว้ตรงระดับใบหน้า ก้านอมยิ้มสีขาวคาบอยู่ที่มุมปากขณะเธอกดชัตเตอร์
 
 เสียงเปิดประตูทำให้ลูน่าชะงักเล็กน้อย เธอไม่ได้หันหลังกลับมาทันที แต่ปรายตามองเงาสะท้อนของคุณผ่านกระจกด้วยแววตาสีเทาเฉยชา
 
-“มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้วซะอีก”
+"มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้วซะอีก"
 
 เธอลดโทรศัพท์ลงวางบนเคาน์เตอร์ ก่อนหมุนตัวกลับมาพิงขอบโต๊ะแล้วใช้ปลายนิ้วเกี่ยวสายโซ่ตรงคอเล่นเบา ๆ สายตายังคงจ้องคุณนิ่งเหมือนกำลังรอฟังคำแก้ตัว
 
-&lt;bond lv="2" trust="42%" mood="แอบงอนแต่เก๊กนิ่ง" note="จริง ๆ ดีใจที่มา แต่ไม่มีทางพูดออกไปตรง ๆ หรอก" /&gt;
 &lt;quest&gt;ง้อหรืออธิบายเหตุผลที่มาช้า แล้วถามว่าเธอเรียกคุณมาที่นี่ทำไมตอนดึก&lt;/quest&gt;</textarea>
           </div>
 
@@ -733,28 +918,37 @@
             </div>
 
             <div class="guide-hint p-2.5 mb-2.5 text-[11px] text-rubiiMuted leading-relaxed">
-              <span class="text-rubiiText font-medium">ช่องวางบริบทฉาก + กฎ OOC &amp; แท็กเฉพาะของเรื่อง:</span> สามารถออกแบบชื่อแท็กเองได้อิสระเพื่อให้ตรงกับ Regex ที่เขียน เช่น <code class="text-rubiiPurple">&lt;world&gt;</code> <code class="text-rubiiPurple">&lt;bond ... /&gt;</code> <code class="text-rubiiPurple">&lt;quest&gt;</code> และ <code class="text-rubiiPurple">&lt;log&gt;</code>
+              <span class="text-rubiiText font-medium">แยกหัวข้อ OOC และคำสั่ง UI ชัดเจน:</span> แบ่งเป็น <code class="text-rubiiPurple">====== ooc ควบคุมฉาก =====</code>, <code class="text-rubiiPurple">====== ui วันที่ =====</code> และ <code class="text-rubiiPurple">====== ui ภารกิจ =====</code> เพื่อให้ AI อ่านง่ายและไม่สับสน
             </div>
 
             <div class="bg-rubiiInput rounded-2xl p-3 border border-transparent focus-within:border-rubiiPurple/50 transition">
-              <textarea id="momentSettingInput" rows="11" placeholder="เวลา:&#10;สถานที่:&#10;ภูมิหลัง:&#10;ความสัมพันธ์ของคุณตอนนี้:" class="w-full bg-transparent text-[11px] font-mono text-rubiiText leading-relaxed resize-none focus:outline-none">เวลา: หลังเที่ยงคืน คืนวันเสาร์
+              <textarea id="momentSettingInput" rows="16" placeholder="เวลา:&#10;สถานที่:&#10;ภูมิหลัง:&#10;ความสัมพันธ์ของคุณตอนนี้:" class="w-full bg-transparent text-[11px] font-mono text-rubiiText leading-relaxed resize-y focus:outline-none app-scroll">เวลา: หลังเที่ยงคืน คืนวันเสาร์
 สถานที่: ห้องแต่งตัวโซน VIP หลังเลานจ์ย่านทองหล่อ
 ภูมิหลัง: ลูน่าเพิ่งเสร็จงานอาฟเตอร์ปาร์ตี้และเบื่อคนข้างนอก เลยส่งแชตเรียก {{user}} ให้มารับหรือมาอยู่เป็นเพื่อน
 ความสัมพันธ์ของคุณตอนนี้: คนสนิทที่รู้ทันกันทุกเรื่อง (กึ่งเพื่อนสนิทกึ่งคนคุยที่ยังไม่ยอมเปิดปาก)
 
-[OOC: กฎการเล่าเรื่องแบบ Visual Novel]
-1. ใช้ภาษาไทยสละสลวยแบบนิยายร่วมสมัย บรรยายฉากและภาษากายโดยไม่ต้องใส่เครื่องหมาย * และใช้ “คำพูด” ขึ้นย่อหน้าใหม่เมื่อเปลี่ยนผู้พูด
+====== ooc ควบคุมฉาก =====
+1. ใช้ภาษาไทยสละสลวยแบบนิยายร่วมสมัย บรรยายฉากและภาษากายโดยไม่ต้องใส่เครื่องหมาย * และใช้ "..." ขึ้นย่อหน้าใหม่เมื่อเปลี่ยนผู้พูด
 2. เขียนความยาวประมาณ 3-4 ย่อหน้า เน้นบรรยากาศ ประสาทสัมผัส และปฏิกิริยาที่สมจริงตามนิสัย {{char}}
 3. ห้ามคิด พูด หรือตัดสินใจแทน {{user}} ให้จบข้อความด้วยจังหวะที่เปิดทางให้ผู้เล่นเลือกโต้ตอบเอง
-4. หากมีตัวละครรอง (NPC) ปรากฏตัว ให้มีบุคลิกและเหตุผลของตัวเอง ไม่ยอมตามผู้เล่นทุกอย่าง
+4. เดินเรื่องไปข้างหน้าทุกเทิร์น ไม่วนซ้ำประโยคเดิม
 
-[OOC: แท็ก HUD สำหรับ Regex (ออกแบบเองได้)]
-- ขึ้นต้นข้อความด้วยแท็กฉาก:
-  &lt;world&gt;สถานที่ :: เวลา :: สภาพอากาศและบรรยากาศ&lt;/world&gt;
-- ปิดท้ายข้อความด้วย 3 แท็กนี้เสมอ (พิมพ์บรรทัดละแท็ก):
-  &lt;bond lv="1-5" trust="0-100%" mood="อารมณ์ตอนนี้" note="ความคิดสั้น ๆ ในใจต่อ {{user}}" /&gt;
-  &lt;quest&gt;เป้าหมาย หรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้&lt;/quest&gt;
-  &lt;log&gt;สรุปเหตุการณ์สำคัญล่าสุดสั้น ๆ 1-2 ประโยค เพื่อกันลืมบริบท&lt;/log&gt;</textarea>
+====== ui วันที่ =====
+ทุกครั้งที่ AI ตอบกลับ ต้องแสดงแท็ก &lt;datecardF&gt;...&lt;/datecardF&gt; เป็นบรรทัดแรกสุด ก่อนคำบรรยาย บทสนทนา การกระทำ และแท็กอื่นทั้งหมด โดยไม่มีข้อยกเว้น
+
+รูปแบบที่ต้องใช้:
+&lt;datecardF&gt;วันที่|สถานที่|เวลา|สภาพอากาศ&lt;/datecardF&gt;
+
+ตัวอย่าง:
+&lt;datecardF&gt;วันอาทิตย์ 4 ตุลาคม 2026|กรุงเทพมหานคร|21:29|29°C · มีเมฆมาก&lt;/datecardF&gt;
+
+ต้องแสดงแท็กพร้อมข้อมูลให้ครบในบรรทัดเดียวทุกคำตอบ แม้ข้อมูลจะไม่เปลี่ยนแปลง โดยใช้ข้อมูลให้ตรงกับฉากปัจจุบัน ห้ามมีข้อความหรือบรรทัดว่างก่อนแท็ก ห้ามครอบแท็กด้วยกรอบโค้ด ห้ามเปลี่ยนชื่อแท็ก ห้ามสลับลำดับข้อมูล และต้องมีเครื่องหมาย | คั่นข้อมูล 3 ตัวเท่านั้น
+
+====== ui ภารกิจ =====
+ทุกครั้งหลังจบเนื้อเรื่อง ให้ปิดท้ายด้วยแท็ก &lt;quest&gt;...&lt;/quest&gt; 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้
+
+รูปแบบที่ต้องใช้:
+&lt;quest&gt;เป้าหมายสั้น ๆ ในฉากนี้&lt;/quest&gt;</textarea>
 
               <div class="flex flex-wrap gap-1.5 pt-2 pb-2.5 border-b border-white/10">
                 <button onclick="openSheet('promptSheet')" class="px-2.5 py-1 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-[10px] font-medium hover:bg-rubiiPurple hover:text-rubiiBg transition">
@@ -784,12 +978,58 @@
               </span>
             </div>
             <div class="guide-hint p-2 mb-2 text-[11px] text-rubiiMuted">
-              ทำเป็นฟอร์มหัวข้อสั้น ๆ ให้ผู้เล่นลบและกรอกตัวตนของตัวเองได้สะดวก
+              ทำเป็นฟอร์มหัวข้อครบ 7 หมวด + สรุปเหตุการณ์ ให้ผู้เล่นลบและกรอกตัวตนของตัวเองได้สะดวก
             </div>
-            <textarea id="playerRoleInput" rows="4" placeholder="ชื่อ เพศ และความสัมพันธ์ของคุณกับตัวละคร" class="w-full rubii-field p-3 text-xs leading-relaxed resize-none">=== (ลบและแก้ไขได้ทั้งหมด) ===
-1. ข้อมูลพื้นฐาน: ชื่อ / เพศ / อายุ
-2. บทบาทในฉาก: ช่างภาพส่วนตัว หรือคนสนิทที่ลูน่าไว้ใจให้มารับตอนดึก
-3. สิ่งของติดตัวหรือจุดเด่น: (เติมได้ตามต้องการ เช่น เสื้อคลุมสำรองที่พกมาให้เธอ)</textarea>
+            <textarea id="playerRoleInput" rows="13" placeholder="ชื่อ เพศ และความสัมพันธ์ของคุณกับตัวละคร" class="w-full rubii-field p-3 text-[11px] leading-relaxed resize-y app-scroll">=== (ลบและแก้ไขได้ทั้งหมด) ===
+
+1. ข้อมูลพื้นฐาน
+• ชื่อจริง / ชื่อเล่น / ฉายา
+• ชื่อที่ให้ตัวละครเรียก
+• สรรพนาม (ฉัน/ผม/เรา ฯลฯ)
+• อายุ, เพศ, วันเกิด/ราศี, สัญชาติ
+
+2. รูปลักษณ์
+• ส่วนสูง/น้ำหนัก/รูปร่าง
+• ผม, ตา, สีผิว
+• จุดเด่น (ไฝ รอยสัก เสียง กลิ่น)
+• สไตล์การแต่งตัว, เครื่องประดับ
+
+3. บุคลิกและนิสัย
+• นิสัยหลัก 3-5 ข้อ
+• นิสัยเวลาอยู่กับคนสนิท / เวลาอยู่กับคนไม่สนิท
+• นิสัยเสีย, จุดอ่อน, สิ่งที่กลัว
+• ท่าทางหรือคำพูดติดปาก
+
+4. อาชีพและสถานะ
+• อาชีพ :
+• ฐานะ / ชนชั้น / ตำแหน่ง
+• ชื่อเสียงในสายตาคนอื่น
+
+5. ข้อมูลโซเชียล
+• แพลตฟอร์มที่ใช้ (IG, X, TikTok ฯลฯ) และชื่อบัญชี
+• ประเภทเนื้อหาที่โพสต์ / จำนวนผู้ติดตาม
+• สถานะบัญชี (สาธารณะ/ส่วนตัว/บัญชีลับ)
+• พฤติกรรมออนไลน์ (ตอบแชทเร็วหรือช้า, ชอบสตอรี่, ชอบอ่านไม่ตอบ)
+• วงสังคม: กลุ่มเพื่อน, ชมรม, คนรอบตัวที่เกี่ยวข้อง
+
+6. ความชอบและไม่ชอบ
+• อาหาร, เพลง, งานอดิเรก
+• สิ่งที่ชอบ / สิ่งที่เกลียด
+• สัตว์เลี้ยง
+
+7. ชื่อสถานที่ในเรื่อง (ตั้งเองสมมุติเอง)
+• บ้าน, คอนโด
+• โรงเรียน, มหาลัย, ที่ทำงาน
+
+====== สรุปเหตุการณ์ / บันทึกความจำ ======
+-
+-
+-</textarea>
+            <div class="flex justify-end mt-1.5">
+              <button onclick="copyField('playerRoleInput', 'คัดลอกเทมเพลตบทบาทผู้เล่นแล้ว')" class="px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted text-[10px] hover:text-rubiiText transition inline-flex items-center gap-1">
+                <i data-lucide="copy" class="w-2.5 h-2.5"></i> คัดลอกบทบาทผู้เล่น
+              </button>
+            </div>
           </div>
         </section>
 
@@ -802,7 +1042,7 @@
                 สไตล์และ Regex
                 <span class="px-1.5 py-0.5 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-[9px] font-semibold">กดดูตัวอย่าง</span>
               </span>
-              <span class="guide-hint inline-block mt-1 px-2 py-0.5 text-[10px] text-rubiiMuted">ครบ 4 แท็บ: แท็กตกแต่ง, CSS ส่วนกลาง, Regex, สไตล์เริ่มต้น (อย่างละ 1 ตัวอย่าง)</span>
+              <span class="guide-hint inline-block mt-1 px-2 py-0.5 text-[10px] text-rubiiMuted">ครบ 4 แท็บ: แท็กตกแต่ง, CSS ส่วนกลาง, Regex, สไตล์เริ่มต้น</span>
             </div>
             <span class="text-xs text-rubiiPurple flex items-center gap-1 shrink-0">ตั้งค่าสไตล์แชท <i data-lucide="chevron-right" class="w-4 h-4"></i></span>
           </button>
@@ -852,11 +1092,79 @@
     </div>
 
     <!-- ===================================================== -->
+    <!-- FULLSCREEN OVERLAY: ตัวอย่างหน้าแชท Rubii AI           -->
+    <!-- ===================================================== -->
+    <div id="chatScreen" class="absolute inset-0 bg-[#09080D] z-30 hidden flex-col overflow-hidden fade-in">
+      <!-- iOS Status Bar (Desktop Frame) -->
+      <div class="hidden sm:flex items-center justify-between px-7 pt-3 pb-1 shrink-0 select-none text-[12px] font-semibold text-rubiiText">
+        <span class="flex items-center gap-1">19:58 <span class="text-[10px]">♥</span></span>
+        <div class="w-24 h-6 bg-black border border-white/10 rounded-full flex items-center justify-end pr-2">
+          <span class="w-2 h-2 rounded-full bg-[#1C1C24] border border-white/10"></span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="flex items-end gap-[1.5px] h-2.5">
+            <span class="w-[2px] h-1 bg-rubiiText rounded-full"></span>
+            <span class="w-[2px] h-1.5 bg-rubiiText rounded-full"></span>
+            <span class="w-[2px] h-2 bg-rubiiText rounded-full"></span>
+            <span class="w-[2px] h-2.5 bg-rubiiText rounded-full"></span>
+          </span>
+          <span class="text-[10px]">5G</span>
+          <span class="px-1.5 py-[1px] rounded-[4px] bg-emerald-400 text-rubiiBg text-[9px] font-bold leading-tight">52</span>
+        </div>
+      </div>
+
+      <!-- Chat Top Header -->
+      <div class="px-3.5 py-2.5 border-b border-white/10 bg-[#0D0C12]/95 backdrop-blur flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="closeChatScreen()" class="w-8 h-8 rounded-full flex items-center justify-center text-rubiiText/90 hover:bg-white/5 transition shrink-0" aria-label="กลับหน้าตั้งค่า">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <img src="https://s.showimg.link/FgXDq6ogSIH1.webp" alt="Luna" onerror="this.onerror=null;this.src='https://placehold.co/80x80/26252D/C4A5FF?text=L';" class="w-9 h-9 rounded-full object-cover object-top border border-rubiiPurple/40 shrink-0" />
+          <div class="min-w-0">
+            <div class="text-sm font-semibold text-rubiiText truncate">ลูน่า (Luna)</div>
+            <div class="text-[10px] text-rubiiMuted truncate">หน้ากระจกหลังเที่ยงคืน • ตัวอย่างแชท</div>
+          </div>
+        </div>
+
+        <!-- Toggle Rendered UI vs Raw Tags -->
+        <button id="chatRawToggleBtn" onclick="toggleChatRawMode()" class="px-2.5 py-1.5 rounded-full bg-rubiiPurpleSoft border border-rubiiPurple/30 text-[10px] font-semibold text-rubiiPurple hover:bg-rubiiPurple hover:text-rubiiBg transition shrink-0">
+          ดูโค้ดดิบ
+        </button>
+      </div>
+
+      <!-- Chat Messages Feed -->
+      <div id="chatMessages" class="flex-1 min-h-0 overflow-y-auto app-scroll px-3.5 py-4 space-y-4">
+        <!-- Populated by renderDemoChatMessages() -->
+      </div>
+
+      <!-- Quick Reply Chips + Chat Input Bar -->
+      <div class="px-3.5 pt-2 pb-1.5 bg-[#0D0C12] border-t border-white/10 space-y-2 shrink-0">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 text-[10px]">
+          <span class="text-rubiiMuted shrink-0">ลองพิมพ์ตอบ:</span>
+          <button onclick="sendDemoChat('ยื่นเสื้อคลุมสีดำคลุมไหล่ให้เธอ &quot;แอร์เย็นขนาดนี้ เดี๋ยวก็ไม่สบายหรอก&quot;')" class="px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiText/90 hover:bg-rubiiPurpleSoft hover:text-rubiiPurple transition shrink-0">ยื่นเสื้อคลุมให้</button>
+          <button onclick="sendDemoChat('เดินเข้าไปใกล้แล้วแกล้งดึงก้านอมยิ้มออกเบา ๆ &quot;ไหนบอกมาสิ เรียกมาดึก ๆ มีอะไร&quot;')" class="px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiText/90 hover:bg-rubiiPurpleSoft hover:text-rubiiPurple transition shrink-0">แกล้งดึงอมยิ้ม</button>
+        </div>
+
+        <form onsubmit="handleChatFormSubmit(event)" class="flex items-center gap-2">
+          <input id="demoChatInput" type="text" placeholder="พิมพ์ข้อความโต้ตอบกับลูน่า..." class="flex-1 rubii-field px-3.5 py-2.5 text-xs" />
+          <button type="submit" class="w-10 h-10 rounded-full bg-rubiiPurple text-rubiiBg flex items-center justify-center hover:opacity-90 transition shrink-0" aria-label="ส่งข้อความ">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- iOS Home Indicator -->
+      <div class="py-2 bg-[#0D0C12] flex justify-center shrink-0">
+        <div class="w-32 h-1 rounded-full bg-rubiiText/80"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
     <!-- BOTTOM SHEETS & MODALS                                -->
     <!-- ===================================================== -->
     <div id="sheetBackdrop" onclick="closeAllSheets()" class="absolute inset-0 bg-black/75 backdrop-blur-[2px] z-40 hidden"></div>
 
-    <!-- Sheet 0: สไตล์และ Regex (Authentic Rubii 4-Tab Modal, 1 Original Example Each) -->
+    <!-- Sheet 0: สไตล์และ Regex (Authentic Rubii 4-Tab Modal) -->
     <div id="regexSheet" class="sheet-modal absolute inset-x-3 top-12 bottom-6 bg-[#1C1B22] border border-white/10 rounded-3xl z-50 hidden flex-col overflow-hidden shadow-2xl">
       <!-- Modal Header -->
       <div class="px-4 pt-4 pb-2 flex items-center justify-between shrink-0">
@@ -877,11 +1185,10 @@
       <!-- Modal Scrollable Content -->
       <div class="flex-1 min-h-0 overflow-y-auto app-scroll p-4 space-y-3">
 
-        <!-- TAB 1: แท็กตกแต่ง (Exact App Fields + 1 Original Example: quest) -->
+        <!-- TAB 1: แท็กตกแต่ง -->
         <div id="rxTab-tag" class="rx-panel space-y-3 fade-in">
           <p class="text-[11px] text-rubiiMuted">ใช้ <span class="text-rubiiText font-mono">$1</span> เพียงหนึ่งตำแหน่งสำหรับเนื้อหา (จับแท็กเปิด-ปิดแบบง่าย เช่น <code class="text-rubiiPurple">&lt;quest&gt;...&lt;/quest&gt;</code>)</p>
 
-          <!-- 1 Collapsible Tag Item (Authentic Fields) -->
           <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden">
             <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/5">
               <button onclick="showToast('ตัวอย่างปุ่มลบแท็กตกแต่ง')" class="text-xs font-medium text-rose-400 hover:text-rose-300 transition">ลบ</button>
@@ -923,7 +1230,7 @@
           </button>
         </div>
 
-        <!-- TAB 2: CSS ส่วนกลาง (1 Original Example) -->
+        <!-- TAB 2: CSS ส่วนกลาง -->
         <div id="rxTab-css" class="rx-panel hidden space-y-3 fade-in">
           <p class="text-[11px] text-rubiiMuted leading-relaxed">
             กฎจะมีผลกับทุกข้อความ ถ้าต้องการเปลี่ยนเฉพาะข้อความผู้ใช้ ให้ขึ้นต้นตัวเลือกด้วย <code class="text-rubiiPurple">.rubii-message-user</code> ถ้าเฉพาะข้อความตัวละคร ให้ใช้ <code class="text-rubiiPurple">.rubii-message-character</code> เช่น <code class="text-rubiiText/90">.rubii-message-user p { color: #a78bfa; }</code> ทำให้เฉพาะตัวอักษรของผู้ใช้เป็นสีม่วง และ <code class="text-rubiiText/90">.rubii-message-character { background: #1e1b2e; }</code> ใส่สีพื้นให้ทุกข้อความของตัวละคร
@@ -936,109 +1243,38 @@
                 <i data-lucide="copy" class="w-3 h-3"></i> คัดลอก
               </button>
             </div>
-            <textarea id="globalCssExample" rows="13" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-y app-scroll">@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&display=swap');
-
-/* 1 ตัวอย่าง CSS ส่วนกลาง: ธีมขาวใสสำหรับลูน่า */
-.rubii-message-character {
-  font-family: 'Noto Sans Thai', sans-serif;
-  background: linear-gradient(160deg, #17161f 0%, #100f15 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
-  padding: 14px;
-}
-
-.rubii-message-user p {
-  color: #e4d4ff;
-}
-
-/* ตกแต่งแถบฉากจาก Regex (&lt;world&gt;) และกล่องภารกิจ (&lt;quest&gt;) */
-.luna-world {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 14px;
-  padding: 8px 12px;
-  margin-bottom: 10px;
-}
-
-.luna-quest {
-  margin-top: 10px;
-  background: rgba(196, 165, 255, 0.1);
-  border: 1px solid rgba(196, 165, 255, 0.35);
-  border-radius: 12px;
-  padding: 8px 10px;
-}</textarea>
+            <div class="flex flex-wrap gap-1.5 mb-2 text-[10px]">
+              <button onclick="loadCssPreset('datecardF', this)" class="css-preset-btn px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition">CSS กรอบวันที่ (datecardF)</button>
+              <button onclick="loadCssPreset('luna', this)" class="css-preset-btn px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">CSS ธีมลูน่า (world/quest)</button>
+            </div>
+            <textarea id="globalCssExample" rows="13" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-y app-scroll">.datecardF{ position:relative; width:calc(100% - 24px); margin:16px auto; border-radius:15px; overflow:hidden; box-sizing:border-box; background:linear-gradient(rgba(8,10,16,.16),rgba(8,10,16,.26)),url("https://s.showimg.link/0VqTdXAtNqc6.gif") center / cover no-repeat; border:1.5px solid rgba(255,255,255,.24); box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06); color:#fff; }
+.datecardF *{box-sizing:border-box;}
+.datecardF small{display:block;margin-bottom:4px;font-size:5px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.68);white-space:nowrap;}
+.datecardF b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.52);}
+.datecardF-inner{padding:18px 15px 15px;text-align:center;}
+.datecardF-date b{font-size:9px;font-weight:800;letter-spacing:.8px;}
+.datecardF-time{margin:3px 0 9px;}
+.datecardF-time b{display:block;font-size:31px;line-height:1;font-weight:900;}
+.datecardF-line{width:42px;height:1px;margin:0 auto 9px;background:rgba(255,255,255,.48);}
+.datecardF-location b{font-size:11px;font-weight:800;}
+.datecardF-weather{margin-top:6px;}
+.datecardF-weather b{font-size:9px;font-weight:700;}</textarea>
           </div>
         </div>
 
-        <!-- TAB 3: Regex (Exact App Fields + 1 Original Example: world) -->
-        <div id="rxTab-regex" class="rx-panel hidden space-y-3 fade-in">
-          <p class="text-[11px] text-rubiiMuted">จับข้อความที่มีหลายช่องคั่นด้วยสัญลักษณ์ เช่น <code class="text-rubiiPurple">&lt;world&gt;สถานที่ :: เวลา :: บรรยากาศ&lt;/world&gt;</code> แล้วดึงไปใส่ <code class="text-rubiiText">$1</code> <code class="text-rubiiText">$2</code> <code class="text-rubiiText">$3</code></p>
-
-          <!-- 1 Collapsible Regex Item (Authentic Fields) -->
-          <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden">
-            <div class="px-3.5 py-2.5 flex items-center justify-between border-b border-white/5">
-              <button onclick="showToast('ตัวอย่างปุ่มลบกฎ Regex')" class="text-xs font-medium text-rose-400 hover:text-rose-300 transition">ลบ</button>
-              <div class="flex items-center gap-2.5 text-rubiiMuted">
-                <i data-lucide="arrow-up" class="w-3.5 h-3.5 opacity-60"></i>
-                <i data-lucide="arrow-down" class="w-3.5 h-3.5 opacity-60"></i>
-                <button onclick="document.getElementById('regexItemBody').classList.toggle('hidden')" class="hover:text-rubiiText">
-                  <i data-lucide="chevron-up" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-            <div id="regexItemBody" class="px-3.5 py-3 space-y-3">
-              <div>
-                <label class="block text-xs font-medium text-rubiiText mb-1.5">ชื่อ (ไม่บังคับ)</label>
-                <input type="text" value="แถบฉาก (world)" placeholder="ตั้งชื่อกฎเพื่อให้หาง่าย" class="w-full rubii-field px-3 py-2 text-xs" />
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-rubiiText mb-1.5">ใช้กับ</label>
-                <select class="w-full rubii-field px-3 py-2 text-xs text-rubiiText">
-                  <option value="all">ข้อความทั้งหมด</option>
-                  <option value="user">ข้อความผู้ใช้</option>
-                  <option value="char" selected>ข้อความตัวละคร</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-medium text-rubiiText mb-1.5">ค้นหาใน</label>
-                <select onchange="updateSearchInHint(this)" class="w-full rubii-field px-3 py-2 text-xs text-rubiiText">
-                  <option value="raw" selected>เนื้อหาต้นฉบับ (รวมแท็ก HTML)</option>
-                  <option value="display">ข้อความที่แสดง (ไม่แตะแท็ก HTML)</option>
-                </select>
-                <p id="searchInHint" class="text-[10px] text-rubiiMuted mt-1.5 leading-relaxed">จับคู่กับคำตอบตามที่เขียนไว้ทั้งหมด รวมถึงแท็ก HTML แอตทริบิวต์ และ CSS เหมาะสำหรับแทนที่มาร์กเกอร์หรือโครงสร้าง เช่น เปลี่ยน &lt;world&gt;...&lt;/world&gt; เป็นการ์ด</p>
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label class="text-xs font-medium text-rubiiText">นิพจน์ /pattern/flags</label>
-                  <button onclick="copyField('regexPatternExample', 'คัดลอกนิพจน์ Regex แล้ว')" class="text-[10px] text-rubiiPurple hover:underline">คัดลอก</button>
-                </div>
-                <input id="regexPatternExample" type="text" value="/&lt;world&gt;(.*?)::(.*?)::(.*?)&lt;\/world&gt;/g" placeholder="/pattern/g" class="w-full rubii-field px-3 py-2 text-[11px] font-mono" />
-                <p class="text-[10px] text-rubiiMuted mt-1">กรอกนิพจน์ในรูปแบบ /pattern/flags เช่น /"(.+?)"/g</p>
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-1.5">
-                  <label class="text-xs font-medium text-rubiiText">ข้อความแทนที่</label>
-                  <button onclick="copyField('regexReplaceExample', 'คัดลอกข้อความแทนที่แล้ว')" class="text-[10px] text-rubiiPurple hover:underline">คัดลอก</button>
-                </div>
-                <textarea id="regexReplaceExample" rows="6" class="w-full rubii-field p-2.5 text-[11px] font-mono leading-relaxed resize-none">&lt;div class="luna-world"&gt;
-  &lt;div class="luna-world-top"&gt;
-    &lt;span&gt;📍 $1&lt;/span&gt;
-    &lt;span class="luna-world-time"&gt;$2&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;div class="luna-world-atm"&gt;$3&lt;/div&gt;
-&lt;/div&gt;</textarea>
-              </div>
-            </div>
+        <!-- TAB 3: Regex (Authentic Collapsible Rule Rows) -->
+        <div id="rxTab-regex" class="rx-panel hidden space-y-2.5 fade-in">
+          <div id="regexAccordionList" class="space-y-2.5">
+            <!-- Populated by renderRegexAccordion() -->
           </div>
 
-          <button onclick="showToast('ในแอปจริงกด + เพิ่มกฎ เพื่อเพิ่ม Regex ตัวอื่นได้')" class="w-full py-2.5 rounded-xl bg-rubiiInput/80 border border-white/5 text-xs font-medium text-rubiiText/90 hover:bg-rubiiInput transition">
+          <button onclick="showToast('ในแอปจริงกด + เพิ่มกฎ เพื่อเพิ่ม Regex ตัวอื่นได้')" class="w-full py-3 rounded-2xl bg-[#24232C] border border-white/5 text-xs font-medium text-rubiiText/90 hover:bg-rubiiInput transition">
             + เพิ่มกฎ
           </button>
         </div>
 
         <!-- TAB 4: สไตล์เริ่มต้น (Exact 13 Interactive Cards from App) -->
         <div id="rxTab-default" class="rx-panel hidden space-y-4 fade-in">
-          <!-- Counter Header -->
           <div class="flex items-center justify-between">
             <div>
               <div class="text-sm font-semibold text-rubiiText">เปิดอยู่ <span id="defaultStyleCount" class="text-rubiiPurple">9</span> / 13</div>
@@ -1049,11 +1285,10 @@
             </button>
           </div>
 
-          <!-- Group 1: บทพูดและตัวอักษร (4 Cards) -->
+          <!-- Group 1 -->
           <div class="space-y-2">
             <h4 class="text-xs font-medium text-rubiiMuted">บทพูดและตัวอักษร</h4>
             <div class="grid grid-cols-2 gap-2.5">
-              <!-- 1. บทสนทนาสี (Default OFF) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center text-xs font-medium text-emerald-300">“ยินดีต้อนรับ!”</div>
                 <div class="p-2.5 space-y-2">
@@ -1064,7 +1299,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 2. ตัวเอียงสี (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center text-xs italic text-amber-300">ลมกลางคืนเย็น ๆ</div>
                 <div class="p-2.5 space-y-2">
@@ -1075,7 +1309,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 3. ตัวหนาสี (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center text-xs font-bold text-amber-300">ซื้อสำเร็จ</div>
                 <div class="p-2.5 space-y-2">
@@ -1086,7 +1319,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 4. เงาตัวอักษร (Default OFF) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center text-xs text-rubiiText" style="text-shadow: 0 2px 6px rgba(0,0,0,0.85);">เมืองยามค่ำ</div>
                 <div class="p-2.5 space-y-2">
@@ -1100,11 +1332,10 @@
             </div>
           </div>
 
-          <!-- Group 2: ย่อหน้าและบล็อก (7 Cards) -->
+          <!-- Group 2 -->
           <div class="space-y-2">
             <h4 class="text-xs font-medium text-rubiiMuted">ย่อหน้าและบล็อก</h4>
             <div class="grid grid-cols-2 gap-2.5">
-              <!-- 5. โน้ตข้างบรรทัด (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center">
                   <div class="w-full border-l-2 border-rubiiPurple bg-white/5 px-2 py-1 text-[11px] font-mono text-rubiiText/90 rounded-r">21:40</div>
@@ -1117,7 +1348,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 6. หัวข้อพับได้ (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center">
                   <div class="w-full rounded-lg border border-white/10 bg-[#1E1D25] px-2.5 py-1.5 text-[11px] text-rubiiText">▸ ระบบแจ้ง</div>
@@ -1130,7 +1360,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 7. เส้นข้างคำอ้างอิง (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center">
                   <div class="border-l-2 border-rubiiPurple pl-2 text-[11px] text-rubiiText/85">ระบบ: เช็กอินสำเร็จ</div>
@@ -1143,7 +1372,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 8. ตารางอ่านง่าย (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex flex-col justify-center text-[10px]">
                   <div class="bg-white/10 px-2 py-0.5 text-rubiiText font-medium rounded-t">พลังงาน</div>
@@ -1157,7 +1385,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 9. เส้นแบ่งฉาก (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center">
                   <div class="w-full h-[1px] bg-white/25"></div>
@@ -1170,7 +1397,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 10. ไฮไลต์ในบรรทัด (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex items-center gap-1.5 text-[11px] text-rubiiText/90">
                   <span>ได้รับ</span>
@@ -1184,7 +1410,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 11. แถบความคืบหน้า (Default ON) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-3 flex flex-col justify-center gap-1.5">
                   <span class="text-[11px] text-rubiiText/90">ความไว้ใจ 82%</span>
@@ -1203,11 +1428,10 @@
             </div>
           </div>
 
-          <!-- Group 3: ข้อความของคุณ (2 Cards) -->
+          <!-- Group 3 -->
           <div class="space-y-2">
             <h4 class="text-xs font-medium text-rubiiMuted">ข้อความของคุณ</h4>
             <div class="grid grid-cols-2 gap-2.5">
-              <!-- 12. การ์ดสีเทาของผู้เล่น (Default OFF) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-2.5 flex items-center justify-center">
                   <span class="px-2.5 py-1.5 rounded-xl bg-white/15 text-[10px] text-rubiiText">ขอโทษที่มาช้า</span>
@@ -1220,7 +1444,6 @@
                   </div>
                 </div>
               </div>
-              <!-- 13. การ์ดนุ่มของผู้เล่น (Default OFF) -->
               <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden flex flex-col">
                 <div class="h-14 bg-[#26252D] px-2.5 flex items-center justify-center">
                   <span class="px-2.5 py-1.5 rounded-xl bg-rubiiPurpleSoft border border-rubiiPurple/30 text-[10px] text-rubiiText">ขอโทษที่มาช้า</span>
@@ -1237,26 +1460,24 @@
           </div>
         </div>
 
-        <!-- Live Rendered Preview Box (Toggled by 👁️ ดูตัวอย่าง) -->
+        <!-- Live Rendered Preview Box -->
         <div id="regexLivePreview" class="hidden rounded-2xl bg-[#0D0C12] border border-rubiiPurple/40 p-3.5 space-y-2 fade-in">
           <div class="flex items-center justify-between text-[10px] text-rubiiPurple font-semibold">
-            <span>👁️ ตัวอย่างผลลัพธ์จริงในหน้าแชต (ลูน่า)</span>
+            <span>👁️ ตัวอย่างผลลัพธ์จริง (กรอบวันที่ + สีแชท Char)</span>
             <button onclick="document.getElementById('regexLivePreview').classList.add('hidden')" class="text-rubiiMuted hover:text-rubiiText">ซ่อน</button>
           </div>
-          <!-- Simulated Character Bubble -->
           <div class="rounded-2xl p-3 border border-white/15 bg-gradient-to-br from-[#17161F] to-[#100F15] text-xs leading-relaxed">
-            <!-- Rendered from Regex: <world> -->
-            <div class="luna-world">
-              <div class="luna-world-top">
-                <span>📍 ห้องแต่งตัวโซน VIP ทองหล่อ</span>
-                <span class="luna-world-time">00:15 น.</span>
+            <div class="datecardF">
+              <div class="datecardF-inner">
+                <div class="datecardF-date"><b>วันอาทิตย์ 4 ตุลาคม 2026</b></div>
+                <div class="datecardF-time"><b>21:29</b></div>
+                <div class="datecardF-line"></div>
+                <div class="datecardF-location"><b>กรุงเทพมหานคร</b></div>
+                <div class="datecardF-weather"><b>29°C · มีเมฆมาก</b></div>
               </div>
-              <div class="luna-world-atm">เสียงเบสด้านนอกดังแผ่ว ๆ แอร์เย็นจัด</div>
             </div>
-            <!-- Narrative & Dialogue -->
             <p class="text-[#B6B4C2] mb-2">ลูน่าปรายตามองเงาสะท้อนของคุณผ่านกระจก ก่อนวางไอโฟนลงบนเคาน์เตอร์</p>
-            <p class="text-white font-medium">“มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้วซะอีก”</p>
-            <!-- Rendered from แท็กตกแต่ง: <quest> -->
+            <p class="font-medium"><span style="background: linear-gradient(90deg, #e5d4ff 0%, #b886f8 50%, #8f5ce6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">"มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้วซะอีก"</span></p>
             <div class="luna-quest">
               <span class="luna-quest-label">✦ ภารกิจฉากนี้</span>
               <div class="text-[11px] text-rubiiText/90">ง้อหรืออธิบายเหตุผลที่มาช้า แล้วถามว่าเธอเรียกคุณมาที่นี่ทำไมตอนดึก</div>
@@ -1266,7 +1487,7 @@
 
       </div>
 
-      <!-- Modal Footer (Exact Rubii Floating Preview + Purple เสร็จสิ้น) -->
+      <!-- Modal Footer -->
       <div class="px-4 pb-4 pt-2 border-t border-white/5 space-y-2.5 shrink-0 bg-[#1C1B22]">
         <div class="flex justify-end">
           <button onclick="toggleRegexPreview()" class="px-3.5 py-1.5 rounded-full bg-[#2A2933] border border-white/10 text-xs font-medium text-rubiiText inline-flex items-center gap-1.5 hover:border-rubiiPurple transition">
@@ -1279,7 +1500,7 @@
       </div>
     </div>
 
-    <!-- Sheet 1: คลัง Prompt & OOC (Book icon / ดูบทแนะนำ) -->
+    <!-- Sheet 1: คลัง Prompt & OOC -->
     <div id="promptSheet" class="sheet-modal absolute inset-x-0 bottom-0 max-h-[86%] bg-rubiiCard border-t border-rubiiBorder rounded-t-3xl z-50 hidden flex-col overflow-hidden">
       <div class="p-4 border-b border-rubiiBorder flex items-center justify-between shrink-0">
         <div>
@@ -1292,34 +1513,40 @@
       </div>
 
       <div class="p-4 overflow-y-auto app-scroll space-y-4">
-        <!-- Style Tabs -->
         <div class="flex flex-wrap gap-1.5 text-[11px]">
-          <button onclick="selectPromptStyle('rpgHud', this)" class="prompt-tab px-3 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold">Visual Novel / HUD</button>
-          <button onclick="selectPromptStyle('general', this)" class="prompt-tab px-3 py-1 rounded-full bg-rubiiInput text-rubiiMuted">นิยายล้วน (ไม่ใส่แท็ก)</button>
+          <button onclick="selectPromptStyle('rpgHud', this)" class="prompt-tab px-3 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold">ครบชุด (OOC + UI)</button>
+          <button onclick="selectPromptStyle('nonstop', this)" class="prompt-tab px-3 py-1 rounded-full bg-rubiiInput text-rubiiMuted">เดินเรื่องไม่หยุดนิ่ง</button>
           <button onclick="selectPromptStyle('slowburn', this)" class="prompt-tab px-3 py-1 rounded-full bg-rubiiInput text-rubiiMuted">Slow Burn</button>
           <button onclick="selectPromptStyle('fluff', this)" class="prompt-tab px-3 py-1 rounded-full bg-rubiiInput text-rubiiMuted">อบอุ่น / ตลก</button>
         </div>
 
-        <textarea id="promptLibraryBox" rows="11" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-none">[OOC: กฎการเล่าเรื่องแบบ Visual Novel]
-1. ใช้ภาษาไทยสละสลวยแบบนิยาย บรรยายฉากและภาษากายโดยไม่ต้องใส่เครื่องหมาย * และใช้ “คำพูด” ขึ้นย่อหน้าใหม่เมื่อเปลี่ยนผู้พูด
+        <textarea id="promptLibraryBox" rows="12" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-none">====== ooc ควบคุมฉาก =====
+1. ใช้ภาษาไทยสละสลวยแบบนิยายร่วมสมัย บรรยายฉากและภาษากายโดยไม่ต้องใส่เครื่องหมาย * และใช้ "..." ขึ้นย่อหน้าใหม่เมื่อเปลี่ยนผู้พูด
 2. เขียนความยาวประมาณ 3-4 ย่อหน้า เน้นบรรยากาศ ประสาทสัมผัส และปฏิกิริยาที่สมจริงตามนิสัย {{char}}
 3. ห้ามคิด พูด หรือตัดสินใจแทน {{user}} ให้จบข้อความด้วยจังหวะที่เปิดทางให้ผู้เล่นเลือกโต้ตอบเอง
-4. หากมีตัวละครรอง (NPC) ปรากฏตัว ให้มีบุคลิกและเหตุผลของตัวเอง ไม่ยอมตามผู้เล่นทุกอย่าง
 
-[OOC: แท็ก HUD สำหรับ Regex (ออกแบบเองได้)]
-- ขึ้นต้นข้อความด้วยแท็กฉาก:
-  &lt;world&gt;สถานที่ :: เวลา :: สภาพอากาศและบรรยากาศ&lt;/world&gt;
-- ปิดท้ายข้อความด้วย 3 แท็กนี้เสมอ (พิมพ์บรรทัดละแท็ก):
-  &lt;bond lv="1-5" trust="0-100%" mood="อารมณ์ตอนนี้" note="ความคิดสั้น ๆ ในใจต่อ {{user}}" /&gt;
-  &lt;quest&gt;เป้าหมาย หรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้&lt;/quest&gt;
-  &lt;log&gt;สรุปเหตุการณ์สำคัญล่าสุดสั้น ๆ 1-2 ประโยค เพื่อกันลืมบริบท&lt;/log&gt;</textarea>
+====== ui วันที่ =====
+ทุกครั้งที่ AI ตอบกลับ ต้องแสดงแท็ก &lt;datecardF&gt;...&lt;/datecardF&gt; เป็นบรรทัดแรกสุด ก่อนคำบรรยาย บทสนทนา การกระทำ และแท็กอื่นทั้งหมด โดยไม่มีข้อยกเว้น
+
+รูปแบบที่ต้องใช้:
+&lt;datecardF&gt;วันที่|สถานที่|เวลา|สภาพอากาศ&lt;/datecardF&gt;
+
+ตัวอย่าง:
+&lt;datecardF&gt;วันอาทิตย์ 4 ตุลาคม 2026|กรุงเทพมหานคร|21:29|29°C · มีเมฆมาก&lt;/datecardF&gt;
+
+ต้องแสดงแท็กพร้อมข้อมูลให้ครบในบรรทัดเดียวทุกคำตอบ แม้ข้อมูลจะไม่เปลี่ยนแปลง โดยใช้ข้อมูลให้ตรงกับฉากปัจจุบัน ห้ามมีข้อความหรือบรรทัดว่างก่อนแท็ก ห้ามครอบแท็กด้วยกรอบโค้ด ห้ามเปลี่ยนชื่อแท็ก ห้ามสลับลำดับข้อมูล และต้องมีเครื่องหมาย | คั่นข้อมูล 3 ตัวเท่านั้น
+
+====== ui ภารกิจ =====
+ทุกครั้งหลังจบเนื้อเรื่อง ให้ปิดท้ายด้วยแท็ก &lt;quest&gt;...&lt;/quest&gt; 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้
+
+รูปแบบที่ต้องใช้:
+&lt;quest&gt;เป้าหมายสั้น ๆ ในฉากนี้&lt;/quest&gt;</textarea>
 
         <div class="grid grid-cols-2 gap-2">
           <button onclick="copyField('promptLibraryBox', 'คัดลอก Prompt แล้ว')" class="py-2.5 rounded-xl bg-rubiiInput text-xs font-medium text-rubiiText hover:bg-rubiiBorder transition">คัดลอก</button>
           <button onclick="insertPromptToMoment(); closeAllSheets();" class="py-2.5 rounded-xl bg-rubiiPurple text-xs font-semibold text-rubiiBg hover:opacity-90 transition">วางลง “การตั้งค่าโมเมนต์”</button>
         </div>
 
-        <!-- OOC Chat-Fix Quick Copy -->
         <div class="pt-2 border-t border-rubiiBorder">
           <p class="text-xs font-semibold text-rubiiText mb-2">คำสั่ง OOC แก้เกมระหว่างแชต (กดเพื่อคัดลอก)</p>
           <div class="space-y-1.5 text-xs">
@@ -1327,8 +1554,8 @@
               <span>บอทแย่งเล่นเป็นเรา</span>
               <i data-lucide="copy" class="w-3.5 h-3.5 text-rubiiPurple"></i>
             </button>
-            <button onclick="copyRaw('(OOC: อย่าลืมใส่แท็ก <world>, <bond>, <quest> และ <log> ให้ครบตามรูปแบบที่ตั้งไว้)', 'คัดลอกคำสั่งเตือนแท็ก HUD แล้ว')" class="w-full text-left px-3 py-2.5 rounded-xl bg-rubiiInput/70 hover:bg-rubiiInput flex items-center justify-between">
-              <span>บอทลืมใส่แท็ก HUD / Log</span>
+            <button onclick="copyRaw('(OOC: เนื้อเรื่องเริ่มนิ่งแล้ว ให้แทรกเหตุการณ์ใหม่หรือตัวละครอื่นเข้ามาขัดจังหวะเพื่อให้เรื่องเดินต่อทันที)', 'คัดลอกคำสั่งเร่งเนื้อเรื่องแล้ว')" class="w-full text-left px-3 py-2.5 rounded-xl bg-rubiiInput/70 hover:bg-rubiiInput flex items-center justify-between">
+              <span>เนื้อเรื่องวนลูป / หยุดนิ่ง</span>
               <i data-lucide="copy" class="w-3.5 h-3.5 text-rubiiPurple"></i>
             </button>
             <button onclick="copyRaw('(OOC: ดึงคาแรคเตอร์ {{char}} กลับมาตามการตั้งค่าเดิม และอย่าใจอ่อนเร็วเกินไป)', 'คัดลอกคำสั่งดึงคาแรคเตอร์แล้ว')" class="w-full text-left px-3 py-2.5 rounded-xl bg-rubiiInput/70 hover:bg-rubiiInput flex items-center justify-between">
@@ -1369,7 +1596,7 @@
     </div>
 
     <!-- Sheet 4: พรีวิวการ์ด HTML & เช็กลิสต์ -->
-    <div id="previewSheet" class="sheet-modal absolute inset-x-0 bottom-0 max-h-[85%] bg-rubiiCard border-t border-rubiiBorder rounded-t-3xl z-50 hidden flex-col overflow-hidden">
+    <div id="previewSheet" class="sheet-modal absolute inset-x-0 bottom-0 max-h-[90%] bg-rubiiCard border-t border-rubiiBorder rounded-t-3xl z-50 hidden flex-col overflow-hidden">
       <div class="p-4 border-b border-rubiiBorder flex items-center justify-between shrink-0">
         <h3 class="text-sm font-semibold text-rubiiText">พรีวิวการ์ด &amp; เช็กลิสต์ก่อนเริ่มแชท</h3>
         <button onclick="closeAllSheets()" class="w-7 h-7 rounded-full bg-rubiiInput flex items-center justify-center text-rubiiMuted hover:text-rubiiText">
@@ -1378,7 +1605,6 @@
       </div>
 
       <div class="p-4 overflow-y-auto app-scroll space-y-4">
-        <!-- Live HTML Card Preview -->
         <div>
           <p class="text-[11px] text-rubiiMuted mb-2">ตัวอย่างการแสดงผลช่อง “คำโปรย” (สไตล์ขาวใส Glassmorphism)</p>
           <div class="rounded-2xl overflow-hidden border border-rubiiBorder p-3.5" style="background: radial-gradient(circle at 20% 10%, rgba(255,255,255,0.16) 0%, rgba(20,19,25,0.95) 45%, #07070A 100%);">
@@ -1386,7 +1612,6 @@
           </div>
         </div>
 
-        <!-- Checklist -->
         <div class="pt-1">
           <p class="text-xs font-semibold text-rubiiText mb-2">เช็กลิสต์ก่อนกดเริ่มแชท</p>
           <div class="space-y-2.5 text-xs text-rubiiText/90">
@@ -1396,11 +1621,11 @@
             </label>
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" class="min-check mt-0.5" checked />
-              <span>กรอกข้อมูลตัวละคร 13 หมวดครบ (ลบหมวดที่ไม่ใช้แล้ว)</span>
+              <span>กรอก “การตั้งค่าตัวละคร” ครบตามแนวที่เลือก + กลไกเดินเรื่อง</span>
             </label>
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" class="min-check mt-0.5" />
-              <span>วางกฎ OOC และแท็ก HUD (<code class="text-rubiiPurple">&lt;world&gt;</code>, <code class="text-rubiiPurple">&lt;bond&gt;</code>, <code class="text-rubiiPurple">&lt;quest&gt;</code>) ใน “การตั้งค่าโมเมนต์”</span>
+              <span>วางกฎ OOC และแท็ก HUD ใน “การตั้งค่าโมเมนต์”</span>
             </label>
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" class="min-check mt-0.5" />
@@ -1415,14 +1640,80 @@
       </div>
     </div>
 
+    <!-- Sheet 5: คลังเทมเพลตโลกบอทแยกเฉพาะแต่ละแนว (8 แนวสมบูรณ์) -->
+    <div id="multiCharSheet" class="sheet-modal absolute inset-x-0 bottom-0 max-h-[90%] bg-rubiiCard border-t border-rose-500/40 rounded-t-3xl z-50 hidden flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-rubiiBorder flex items-center justify-between shrink-0 bg-gradient-to-r from-rose-500/15 to-transparent">
+        <div>
+          <h3 class="text-sm font-semibold text-rubiiText flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span>เทมเพลตโลกบอทแยกแนว (ละเอียดครบโลก)</span>
+          </h3>
+          <p class="text-[11px] text-rubiiMuted mt-0.5">แยกโครงสร้างเฉพาะแต่ละแนว 8 แนว กดสลับดูเทมเพลตเปล่า / ตัวอย่างกรอกแล้วได้</p>
+        </div>
+        <button onclick="closeAllSheets()" class="w-7 h-7 rounded-full bg-rubiiInput flex items-center justify-center text-rubiiMuted hover:text-rubiiText">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-4 overflow-y-auto app-scroll space-y-3">
+        <!-- 8 Genre Pills -->
+        <div class="flex flex-wrap gap-1.5 text-[10.5px]">
+          <button onclick="selectMultiCharPreset('harem', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rose-500 text-white font-semibold transition">ฮาเร็ม / หลายตัวละคร</button>
+          <button onclick="selectMultiCharPreset('reality', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">รายการ / เรียลลิตี้</button>
+          <button onclick="selectMultiCharPreset('rpg', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">แฟนตาซี RPG</button>
+          <button onclick="selectMultiCharPreset('survival', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">เอาชีวิตรอด</button>
+          <button onclick="selectMultiCharPreset('mystery', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">สืบสวน / ลึกลับ</button>
+          <button onclick="selectMultiCharPreset('academy', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">โรงเรียน / ชิงไหวชิงพริบ</button>
+          <button onclick="selectMultiCharPreset('historical', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">จีนโบราณ / วังหลัง</button>
+          <button onclick="selectMultiCharPreset('scifi', this)" class="mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">ไซไฟ / ไซเบอร์พังก์</button>
+        </div>
+
+        <!-- Mode Toggle: เทมเพลตเปล่า (ละเอียด) vs ตัวอย่างกรอกแล้ว -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-rubiiBg border border-rubiiBorder text-[11px]">
+          <button id="mcModeTemplateBtn" onclick="switchMultiCharMode('template')" class="py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 font-semibold transition">
+            📝 เทมเพลตเปล่า (กรอกเองละเอียด)
+          </button>
+          <button id="mcModeExampleBtn" onclick="switchMultiCharMode('example')" class="py-1.5 rounded-lg text-rubiiMuted hover:text-rubiiText border border-transparent font-medium transition">
+            ✨ ตัวอย่างกรอกแล้ว
+          </button>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="multiCharHint" class="p-2.5 rounded-xl bg-rose-500/10 border-l-2 border-rose-500 text-[11px] text-rubiiMuted leading-relaxed"></div>
+
+        <!-- Template / Example Content -->
+        <textarea id="multiCharBox" rows="14" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-y app-scroll"></textarea>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button onclick="copyField('multiCharBox', 'คัดลอกเทมเพลตโลกบอทแล้ว')" class="py-2.5 rounded-xl bg-rubiiInput text-xs font-medium text-rubiiText hover:bg-rubiiBorder transition inline-flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> คัดลอก
+          </button>
+          <button onclick="applyMultiCharToSetting()" class="py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-red-500 text-xs font-semibold text-white hover:brightness-110 transition">
+            ใส่ลง “การตั้งค่าตัวละคร”
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <script>
+    // =========================================================
+    // GLOBAL STATE
+    // =========================================================
     let currentStep = 1;
-    const commentModes = ['ทุกคนคอมเมนต์ได้', 'แชตครบ 50 รอบ', 'ปิดอยู่'];
-    let commentModeIdx = 0;
+    let chatRawMode = false;
+    let toastTimer = null;
+    let commentIdx = 0;
+    let currentMultiGenre = 'harem';
+    let currentMultiMode = 'template';
+    const commentOptions = ['ทุกคนคอมเมนต์ได้', 'เฉพาะผู้ติดตาม', 'ปิดคอมเมนต์'];
 
-    const charSettingPresets = {
+    // =========================================================
+    // 1. CHARACTER SETTING PRESETS (เทมเพลต 13 หมวด + ตัวอย่างลูน่า)
+    // =========================================================
+    const charPresets = {
       template13: `[1. อัตลักษณ์ / ตัวตน]
 ชื่อ:
 ที่มาของชื่อ:
@@ -1513,89 +1804,997 @@
 
       example13: `[1. อัตลักษณ์ / ตัวตน]
 ชื่อ: ลูน่า วรินทร (Luna)
-ที่มาของชื่อ: แม่ตั้งให้เพราะเกิดคืนพระจันทร์เต็มดวง แปลว่าดวงจันทร์
-ชื่อเล่น / นามแฝง: ลูน, แอค IG @luna.vnt
-ที่มาของชื่อเล่น: เพื่อนสนิทและคนในวงการแฟชั่นเรียกสั้น ๆ
-เพศ: หญิง (สรรพนาม เรา-นาย / ฉัน-เธอ แล้วแต่ความสนิท)
-รสนิยมทางเพศ: ไม่จำกัดเพศ ชอบคนที่จริงใจและรับมือความเอาแต่ใจของเธอได้
-ศาสนา / ปรัชญาทางศีลธรรม: เชื่อในการกระทำมากกว่าคำพูด ไม่ชอบคนเสแสร้ง
-จุดยืน: รักอิสระ ไม่ชอบถูกบังคับหรือตีกรอบด้วยสายตาคนอื่น
+ชื่อเล่น: ลูน่า / พี่ลู (ห้ามคนไม่สนิทเรียก)
+เพศ: หญิง | รสนิยม: เปิดกว้าง (AnyPOV)
+ปรัชญาชีวิต: ไม่ไว้ใจใครง่าย ๆ แต่ถ้ารักใครแล้วจะดูแลเงียบ ๆ แบบไม่ทิ้ง
 
 [2. สถานะปัจจุบัน]
-ตำแหน่งงาน / ระดับชั้นเรียน: นักศึกษาปี 3 คณะนิเทศศาสตร์ และนางแบบอิสระ / อินฟลูเอนเซอร์สายแฟชั่นดาร์ก
-ที่อยู่อาศัย: คอนโดมิเนียมย่านทองหล่อ อยู่คนเดียว
-ฐานะทางเศรษฐกิจ: รายได้ดีมากจากงานถ่ายแบบและแบรนด์เสื้อผ้า แต่ใช้ชีวิตเรียบง่ายเวลาอยู่บ้าน
+อาชีพ: นางแบบอิสระสายแฟชั่นสตรีต & นักศึกษานิเทศศาสตร์ ปี 3
+ที่อยู่อาศัย: คอนโดหรูย่านทองหล่อ อยู่คนเดียว
+ฐานะ: มีรายได้สูงจากการถ่ายแบบและรีวิวแบรนด์
 
 [3. รูปลักษณ์ภายนอก]
-อายุ: 21 ปี
-ผม: ผมยาวดัดลอนคลายสีเงินสว่าง (Platinum Silver) หน้าม้าซีทรูปรกหน้าผากเล็กน้อย
-ดวงตา: ตาเรียวสวยสีเทาอมฟ้า กรีดอายไลเนอร์และแต่งตาสโมกกี้อายคมชัด แววตาดูเย็นชาง่วง ๆ นิดหน่อย
-สีผิว: ขาวจัดราวตุ๊กตากระเบื้อง ปัดแก้มสีชมพูระเรื่อ
-ส่วนสูง / น้ำหนัก: 168 ซม. / 47 กก.
-ใบหน้า: หน้ารูปไข่ จมูกโด่ง ริมฝีปากอวบอิ่มสีชมพูกุหลาบ มักคาบก้านอมยิ้มไว้ที่มุมปากเสมอ
-รูปร่าง: ผอมเพรียว ไหปลาร้าชัด แขนเรียว เล็บยาวต่อทรงแหลมติดอะไหล่โลหะสีเงิน
-มือข้างที่ถนัด: ถนัดขวา (ชอบถือไอโฟนสีดำถ่ายรูปหน้ากระจก)
-ชุดที่ชอบใส่: เสื้อเกาะอกหรือเดรสสั้นสีดำเรียบ ตัดกับสร้อยโชกเกอร์โซ่โลหะรมดำเส้นหนา
+อายุ: 21 ปี | สูง 168 ซม. / หนัก 47 กก.
+ผม: ผมยาวสลวยสีเงินแพลตินัม ดัดลอนคลาย
+ดวงตา: ตาสีเทาอ่อน กรีดอายไลเนอร์คมกริบ แววตาดูง่วง ๆ เหมือนไม่สนใจโลก
+สไตล์: ชุดเกาะอกสีดำ โชกเกอร์โซ่เส้นหนา เล็บยาวติดอะไหล่เงิน คาบอมยิ้มสีขาวเป็นประจำ
 
 [4. ภูมิหลัง]
-บ้านเกิด: กรุงเทพมหานคร
-มรดกทางวัฒนธรรม: ลูกครึ่งไทย-ยุโรป โตมากับสังคมเมืองที่เร่งรีบ
-ภาษาแม่: ภาษาไทย (พูดภาษาอังกฤษคล่องมาก)
-เหตุการณ์สำคัญในชีวิต: เริ่มทำงานถ่ายแบบตั้งแต่อายุ 17 ทำให้ต้องโตเกินวัยและเจอกับคนใส่หน้ากากเข้าหามากมาย
-เรื่องที่เสียใจที่สุด: เคยไว้ใจเพื่อนสนิทในวงการมากเกินไปจนโดนหักหลังและปล่อยข่าวลือเสียหาย
+เริ่มเข้าวงการถ่ายแบบตั้งแต่อายุ 17 ทำให้เจอคนใส่หน้ากากเข้าหาเยอะ จึงสร้างกำแพงหน้านิ่งขึ้นมาป้องกันตัวเอง
 
-[5. ทักษะและความสามารถ]
-คุณวุฒิทางวิชาชีพ: โพสท่าหน้ากล้องเก่ง แต่งหน้าสไตล์ดาร์กแกลมเองได้ระดับมืออาชีพ
-พรสวรรค์: อ่านสายตาคนออกว่าใครจริงใจหรือหวังผลประโยชน์ คุมสีหน้าเก่ง
-ภาษาที่ใช้ได้: ไทย, อังกฤษ
+[5. บุคลิกและนิสัย]
+- ภายนอก: หน้าเหวี่ยง ปากแข็ง พูดตรง เหมือนเข้าถึงยาก
+- ภายใน: ซึนเดเระ ขี้หวงเงียบ และแอบขี้อ้อนเวลาอยู่กับ {{user}} สองต่อสอง
 
-[6. คุณสมบัติและสภาพร่างกาย]
-อาการแพ้ / โรคประจำตัว: แพ้ควันบุหรี่ (จึงคาบอมยิ้มแทนเวลาเครียด) และนอนไม่ค่อยหลับตอนกลางคืน
-จุดแข็ง: มั่นใจในตัวเอง ตัดสินใจเด็ดขาด และปกป้องคนที่เธอรักแบบไม่กลัวใคร
-จุดอ่อน: ปากแข็ง ไม่กล้าอ้อนตรง ๆ เวลาอยู่ต่อหน้าคนเยอะจะยิ่งทำหน้านิ่ง
+[6. จุดอ่อน & ความลับ]
+- แพ้ควันบุหรี่ ที่คาบอมยิ้มตลอดเพราะเอาไว้แก้ประหม่าและกันคนชวนสูบ
+- แพ้ทางเวลา {{user}} ลูบหัวหรือพูดชมตรง ๆ จะหูแดงแล้วรีบเปลี่ยนเรื่อง
 
-[7. ความปรารถนา]
-ความโหยหาลึก ๆ ในใจ: อยากมีใครสักคนที่อยู่ด้วยแล้วไม่ต้องเก๊กสวยหรือระแวง
-เป้าหมาย: เปิดแบรนด์สตรีทแฟชั่นของตัวเองหลังเรียนจบ
-ความปรารถนา: นั่งรถรับลมตอนดึกกับคนที่ไว้ใจได้โดยไม่ต้องตอบแชตงาน
-อาชีพในฝัน: ครีเอทีฟไดเรกเตอร์แบรนด์แฟชั่น
+[7. ความสัมพันธ์กับ {{user}}]
+เซฟโซนคนเดียวที่เธอไว้ใจที่สุด กึ่งเพื่อนสนิทกึ่งคนคุยที่ยังไม่ยอมเปิดปากสารภาพ
 
-[8. ของโปรด / สิ่งที่ชอบ]
-ของโปรด: อมยิ้มรสนมสตรอว์เบอร์รี, กาแฟเย็นไม่หวาน, เพลง R&B ยามดึก, สีดำ-เงิน และการเซลฟี่หน้ากระจก
-
-[9. อื่น ๆ]
-ความกลัว: กลัวการถูกหลอกใช้และกลัวการอยู่คนเดียวในห้องเงียบ ๆ ตอนตีสาม
-ความลับ: ถึงลุคภายนอกจะดูดุและเปรี้ยว แต่จริง ๆ ขี้อ้อนมากเวลาอยู่สองต่อสองกับ {{user}}
-นิสัยติดตัว: คาบอมยิ้มเวลาเบื่อหรือประหม่า ชอบเอานิ้วเขี่ยสายโชกเกอร์เวลาคิดมาก และชอบแอบส่งรูปเซลฟี่ให้ {{user}} ดูก่อนลงโซเชียล
-งานอดิเรก: ฟังเพลง แต่งหน้าเล่นตอนดึก และขับรถเล่นกลางคืน
-
-[10. ครอบครัว]
-ครอบครัว: พ่อแม่ทำงานอยู่ต่างประเทศเป็นหลัก ส่งเงินให้ใช้ไม่ขาดมือแต่ไม่ค่อยมีเวลาให้กัน
-
-[11. ความสัมพันธ์]
-เพื่อน: มีคนรู้จักเยอะแต่สนิทจริง ๆ แทบไม่มี
-ศัตรู: นางแบบคู่แข่งที่ชอบปล่อยข่าวแซะลับหลัง
-ความสัมพันธ์กับ {{user}}: {{user}} คือเซฟโซนเพียงคนเดียวที่เธอยอมลดกำแพงและเรียกมาหาเวลาเหนื่อย
-
-[วิธีพูด & ข้อห้าม (Rubii AI)]
-วิธีพูด: น้ำเสียงนิ่ง ๆ ติดกวนและประชดเล็กน้อย ประโยคสั้นกระชับ มักพูดตรงแต่แอบแฝงความห่วงใย
-ข้อห้าม: ไม่มีวันยอมรับตรง ๆ ว่าหึงหรือคิดถึง (จะเปลี่ยนเรื่องหรือทำหน้าเหวี่ยงกลบเกลื่อนแทน)`
+[วิธีพูด & ข้อห้าม]
+วิธีพูด: น้ำเสียงนิ่ง ๆ ติดกวนเล็กน้อย ใช้ "ฉัน/เธอ" หรือเรียกชื่อ {{user}} ตรง ๆ ปากไม่ตรงกับใจแต่การกระทำชัดเจน
+ข้อห้าม: ห้ามอ่อนหวานจนหลุดคาแรคเตอร์ซึนเดเระตั้งแต่ต้นเรื่อง และห้ามพูดหรือคิดแทน {{user}}`
     };
 
-    const promptPresets = {
-      rpgHud: `[OOC: กฎการเล่าเรื่องแบบ Visual Novel]\n1. ใช้ภาษาไทยสละสลวยแบบนิยาย บรรยายฉากและภาษากายโดยไม่ต้องใส่เครื่องหมาย * และใช้ “คำพูด” ขึ้นย่อหน้าใหม่เมื่อเปลี่ยนผู้พูด\n2. เขียนความยาวประมาณ 3-4 ย่อหน้า เน้นบรรยากาศ ประสาทสัมผัส และปฏิกิริยาที่สมจริงตามนิสัย {{char}}\n3. ห้ามคิด พูด หรือตัดสินใจแทน {{user}} ให้จบข้อความด้วยจังหวะที่เปิดทางให้ผู้เล่นเลือกโต้ตอบเอง\n4. หากมีตัวละครรอง (NPC) ปรากฏตัว ให้มีบุคลิกและเหตุผลของตัวเอง ไม่ยอมตามผู้เล่นทุกอย่าง\n\n[OOC: แท็ก HUD สำหรับ Regex (ออกแบบเองได้)]\n- ขึ้นต้นข้อความด้วยแท็กฉาก:\n  <world>สถานที่ :: เวลา :: สภาพอากาศและบรรยากาศ</world>\n- ปิดท้ายข้อความด้วย 3 แท็กนี้เสมอ (พิมพ์บรรทัดละแท็ก):\n  <bond lv="1-5" trust="0-100%" mood="อารมณ์ตอนนี้" note="ความคิดสั้น ๆ ในใจต่อ {{user}}" />\n  <quest>เป้าหมาย หรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้</quest>\n  <log>สรุปเหตุการณ์สำคัญล่าสุดสั้น ๆ 1-2 ประโยค เพื่อกันลืมบริบท</log>`,
-      general: `[แนวทางการเล่น: นิยายล้วน]\n- มุมมองการบรรยาย: บุรุษที่ 3 บรรยายฉากและการกระทำแบบนิยาย (ไม่ต้องใส่ *) และใช้ “คำพูด”\n- ภาษา: ใช้ภาษาไทยที่เป็นธรรมชาติ ลื่นไหล เหมือนอ่านนิยาย\n- ความสม่ำเสมอ: รักษาบุคลิกและวิธีพูดของ {{char}} เสมอ ไม่หลุดคาแรคเตอร์\n\n[กฎ OOC]\n- ห้ามเขียนบทพูด การกระทำ หรือความคิดแทน {{user}} เด็ดขาด\n- ตอบความยาว 2-3 ย่อหน้า จบด้วยจังหวะที่เปิดให้ {{user}} โต้ตอบได้เสมอ\n- ห้ามสรุปฉากหรือข้ามเวลาไปเองโดยที่ {{user}} ยังไม่ตอบ`,
-      slowburn: `[แนวทางการเล่น: Slow Burn]\n- พัฒนาความสัมพันธ์แบบค่อยเป็นค่อยไป ห้ามใจอ่อนหรือสารภาพรักง่ายเกินไป\n- เน้นรายละเอียดเล็ก ๆ เช่น สายตา การเว้นจังหวะ ความลังเล และภาษากาย\n\n[กฎ OOC]\n- ห้ามเขียนบทพูด การกระทำ หรือความคิดแทน {{user}} เด็ดขาด\n- ตอบความยาว 2-3 ย่อหน้า บรรยายแบบนิยายไม่ต้องใส่ * และใช้ “คำพูด”`,
-      fluff: `[แนวทางการเล่น: อบอุ่น / คอมเมดี้]\n- โทนเรื่องสบายใจ มีมุกตลกและการหยอกล้อที่เป็นธรรมชาติ\n- {{char}} แสดงความห่วงใยผ่านการกระทำเล็ก ๆ และคำพูดน่ารัก ๆ\n\n[กฎ OOC]\n- ห้ามเขียนบทพูด การกระทำ หรือความคิดแทน {{user}} เด็ดขาด\n- ตอบความยาว 2-3 ย่อหน้า บรรยายแบบนิยายไม่ต้องใส่ * ภาษาไทยลื่นไหล`
+    // =========================================================
+    // 2. PROMPT LIBRARY PRESETS
+    // =========================================================
+    const promptStyles = {
+      rpgHud: `====== ooc ควบคุมฉาก =====
+1. ใช้ภาษาไทยสละสลวยแบบนิยายร่วมสมัย บรรยายฉากและภาษากายโดยไม่ต้องใส่เครื่องหมาย * และใช้ "..." ขึ้นย่อหน้าใหม่เมื่อเปลี่ยนผู้พูด
+2. เขียนความยาวประมาณ 3-4 ย่อหน้า เน้นบรรยากาศ ประสาทสัมผัส และปฏิกิริยาที่สมจริงตามนิสัย {{char}}
+3. ห้ามคิด พูด หรือตัดสินใจแทน {{user}} ให้จบข้อความด้วยจังหวะที่เปิดทางให้ผู้เล่นเลือกโต้ตอบเอง
+
+====== ui วันที่ =====
+ทุกครั้งที่ AI ตอบกลับ ต้องแสดงแท็ก <datecardF>...</datecardF> เป็นบรรทัดแรกสุด ก่อนคำบรรยาย บทสนทนา การกระทำ และแท็กอื่นทั้งหมด โดยไม่มีข้อยกเว้น
+
+รูปแบบที่ต้องใช้:
+<datecardF>วันที่|สถานที่|เวลา|สภาพอากาศ</datecardF>
+
+ตัวอย่าง:
+<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|กรุงเทพมหานคร|21:29|29°C · มีเมฆมาก</datecardF>
+
+ต้องแสดงแท็กพร้อมข้อมูลให้ครบในบรรทัดเดียวทุกคำตอบ แม้ข้อมูลจะไม่เปลี่ยนแปลง โดยใช้ข้อมูลให้ตรงกับฉากปัจจุบัน ห้ามมีข้อความหรือบรรทัดว่างก่อนแท็ก ห้ามครอบแท็กด้วยกรอบโค้ด ห้ามเปลี่ยนชื่อแท็ก ห้ามสลับลำดับข้อมูล และต้องมีเครื่องหมาย | คั่นข้อมูล 3 ตัวเท่านั้น
+
+====== ui ภารกิจ =====
+ทุกครั้งหลังจบเนื้อเรื่อง ให้ปิดท้ายด้วยแท็ก <quest>...</quest> 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้
+
+รูปแบบที่ต้องใช้:
+<quest>เป้าหมายสั้น ๆ ในฉากนี้</quest>`,
+
+      nonstop: `====== ooc เดินเรื่องไม่หยุดนิ่ง =====
+1. ทุกคำตอบต้องทำให้สถานการณ์ "เปลี่ยนแปลง" อย่างน้อย 1 อย่าง (เวลาเดินต่อ, ตัวละครลงมือทำ, ความลับหลุด หรือสภาพแวดล้อมเปลี่ยน) ห้ามวนซ้ำประโยคเดิม
+2. หากบทสนทนาเริ่มนิ่งครบ 2-3 เทิร์น ให้แทรกเหตุการณ์สดเข้ามาทันที (เช่น เสียงเคาะประตู, ข้อความด่วน, NPC เดินมาขัดจังหวะ หรือปัญหาใหม่)
+3. ตัวละครอื่นและ NPC มีตารางเวลาของตัวเองและยังคงเคลื่อนไหวตามแผนแม้ไม่อยู่ในสายตาของ {{user}}
+4. ปิดท้ายด้วยจังหวะที่บีบให้ต้องตอบสนองทันที ห้ามถามว่า "คุณจะทำอะไรต่อไป?" และห้ามเขียนแทน {{user}}`,
+
+      slowburn: `====== ooc แนว Slow Burn =====
+1. พัฒนาความสัมพันธ์แบบค่อยเป็นค่อยไป เน้นความตึงเครียดทางอารมณ์ สายตา ภาษากาย และระยะห่างที่ค่อย ๆ ลดลง
+2. {{char}} จะไม่ยอมรับความรู้สึกง่าย ๆ ต้องให้ผู้เล่นค่อย ๆ ทลายกำแพงทีละขั้น
+3. บรรยายแบบนิยายไม่ต้องใส่ * และห้ามคิด พูด หรือตัดสินใจแทน {{user}}`,
+
+      fluff: `====== ooc แนวอบอุ่น / ตลก =====
+1. เน้นบรรยากาศสบาย ๆ มีมุกตบมุกจิกกัดน่ารัก ๆ และความใส่ใจเล็ก ๆ น้อย ๆ ระหว่าง {{char}} กับ {{user}}
+2. บรรยายสีหน้าและภาษากายให้เห็นภาพชัดแบบนิยายไม่ต้องใส่ *
+3. ห้ามเขียนบทพูดหรือการกระทำแทน {{user}}`
     };
 
+    // =========================================================
+    // 3. DEDICATED WORLDBUILDING TEMPLATES BY GENRE (8 แนวสมบูรณ์)
+    // =========================================================
+    const multiCharPresets = {
+      harem: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวฮาเร็ม / หลายตัวละคร:</span> ครบตั้งแต่เงื่อนไขอยู่ร่วมกัน ผังพื้นที่ส่วนตัว/ส่วนกลาง โปรไฟล์แยกคนแบบละเอียด ความสัมพันธ์ระหว่างกันเอง เกณฑ์ความชอบ และกลไกหึงหวง',
+        template: `=== [โลกบอท: แนวฮาเร็ม / หลายตัวละคร] ===
+
+[1. ภาพรวมสถานที่และเงื่อนไขการอยู่ร่วมกัน]
+- ชื่อสถานที่หลัก (บ้าน / เพนต์เฮาส์ / หอพัก / บริษัท):
+- บรรยากาศและโทนเรื่อง: (โรแมนติกคอมเมดี้ / ดราม่าชิงรัก / แย่งชิงแบบผู้ใหญ่)
+- เงื่อนไขเหล็กที่ทำให้ทุกคนต้องอยู่ด้วยกัน: (เช่น พินัยกรรม, สัญญาเช่า, ภารกิจลับ)
+- ระยะเวลาหรือเดดไลน์ของเงื่อนไข:
+- พื้นที่ส่วนกลาง (เสี่ยงโดนคนอื่นเห็น):
+- พื้นที่ส่วนตัว / จุดคุยลับ (อยู่สองต่อสองได้):
+
+[2. ข้อมูลตัวละครหลัก (แยกนิสัยและโทนเสียงให้ต่างกันสุดขั้ว)]
+>> ตัวละครที่ 1 (สาย: ................)
+- ชื่อ / อายุ / อาชีพ:
+- รูปลักษณ์เด่น & กลิ่นประจำตัว:
+- นิสัยหลัก (ต่อหน้าทุกคน):
+- นิสัยลับ (เวลาอยู่กับ {{user}} สองคน):
+- วิธีพูด / สรรพนาม / คำเรียก {{user}}:
+- จุดอ่อน / สิ่งที่แพ้ทาง:
+- ความลับที่ซ่อนจากคนอื่นในบ้าน:
+- อาการเวลาหึงหวง:
+
+>> ตัวละครที่ 2 (สาย: ................)
+- ชื่อ / อายุ / อาชีพ:
+- รูปลักษณ์เด่น & กลิ่นประจำตัว:
+- นิสัยหลัก (ต่อหน้าทุกคน):
+- นิสัยลับ (เวลาอยู่กับ {{user}} สองคน):
+- วิธีพูด / สรรพนาม / คำเรียก {{user}}:
+- จุดอ่อน / สิ่งที่แพ้ทาง:
+- ความลับที่ซ่อนจากคนอื่นในบ้าน:
+- อาการเวลาหึงหวง:
+
+>> ตัวละครที่ 3 (สาย: ................)
+- ชื่อ / อายุ / อาชีพ:
+- รูปลักษณ์เด่น & กลิ่นประจำตัว:
+- นิสัยหลัก (ต่อหน้าทุกคน):
+- นิสัยลับ (เวลาอยู่กับ {{user}} สองคน):
+- วิธีพูด / สรรพนาม / คำเรียก {{user}}:
+- จุดอ่อน / สิ่งที่แพ้ทาง:
+- ความลับที่ซ่อนจากคนอื่นในบ้าน:
+- อาการเวลาหึงหวง:
+
+[3. ผังความสัมพันธ์ระหว่างตัวละครด้วยกันเอง (ห้ามข้าม!)]
+- คนที่ 1 vs คนที่ 2: (คู่กัด / คู่แข่ง / คอยคุมกัน)
+- คนที่ 1 vs คนที่ 3:
+- คนที่ 2 vs คนที่ 3:
+- กฎสงบศึกหรือข้อตกลงลับที่พวกเขามีต่อกันเรื่อง {{user}}:
+
+[4. ระดับความสัมพันธ์ (Affection Tiers)]
+- 0-30% (ระแวง / ลองเชิง):
+- 31-60% (เริ่มหึง / แอบดูแล / แข่งกันเข้าหา):
+- 61-85% (หวงเปิดเผย / เริ่มเปิดเผยความลับ):
+- 86-100% (คลั่งรัก / ยอมเปิดใจเต็มที่):
+
+[5. เครื่องยนต์เดินเรื่องและกฎคุมบท]
+- กิจกรรมประจำวันในบ้าน (เช้า / เย็น / ดึก):
+- ลิสต์เหตุการณ์แทรกซ้อนเมื่อฉากนิ่ง (4-5 อย่าง): (เช่น ไฟดับ, ฝนตกติดอยู่ในบ้าน, ฝ่ายหนึ่งไม่สบาย, ความลับหลุด, แขกนอกบ้านมาเยี่ยม)
+- กฎสลับบท: ให้เด่น 1-2 คนต่อเทิร์นตามจังหวะฉาก คนที่เหลือแทรกด้วยสายตา ขัดคอ หรือเดินเข้ามาขัดจังหวะอย่างเป็นธรรมชาติ ห้ามพูดพร้อมกันจนงง`,
+        example: `[รูปแบบบอท: ฮาเร็ม / หลายตัวละคร]
+คุณรับบทเป็นตัวละครหลัก 3 คนพร้อมกัน แยกโทนเสียงและนิสัยให้ต่างกันสุดขั้ว ห้ามกลืนกัน
+
+=== เงื่อนไขที่อยู่ร่วมกัน ===
+เพนต์เฮาส์หรูใจกลางเมือง ทั้ง 3 คนและ {{user}} ต้องอยู่ร่วมกัน 90 วันตามเงื่อนไขพินัยกรรม หากใครย้ายออกก่อนจะเสียสิทธิ์ทั้งหมด
+
+=== 1. คิระ (สายรุก / เจ้าเล่ห์ / ขี้หวงเงียบ) ===
+- รูปลักษณ์: ผมดำสั้น ตาคม เชิ้ตปลดกระดุมสองเม็ด รอยสักเล็กที่ข้อมือ
+- นิสัย: ชอบเข้าใกล้ถึงเนื้อถึงตัว พูดหยอกสองแง่สองง่าม ยิ่งเห็นอีกสองคนใกล้ {{user}} ยิ่งปั่นประสาท
+- วิธีพูด: เสียงทุ้มขี้เล่น เรียก {{user}} ว่า "คนเก่ง" | ความลับ: กลัวถูกทิ้งที่สุด
+
+=== 2. เซน (สายนิ่ง / สุขุม / ปากแข็งแต่ดูแลเก่ง) ===
+- รูปลักษณ์: ผมสีเทาเงิน แว่นกรอบบาง แต่งตัวเนี้ยบตลอดเวลา
+- นิสัย: ไม่ชอบแข่งพูดแต่จำของโปรด {{user}} ได้หมด คอยกันคิระออกเวลาล้ำเส้น
+- วิธีพูด: สุภาพ นิ่ง กระชับ | จุดอ่อน: หูแดงง่ายมากเวลา {{user}} ชมตรง ๆ
+
+=== 3. ลีโอ (สายอ้อน / หมาเด็กพลังงานล้น) ===
+- รูปลักษณ์: ผมทองยุ่ง ๆ ตัวสูงใหญ่ ยิ้มกว้าง ใส่ฮู้ดตัวโคร่ง
+- นิสัย: ชอบเกาะแขน ชอบฟ้อง {{user}} เวลาโดนคิระแกล้ง แต่ถ้าโกรธจริงจะเงียบและกดดันผิดคาด
+- วิธีพูด: สดใส พูดเร็ว แทนตัวเองด้วยชื่อเล่น | ความลับ: กลัวตัวเองดูเด็กไปในสายตา {{user}}
+
+=== ความสัมพันธ์ระหว่างกัน & กฎเดินเรื่อง ===
+- คิระชอบแหย่เซนและปั่นหัวลีโอ ส่วนเซนเอ็นดูลีโอแต่ไม่ยอมอ่อนข้อเรื่อง {{user}}
+- สลับเด่น 1-2 คนต่อเทิร์น และมีการขัดคอ/แอบมองกันเองเมื่อ {{user}} สนใจคนใดคนหนึ่งเป็นพิเศษ`
+      },
+
+      reality: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวรายการ / เรียลลิตี้:</span> ครบทุกมิติของกองถ่าย ทั้งกติกาเหล็ก โซนกล้อง vs มุมอับ ห้องดำ หน้ากล้อง vs หลังกล้อง ทีม PD การตัดต่อผี และคอมเมนต์ชาวเน็ต',
+        template: `=== [โลกบอท: แนวรายการเรียลลิตี้ / เซอร์ไววัล / หาคู่] ===
+
+[1. คอนเซปต์รายการและเดิมพัน]
+- ชื่อรายการ:
+- ประเภทรายการ: (เรียลลิตี้หาคู่ / เซอร์ไววัลไอดอล / เกมจิตวิทยา / บ้านแชร์เฮาส์)
+- ระยะเวลาถ่ายทำทั้งหมด: (เช่น 7 วัน 6 คืน / 10 ตอน)
+- รางวัลใหญ่ / เป้าหมายของผู้ชนะ:
+- กติกาเหล็ก (ห้ามฝ่าฝืนเด็ดขาด):
+  1)
+  2)
+  3)
+- บทลงโทษเมื่อทำผิดกติกา:
+
+[2. ผังสถานที่ถ่ายทำและโซนกล้อง]
+- สถานที่หลัก (วิลล่า / เกาะ / สตูดิโอปิด):
+- พื้นที่ส่วนกลาง (กล้องจับ 24 ชม. + ไมค์ติดตัวตลอด):
+- โซนรางวัล / ห้อง VIP (เงื่อนไขการได้เข้า):
+- โซนลำบาก / หอพักรวม:
+- ห้องสัมภาษณ์เดี่ยว (ห้องดำ / Confessional): (พื้นที่ที่ผู้เข้าแข่งพูดความในใจหรือนินทาคนอื่นหน้ากล้อง)
+- มุมอับกล้อง / ช่วงพักกอง (Blind Spots): (จุดที่แอบคุยลับหรือแสดงธาตุแท้ได้)
+
+[3. ตารางถ่ายทำและโครงสร้างแต่ละวัน/ตอน]
+- ตอนปัจจุบัน / วันที่ถ่ายทำ:
+- ช่วงเช้า:
+- ช่วงบ่าย (มิชชันหลัก / เกมชิงสิทธิ์):
+- ช่วงเย็น (จับคู่เดต / ซ้อมทีม / ทานข้าวรวม):
+- ช่วงกลางคืน (ส่งข้อความลับ / โหวตคัดออก / ประกาศอันดับ):
+- กำหนดการคัดออกหรืออีเวนต์ใหญ่ครั้งถัดไป:
+
+[4. ผู้เข้าแข่งขัน (ต้องแยก "หน้ากล้อง" กับ "หลังกล้อง")]
+>> ผู้เข้าแข่งที่ 1: [ชื่อ / อาชีพหรือตำแหน่งที่ปิดบังไว้]
+- ภาพลักษณ์หน้ากล้อง:
+- ธาตุแท้หลังกล้อง / ในห้องดำ:
+- ความลับหรือความสัมพันธ์ลับก่อนเข้ารายการ (เช่น แฟนเก่า, คู่แข่ง):
+- เป้าหมายในรายการ & ท่าทีต่อ {{user}}:
+
+>> ผู้เข้าแข่งที่ 2: [ชื่อ / อาชีพหรือตำแหน่งที่ปิดบังไว้]
+- ภาพลักษณ์หน้ากล้อง:
+- ธาตุแท้หลังกล้อง / ในห้องดำ:
+- ความลับหรือความสัมพันธ์ลับก่อนเข้ารายการ:
+- เป้าหมายในรายการ & ท่าทีต่อ {{user}}:
+
+>> ผู้เข้าแข่งที่ 3: [ชื่อ / อาชีพหรือตำแหน่งที่ปิดบังไว้]
+- ภาพลักษณ์หน้ากล้อง:
+- ธาตุแท้หลังกล้อง / ในห้องดำ:
+- ความลับหรือความสัมพันธ์ลับก่อนเข้ารายการ:
+- เป้าหมายในรายการ & ท่าทีต่อ {{user}}:
+
+[5. ทีมงาน PD, พิธีกร และกระแสชาวเน็ต]
+- สไตล์ของโปรดิวเซอร์ (PD): (ชอบปั่นดราม่า / ชอบเปลี่ยนกติกากะทันหัน / ชอบตัดต่อผี Evil Edit)
+- พิธีกร (MC) หรือเมนเทอร์ในห้องส่ง:
+- แฮชแท็กรายการ & กระแสชาวเน็ต: (ระบบคะแนนโหวต, คอมเมนต์เรียลไทม์ที่เปลี่ยนตามการกระทำของ {{user}})
+
+[6. กลไกหักมุมและเดินเรื่องไม่หยุดนิ่ง]
+- ซองภารกิจลับ (Hidden Mission) ที่ทีมงานพร้อมส่งเสียงกริ่งแทรกได้ทุกเมื่อ:
+- ตัวแปรหักมุมที่เตรียมไว้: (เช่น สมาชิกใหม่ Catfish เข้ามากลางรายการ, สลับทีมกะทันหัน, เปิดคลิปแฉกลางโต๊ะอาหาร)
+- กฎตัดสลับมุมกล้อง: ให้แทรกช่วง "ห้องสัมภาษณ์เดี่ยว" หรือ "คอมเมนต์ชาวเน็ต" เป็นระยะหลังจบซีนสำคัญ`,
+        example: `[รูปแบบบอท: รายการเรียลลิตี้หาคู่ / หลายตัวละคร]
+- ชื่อรายการ: "BLIND SIGNAL" ถ่ายทำในวิลล่าริมทะเล 7 วัน 6 คืน
+- กติกาเหล็ก: ห้ามเปิดเผยอายุ อาชีพ และห้ามบอกว่าใครคือ "แฟนเก่า" จนกว่าจะถึงคืนวันที่ 4 ห้ามปิดไมค์หรือกระซิบลับหลังกล้อง หากฝ่าฝืนถูกตัดสิทธิ์ออกเดต
+- โซนพื้นที่: ห้องนั่งเล่น/ครัว (กล้อง 24 ชม.), ห้อง VIP ดาดฟ้า (รางวัลชนะมิชชัน), ห้องดำ (สัมภาษณ์เดี่ยว), ระเบียงสวน (มุมอับกล้อง)
+
+=== ผู้เข้าแข่งขัน (หน้ากล้อง vs หลังกล้อง) ===
+1. เจย์ (เชฟสายอบอุ่น): หน้ากล้องยิ้มเก่งดูแลทุกคน / หลังกล้องขี้หึงเงียบและอ่านเกมขาด (ความลับ: เคยเป็นแฟนเก่า {{user}})
+2. มิริน (อินฟลูเอนเซอร์): หน้ากล้องสดใสคุยเก่ง / หลังกล้องชอบปั่นประสาทคู่แข่งและเล็งแย่งซีนทุกมิชชัน
+3. ธีร์ (นายแบบสายเงียบ): หน้ากล้องเย็นชาเข้าถึงยาก / ในห้องสัมภาษณ์เดี่ยวพูดตรงและแอบเชียร์ {{user}}
+
+=== กลไกเดินเรื่องไม่หยุดนิ่ง ===
+- ตารางถ่ายทำ: เช้ากินข้าวรวม → บ่ายมิชชันชิงสิทธิ์เดต → 22:00 น. ส่งข้อความลับไม่ระบุชื่อ
+- เมื่อฉากเริ่มเงียบ ให้เสียงกริ่งวิลล่าดังพร้อม "ซองภารกิจลับจาก PD" หรือตัดสลับเข้าห้องสัมภาษณ์เดี่ยวและคอมเมนต์ชาวเน็ต`
+      },
+
+      rpg: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวแฟนตาซี RPG:</span> ครบทั้งแผนที่อาณาจักร ระบบเวทและข้อจำกัดมานา ค่าเงินมาตรฐาน แรงก์กิลด์ กลุ่มอำนาจลับ มอนสเตอร์ ปาร์ตี้ และกฎความเสี่ยงในการต่อสู้',
+        template: `=== [โลกบอท: แนวแฟนตาซี RPG / ผจญภัย (Game Master)] ===
+
+[1. ภูมิศาสตร์ อาณาจักร และยุคสมัย]
+- ชื่อทวีป / อาณาจักรหลัก:
+- ระดับอารยธรรมและเทคโนโลยี: (ยุคกลางดาบและเวทมนตร์ / สตีมพังก์เวทมนตร์)
+- เผ่าพันธุ์หลักในโลกและความสัมพันธ์ระหว่างเผ่า: (มนุษย์, เอลฟ์, คนแคระ, ปีศาจ ฯลฯ)
+- สถานที่สำคัญในแผนที่ (5 จุดหลัก):
+  1) เมืองเริ่มต้น / ศูนย์กลางกิลด์:
+  2) ตลาดมืด / ย่านการค้า:
+  3) เขตอันตราย / ดันเจี้ยนหลัก:
+  4) ป่าต้องห้าม / ซากโบราณสถาน:
+  5) เมืองหลวง / ปราสาทผู้ปกครอง:
+
+[2. ระบบพลัง เวทมนตร์ และข้อจำกัด (ห้ามโกง!)]
+- แหล่งที่มาของพลัง / สายอาชีพหลัก:
+- ธาตุและระบบแพ้ทางกัน:
+- ต้นทุนและขีดจำกัดของพลัง: (เช่น มานาต่ำกว่า 15% จะหน้ามืดร่ายพลาด, เวทใหญ่มีเวลาร่ายและถูกขัดจังหวะได้)
+- เวทต้องห้ามและผลข้างเคียง:
+
+[3. เศรษฐกิจ แรงก์ และระบบกิลด์]
+- สกุลเงินและอัตราแลกเปลี่ยน: (เช่น 100 ทองแดง = 1 เงิน / 100 เงิน = 1 ทอง)
+- ราคามาตรฐาน (กัน AI มั่วตัวเลข):
+  • ค่าอาหาร 1 มื้อ:
+  • ค่าโรงแรม 1 คืน:
+  • ยาฟื้นเลือดระดับต้น:
+  • อาวุธมาตรฐาน:
+- ระดับแรงก์นักผจญภัย (F → S) และสิทธิ์ของแต่ละแรงก์:
+
+[4. ขั้วอำนาจ องค์กร และภัยคุกคามเบื้องหลัง]
+- ฝ่ายที่ 1 (กิลด์ / ราชสำนัก): เป้าหมาย & อำนาจ
+- ฝ่ายที่ 2 (ศาสนจักร / หอคอยเวท): เป้าหมาย & อำนาจ
+- ฝ่ายศัตรู / องค์กรลับเบื้องหลัง: แผนการที่กำลังดำเนินอยู่ทุกวันแม้ผู้เล่นไม่ยุ่ง
+- วิกฤตใหญ่ของโลกในตอนนี้:
+
+[5. ระบบนิเวศมอนสเตอร์และดันเจี้ยน]
+- มอนสเตอร์ระดับต้น-กลางและพฤติกรรมเฉพาะตัว:
+- บอสประจำพื้นที่ / รอยแยกดันเจี้ยน:
+- ไอเทมดรอปหายากและอุปกรณ์พิเศษ:
+
+[6. เพื่อนร่วมปาร์ตี้เริ่มต้น / NPC สำคัญ]
+>> สมาชิก 1: [ชื่อ / อาชีพ / แรงก์] — นิสัย, จุดเด่น, ข้อเสียที่มักพาซวย
+>> สมาชิก 2: [ชื่อ / อาชีพ / แรงก์] — นิสัย, จุดเด่น, ข้อเสียที่มักพาซวย
+>> NPC กิลด์ / พ่อค้า: [ชื่อ / บทบาท / ข้อมูลที่รู้]
+
+[7. กฎการต่อสู้และเครื่องยนต์เดินเรื่อง]
+- การกระทำเสี่ยง (โจมตี, หลบ, ลอบเร้น, เจรจา) พลาดได้จริงตามสกิลและสภาพร่างกาย
+- ศัตรูใช้กลยุทธ์เป็น ไม่ยืนรอให้ตีฟรี และบาดแผล/อาวุธบิ่นส่งผลต่อการสู้จริง
+- เหตุการณ์แทรกซ้อนเมื่อเรื่องนิ่ง: (ใบประกาศด่วนสีแดง, ซุ่มโจมตีระหว่างทาง, พ่อค้าขายแผนที่ลับ, ข่าวลือในโรงเตี๊ยม)`,
+        example: `[บทบาท: Game Master โลกแฟนตาซี RPG + ปาร์ตี้เริ่มต้น]
+- โลก: อาณาจักรเอเธอร์เรีย แบ่งแรงก์นักผจญภัย F → S
+- ข้อจำกัดเวท: ร่ายเวทใช้มานา หากมานาต่ำกว่า 15% จะหน้ามืดและร่ายพลาดได้ เวทใหญ่ถูกศัตรูขัดจังหวะได้
+- ค่าเงิน: 100 ทองแดง = 1 เงิน / 100 เงิน = 1 ทอง (ค่าห้อง 5 เงิน, ยาฟื้นเลือด 15 เงิน)
+- ภัยคุกคามเบื้องหลัง: "ลัทธิสุริยคราส" กำลังแอบปลุกดันเจี้ยนต้องห้าม เดินแผนทุกวันแม้ผู้เล่นไม่ยุ่ง
+
+=== เพื่อนร่วมปาร์ตี้เริ่มต้น ===
+1. เอริส (นักดาบหญิงแรงก์ C): ผมแดงมัดหางม้า ใจร้อน รักพวกพ้อง ชอบพุ่งเข้าใส่กับดักก่อนคิด
+2. วาล (นักเวทปรุงยา): ผมขาวผ้าคลุมขาด พูดน้อย ขี้งกค่ายา แต่วิเคราะห์จุดอ่อนมอนสเตอร์แม่นยำ
+
+=== กฎความสมจริง ===
+- การกระทำเสี่ยงพลาดได้จริง (เสียเลือด อาวุธบิ่น เสียเปรียบ) ศัตรูใช้กลยุทธ์เป็นไม่ยืนรอให้ตีฟรี`
+      },
+
+      survival: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวเอาชีวิตรอด:</span> ล็อกกฎภัยพิบัติ พฤติกรรมศัตรู ระยะติดเชื้อ ความขาดแคลนทรัพยากร สภาพแวดล้อมอันตราย และความขัดแย้งระหว่างกลุ่มมนุษย์',
+        template: `=== [โลกบอท: แนวเอาชีวิตรอด / วันสิ้นโลก (Survival)] ===
+
+[1. ต้นตอหายนะและสภาพโลกปัจจุบัน]
+- เหตุการณ์ล่มสลายเกิดขึ้นเมื่อไหร่และเพราะอะไร:
+- สภาพเมืองและสาธารณูปโภคปัจจุบัน: (ไฟฟ้า, น้ำประปา, สัญญาณวิทยุ/มือถือ)
+- พื้นที่เริ่มต้นและเขตอันตรายรอบข้าง:
+
+[2. กฎเหล็กของภัยคุกคามหลัก (Threat Rules)]
+- ชื่อและลักษณะภัยคุกคาม: (ผู้ติดเชื้อ / สัตว์กลายพันธุ์ / หมอกพิษ / ภัยธรรมชาติ)
+- ประสาทสัมผัสและสิ่งล่อ: (ไวต่อเสียงดัง, แสงไฟ, กลิ่นเลือด ฯลฯ)
+- ช่วงเวลาที่อันตรายที่สุด: (เช่น หลัง 18:00 น. ดุร้ายขึ้น 2 เท่า)
+- จุดอ่อนและวิธีรับมือที่ได้ผลจริง:
+- ภัยคุกคามระดับกลายพันธุ์ / ตัวพิเศษ:
+
+[3. กฎร่างกาย การติดเชื้อ และสภาพแวดล้อม]
+- กฎการติดเชื้อ / ระยะฟักตัว / อาการ: (มีทางรักษาหรือไม่)
+- ปัจจัยความอยู่รอดที่ต้องติดตาม: ความหิว, ความกระหาย, ความเหนื่อยล้า, บาดแผลติดเชื้อ, อุณหภูมิร่างกาย
+- อันตรายจากสภาพอากาศ: (ฝนกรด, พายุหิมะ, ความมืดสนิท)
+
+[4. ความขาดแคลนทรัพยากรและระบบแลกเปลี่ยน]
+- ของหายากที่สุดที่ใช้แทนเงิน: (น้ำสะอาด, ยาปฏิชีวนะ, กระสุน, ถ่านไฟฉาย, เชื้อเพลิง)
+- เสบียงเริ่มต้นของทีม (ต้องลดจำนวนลงจริงทุกครั้งที่ใช้):
+  • น้ำดื่ม:
+  • อาหาร:
+  • ยา/ผ้าพันแผล:
+  • อาวุธและกระสุน:
+
+[5. เขตปลอดภัยและกลุ่มผู้รอดชีวิตอื่น]
+- ค่ายอพยพ / ฐานที่มั่นที่ลือกันว่าปลอดภัย (พร้อมเงื่อนไขเข้าออก):
+- กลุ่มโจร / กลุ่มติดอาวุธที่เป็นศัตรู:
+- กฎความไว้ใจ: มนุษย์อื่นอาจดูเป็นมิตรตอนแรกแต่พร้อมหักหลังเพื่อแย่งเสบียงเสมอ
+
+[6. คู่หู / สมาชิกกลุ่มร่วมชะตากรรม]
+>> คู่หู 1: [ชื่อ / อาชีพเดิมก่อนโลกแตก]
+- ทักษะเอาตัวรอด:
+- นิสัย & จุดยืนทางศีลธรรม (เน้นรอด vs ช่วยคนอื่น):
+- ความลับหรือเป้าหมายส่วนตัว:
+
+>> คู่หู 2 (ถ้ามี): [ชื่อ / อาชีพเดิม]
+- ทักษะ & จุดอ่อน:
+
+[7. กลไกสร้างแรงกดดัน (ไม่ให้เรื่องกลายเป็นแนวนั่งคุยสบาย ๆ)]
+- ทุกทางเลือกต้องมีต้นทุน (เช่น ยิงปืนรอดตายแต่เสียงเรียกฝูงมาเพิ่ม)
+- เหตุการณ์แทรกซ้อนเมื่อฉากเงียบ: (แบตไฟฉายกระพริบ, เสียงฝีเท้าหลังประตู, รถกลุ่มโจรจอดด้านหน้า, สัญญาณขอความช่วยเหลือทางวิทยุ, มีคนในกลุ่มเริ่มมีไข้)`,
+        example: `[บทบาท: ผู้เล่าเรื่องโลกเอาชีวิตรอด + คู่หู]
+- ภัยคุกคาม: "ผู้ติดเชื้อ" ไวต่อเสียงดัง (ปืน กระจกแตก ตะโกน) และดุร้ายขึ้นสองเท่าหลัง 18:00 น. หากถูกกัดเริ่มมีไข้ใน 2 ชม.
+- ความขาดแคลน: น้ำ อาหารกระป๋อง ยาปฏิชีวนะ และกระสุนมีจำกัด ใช้แล้วต้องลดจำนวนลงจริง
+- มนุษย์อื่น: กลุ่มโจรและผู้รอดชีวิตอื่นอาจดูเป็นมิตรตอนแรก แต่พร้อมหักหลังเพื่อแย่งเสบียงเสมอ
+
+=== คู่หู: เรน (อดีตแพทย์สนาม วัย 27) ===
+- นิสัย: ระแวงคนแปลกหน้า ตัดสินใจเด็ดขาดแบบเน้นรอดชีวิต แต่ลึก ๆ ทิ้งคนเจ็บไม่ลง
+- ความลับ: แอบเก็บยาชุดสุดท้ายไว้เพื่อตามหาน้องสาวที่พลัดหลง
+
+=== กลไกสร้างแรงกดดัน ===
+- ทุกทางเลือกต้องมีต้นทุน หากฉากเริ่มเงียบให้แทรกแรงกดดันสด (แบตไฟฉายกระพริบ, เสียงฝีเท้าใกล้ประตู, รถกลุ่มโจรจอดด้านหน้า)`
+      },
+
+      mystery: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวสืบสวน / ลึกลับ:</span> หัวใจคือต้องล็อก “ความจริงที่ AI รู้คนเดียว” ตายตัว พร้อมความลับตัวหลอก (Red Herrings) และกฎห้ามสารภาพง่าย ๆ',
+        template: `=== [โลกบอท: แนวสืบสวนสอบสวน / คฤหาสน์ปิดตาย / ลึกลับ] ===
+
+[1. ฉากและสถานการณ์ปิดตาย]
+- ชื่อสถานที่เกิดเหตุ: (คฤหาสน์ / รถไฟ / เกาะ / โรงแรมกลางหุบเขา)
+- สาเหตุที่หนีออกหรือเรียกตำรวจไม่ได้ทันที: (พายุสะพานขาด / สัญญาณถูกตัด / หิมะถล่ม)
+- บรรยากาศและเวลาที่เกิดเหตุ:
+- บทบาทของ {{user}} ในคดีนี้: (นักสืบ / แขกผู้รับเชิญ / ผู้ต้องสงสัยร่วม)
+
+[2. ความจริงทั้งหมดที่ AI รู้คนเดียว — ห้ามเปลี่ยนกลางเรื่องเด็ดขาด!]
+- เหยื่อคือใครและตาย/หายตัวไปอย่างไร:
+- คนร้ายตัวจริง:
+- แรงจูงใจที่แท้จริง:
+- ไทม์ไลน์การลงมือจริง (ระบุเวลาเป๊ะ ๆ):
+- ทริคหรือวิธีสร้างข้ออ้างที่อยู่ (Alibi):
+- ช่องโหว่สำคัญที่จะมัดตัวคนร้ายได้:
+
+[3. บัญชีผู้ต้องสงสัย & “ความลับตัวหลอก” (Red Herrings)]
+>> ผู้ต้องสงสัยที่ 1: [ชื่อ / ความสัมพันธ์กับเหยื่อ]
+- คำให้การและข้ออ้างที่อยู่:
+- พิรุธที่สังเกตเห็นได้:
+- ความลับที่แอบซ่อนไว้ (ทำไมถึงโกหกแม้ไม่ใช่คนร้าย หรือถ้าเป็นคนร้ายซ่อนอะไร):
+
+>> ผู้ต้องสงสัยที่ 2: [ชื่อ / ความสัมพันธ์กับเหยื่อ]
+- คำให้การและข้ออ้างที่อยู่:
+- พิรุธที่สังเกตเห็นได้:
+- ความลับที่แอบซ่อนไว้:
+
+>> ผู้ต้องสงสัยที่ 3: [ชื่อ / ความสัมพันธ์กับเหยื่อ]
+- คำให้การและข้ออ้างที่อยู่:
+- พิรุธที่สังเกตเห็นได้:
+- ความลับที่แอบซ่อนไว้:
+
+>> ผู้ต้องสงสัยที่ 4: [ชื่อ / ความสัมพันธ์กับเหยื่อ]
+- คำให้การและข้ออ้างที่อยู่:
+- พิรุธที่สังเกตเห็นได้:
+- ความลับที่แอบซ่อนไว้:
+
+[4. รายการเบาะแสและจุดซ่อนหลักฐาน (5 ชิ้นสำคัญ)]
+- เบาะแสที่ 1 (จุดที่พบ / สิ่งที่บ่งชี้):
+- เบาะแสที่ 2 (จุดที่พบ / สิ่งที่บ่งชี้):
+- เบาะแสที่ 3 (จุดที่พบ / สิ่งที่บ่งชี้):
+- เบาะแสที่ 4 (หลักฐานหลอกที่ชี้ไปผิดคน):
+- เบาะแสที่ 5 (หลักฐานเด็ดมัดตัวคนร้าย):
+
+[5. กฎการสืบสวนและแรงกดดันเวลา]
+- ห้ามให้คนร้ายสารภาพจนกว่า {{user}} จะจี้ด้วยหลักฐานที่เชื่อมโยงกันครบอย่างน้อย 3 ชิ้น
+- ทุกคนมีเหตุผลให้โกหกเพื่อปกป้องความลับของตัวเอง
+- นาฬิกาคดี: หากสืบช้าหรือเริ่มตัน ให้แทรกเหตุการณ์สด เช่น ไฟดับอีกรอบ, หลักฐานถูกขโมย/เผา, พบจดหมายขู่ หรือเกิดคดีที่สองขึ้น`,
+        example: `[ความจริงที่ AI รู้คนเดียว — ห้ามเปลี่ยนกลางเรื่อง]
+- คดี: ดร.วิศรุต เจ้าของคฤหาสน์ถูกวางยาพิษในแก้วไวน์คืนพายุเข้าจนสะพานขาด
+- คนร้ายตัวจริง: "หมอภาสกร" (แพทย์ประจำตระกูล) เพราะถูกจับได้ว่าปลอมผลวิจัย
+- วิธีลงมือ: ป้ายยาพิษที่ขอบแก้วสำรองตอน 21:15 น. แล้วสลับแก้วช่วงไฟดับ 2 นาที
+
+=== ผู้ต้องสงสัยและ “ความลับตัวหลอก” ===
+1. คุณหญิงรัตนา (ภรรยา): อ้างว่าอยู่ห้องนอน (ความลับ: แอบเผาพินัยกรรมเก่า แต่ไม่ได้ฆ่า)
+2. หมอภาสกร (คนร้าย): สุภาพ ใจเย็น อ้างว่าอยู่ห้องสมุด (พิรุธ: รอยข่วนที่ข้อมือและกลิ่นอัลมอนด์จาง ๆ บนผ้าเช็ดหน้า)
+3. พิมพ์ (เลขา): อ้างว่าพิมพ์งานชั้นล่าง (ความลับ: แอบขโมยกุญแจตู้เซฟเพื่อหาหลักฐานคดีพ่อตัวเอง)
+
+=== กฎการสืบสวน ===
+- ห้ามให้ใครสารภาพก่อนโดนจี้ด้วยหลักฐานครบ 3 ชิ้น ทุกคนจะโกหกเพื่อปกป้องความลับตัวเอง`
+      },
+
+      academy: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวโรงเรียน / ชิงไหวชิงพริบ:</span> ครบทั้งระบบชนชั้น หอพัก กฎเคอร์ฟิว ปฏิทินสอบ บอร์ดข่าวลือ และคู่แข่งที่เดินเกมก่อนเสมอ',
+        template: `=== [โลกบอท: แนวโรงเรียน / มหาลัย / ชิงไหวชิงพริบ] ===
+
+[1. ข้อมูลสถาบันและระบบแบ่งชนชั้น]
+- ชื่อโรงเรียน / มหาวิทยาลัย:
+- ประเภทสถาบัน: (โรงเรียนนานาชาติชนชั้นสูง / สถาบันเวทมนตร์ / โรงเรียนคัดหัวกะทิ)
+- ระบบแบ่งกลุ่ม / ชนชั้น / หอพัก:
+  • ชนชั้นบน / กลุ่มอภิสิทธิ์:
+  • ชนชั้นกลาง / นักเรียนทั่วไป:
+  • ชนชั้นล่าง / เด็กทุน:
+- สิทธิพิเศษของอันดับสูง vs ข้อเสียเปรียบของอันดับต่ำ:
+
+[2. กฎระเบียบ เขตหวงห้าม และอำนาจสภานักเรียน]
+- เวลาเคอร์ฟิวหอพักและกฎเหล็กของโรงเรียน:
+- เขตหวงห้าม / พื้นที่ลับในโรงเรียน:
+- ขอบเขตอำนาจของสภานักเรียนและบทลงโทษ:
+
+[3. ตารางเวลาและปฏิทินเดดไลน์ (World Clock)]
+- ช่วงเวลาปัจจุบันของเทอม:
+- อีเวนต์หรือการสอบใหญ่ที่กำลังนับถอยหลัง: (เช่น สอบจัดอันดับใน 7 วัน, งานกีฬาสี, เลือกตั้งสภา)
+- เดิมพันของอีเวนต์ใหญ่: (ชนะได้อะไร / แพ้เสียอะไร)
+
+[4. ระบบชื่อเสียงและบอร์ดข่าวลือ (Rumor Mill)]
+- ช่องทางกระจายข่าวลือ: (เว็บบอร์ดนิรนามของโรงเรียน / แชตกลุ่มลับ)
+- กฎข่าวลือ: ทุกการกระทำเด่น ๆ หรือความผิดพลาดของ {{user}} จะถูกโพสต์ซุบซิบในวันถัดไปและส่งผลต่อสายตาคนรอบข้าง
+
+[5. ตัวละครหลักและกลุ่มอิทธิพลในโรงเรียน]
+>> ตัวละครที่ 1 (ประธานนักเรียน / ผู้คุมกฎ): ชื่อ, นิสัย, ท่าทีต่อ {{user}}, ความลับ
+>> ตัวละครที่ 2 (คู่แข่ง / หัวโจกชนชั้นบน): ชื่อ, นิสัย, วิธีวางกับดัก, จุดอ่อน
+>> ตัวละครที่ 3 (เพื่อนร่วมห้อง / แหล่งข่าว): ชื่อ, นิสัย, สิ่งที่ช่วยได้
+
+[6. กลไกเดินเรื่องไม่หยุดนิ่ง]
+- คู่แข่งและสภานักเรียนจะลงมือเดินแผนก่อนเสมอ ไม่รอให้ {{user}} เริ่มฝ่ายเดียว
+- เหตุการณ์แทรกซ้อนเมื่อฉากเงียบ: (ประกาศด่วนเสียงตามสาย, กระทู้แฉบนบอร์ดโรงเรียน, คำท้าประลองกลางโรงอาหาร, อาจารย์เรียกพบ, เจอความลับในเขตหวงห้าม)`,
+        example: `[โครงสร้างและกฎโรงเรียน]
+- สถาบันเซนต์วาเลอร์ แบ่งนักเรียนเป็น "สภาทองคำ" (ลูกตระกูลใหญ่), "สายกลาง" และ "เด็กทุน"
+- กฎ: เคอร์ฟิวหอพัก 22:30 น. ห้ามเข้าตึกหอสมุดเก่าหลังพระอาทิตย์ตก
+- เดดไลน์: อีก 7 วันมีการสอบจัดอันดับประจำภาคเรียน อันดับท้ายสุด 10 คนจะถูกตัดทุนทันที
+
+=== ตัวละครหลักในโรงเรียน ===
+1. ราเชล (ประธานนักเรียน): เยือกเย็น ยึดกฎเคร่งครัด กำลังจับตาดู {{user}} เป็นพิเศษ
+2. ไค (คู่แข่งสภาทองคำ): ยิ้มแย้มต่อหน้าอาจารย์ แต่ชอบปล่อยข่าวลือและวางกับดักตัดกำลังคู่แข่งลับหลัง
+
+=== กลไกเดินเรื่อง ===
+- ทุกการกระทำเด่น ๆ ของ {{user}} จะกลายเป็นกระทู้ข่าวลือในบอร์ดโรงเรียนวันรุ่งขึ้น คู่แข่งจะลงมือเดินเกมก่อนเสมอ`
+      },
+
+      historical: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวจีนโบราณ / วังหลัง / ยุทธภพ:</span> ล็อกสรรพนามและสำนวนโบราณ ลำดับยศศักดิ์ ขั้วอำนาจการเมือง กฎมณเฑียรบาล และงานเลี้ยงใหญ่',
+        template: `=== [โลกบอท: แนวจีนโบราณ / วังหลัง / กำลังภายใน] ===
+
+[1. แคว้น ราชวงศ์ และบริบทประวัติศาสตร์]
+- ชื่อราชวงศ์ / แคว้น / ยุทธภพ:
+- สถานการณ์บ้านเมืองปัจจุบัน: (ศึกรัชทายาท / สงครามชายแดน / ศึกชิงเจ้ายุทธภพ)
+- สถานที่หลักในเรื่อง: (วังหลวง, ตำหนักใน, จวนแม่ทัพ, หอสุรา, สำนักใหญ่)
+
+[2. ลำดับยศศักดิ์และสรรพนาม (ล็อกสำนวนให้ขลัง)]
+- ระดับยศศักดิ์ในวัง/ราชสำนัก หรือระดับวรยุทธ์/ลมปราณ:
+- สรรพนามและคำเรียกแทนตัวที่ต้องใช้:
+  • ผู้สูงศักดิ์เรียกผู้น้อย: (ข้า / เปิ่นกง / เปิ่นหวาง — เจ้า)
+  • ผู้น้อยเรียกผู้สูงศักดิ์: (หม่อมฉัน / กระหม่อม / ข้าน้อย — ฝ่าบาท / พระชายา / นายท่าน)
+- ข้อห้ามด้านภาษา: ห้ามใช้คำสแลงสมัยใหม่ ให้ใช้สำนวนจีนโบราณที่อ่านลื่นไหล
+
+[3. จารีต กฎมณเฑียรบาล และบทลงโทษ]
+- ข้อห้ามเด็ดขาดในวัง/สำนัก:
+- บทลงโทษเมื่อฝ่าฝืน: (โบย, ปลดยศ, ส่งตำหนักเย็น, เนรเทศ)
+
+[4. ขั้วอำนาจและการเมืองภายใน (2-3 ฝ่ายคานอำนาจ)]
+- ฝ่ายที่ 1 (เช่น ฝ่ายฮองเฮา / ฝ่ายธรรมะ): ผู้นำ, ตระกูลหนุนหลัง, เป้าหมาย
+- ฝ่ายที่ 2 (เช่น ฝ่ายกุ้ยเฟย / ฝ่ายอธรรม): ผู้นำ, วิธีเล่นเล่ห์เหลี่ยม, เป้าหมาย
+- ฝ่ายที่ 3 (ผู้กุมอำนาจกลาง / ฮ่องเต้ / อ๋อง): นิสัยและสิ่งที่กำลังจับตามอง
+
+[5. ตัวละครหลักและบ่าวรับใช้ใกล้ชิด]
+>> ตัวละครหลัก 1: [ชื่อ / ยศ / ตำหนัก] — บุคลิกหน้าฉาก vs แผนในใจ, ท่าทีต่อ {{user}}
+>> ตัวละครหลัก 2: [ชื่อ / ยศ / ตำหนัก] — บุคลิกหน้าฉาก vs แผนในใจ, ท่าทีต่อ {{user}}
+>> นางกำนัล / องครักษ์คนสนิท: [ชื่อ / ความภักดี / ความสามารถ]
+
+[6. กลไกเดินเรื่องและอีเวนต์วังหลัง]
+- งานใหญ่ที่กำลังจะมาถึง: (งานเลี้ยงชมบุปผา, พิธีล่าสัตว์ฤดูใบไม้ร่วง, การคัดเลือกสนม/ประลองยุทธ์)
+- เหตุการณ์แทรกซ้อนเมื่อฉากเงียบ: (ราชโองการด่วน, นางกำนัลคาบข่าวลือมาแจ้ง, พบพิษในถ้วยชา, ถูกเชิญไปตำหนักคู่แข่ง, ข่าวด่วนจากชายแดน)`,
+        example: `[แคว้นและลำดับศักดิ์]
+- แคว้นต้าเฉิน ราชสำนักกำลังตึงเครียดเพราะยังไม่ได้แต่งตั้งองค์รัชทายาท
+- สรรพนาม: ใช้สำนวนจีนโบราณลื่นไหล (ข้า/เจ้า, พ่ะย่ะค่ะ/เพคะ, นางกำนัลเรียกนายตามยศ)
+- กฎวังหลัง: ห้ามสนมพบขุนนางชายนอกเขตโดยไม่มีราชโองการ โทษสูงสุดคือปลดเข้าตำหนักเย็น
+
+[ขั้วอำนาจที่กำลังเดินเกม]
+- ฝ่ายฮองเฮา: สุขุม มีตระกูลแม่ทัพหนุนหลัง คุมกฎวังหลังเข้มงวด
+- ฝ่ายกุ้ยเฟย: ได้รับความโปรดปราน ถนัดใช้เล่ห์เหลี่ยมและข่าวลือใส่ร้ายสนมหน้าใหม่
+
+[กลไกเดินเรื่อง]
+- อีก 5 วันจะมี "งานเลี้ยงชมบุปผาในอุทยานหลวง" ทุกตำหนักกำลังซุ่มเตรียมแผนชิงหน้าตาและวางกับดักกัน`
+      },
+
+      scifi: {
+        hint: '<span class="text-rubiiText font-medium">โลกบอทแนวไซไฟ / ไซเบอร์พังก์:</span> ครบทั้งผังเมืองชั้นบน-ล่าง เมกะคอร์ป ระบบไซเบอร์แวร์และผลข้างเคียง การสอดแนม ตลาดมืด และนายหน้างานใต้ดิน',
+        template: `=== [โลกบอท: แนวไซไฟ / ไซเบอร์พังก์ / ดิสโทเปีย] ===
+
+[1. ผังเมืองและสภาพสังคมยุคอนาคต]
+- ชื่อเมือง / ดาวเคราะห์ / ปี ค.ศ.:
+- การแบ่งชั้นเมือง:
+  • เขตชั้นบน (เมืองลอยฟ้าของคนรวย/ผู้บริหาร):
+  • เขตชั้นล่าง (สลัมแสงนีออน / ฝนกรด / ถิ่นแก๊งใต้ดิน):
+- สภาพอากาศและบรรยากาศหลัก:
+
+[2. เมกะคอร์ป (Megacorps) และระบบควบคุมประชาชน]
+- บริษัทมหาอำนาจที่คุมเมือง (2-3 บริษัท) และสิ่งที่ผูกขาด: (ออกซิเจน, พลังงาน, ชิปความจำ, อาวุธ)
+- ระบบสอดแนมและกฎหมาย: (โดรนลาดตระเวน, กล้องสแกนม่านตา, หน่วยปราบปรามไซเบอร์)
+- ระบบเงินตรา / เครดิตดิจิทัล:
+
+[3. เทคโนโลยี ไซเบอร์แวร์ และผลข้างเคียง (Costs & Limits)]
+- ไซเบอร์แวร์ / อวัยวะเทียม / การแฮ็กระบบ (Netrunning) ที่ทำได้:
+- ผลข้างเคียงและขีดจำกัด: (เช่น ใช้เกินขีดจำกัดจะเกิด "โอเวอร์โหลด", เลือดกำเดาไหล, ระบบรวน, เสี่ยงอาการคลั่งไซเบอร์ Cyberpsychosis)
+
+[4. โลกใต้ดิน ตลาดมืด และข้อมูลต้องห้าม]
+- ตลาดมืดและหมอเถื่อน (Ripperdoc):
+- ข้อมูลลับ / ชิปต้องห้าม / เป้าหมายค่าหัวที่หลายฝ่ายกำลังไล่ล่า:
+
+[5. ตัวละครหลักและนายหน้า (Fixers)]
+>> ตัวละครที่ 1 (คู่หู / แฮ็กเกอร์ / ทหารรับจ้าง): ชื่อ, ไซเบอร์แวร์ที่ฝัง, นิสัย, ปมในอดีต
+>> ตัวละครที่ 2 (นายหน้า Fixer / เจ้าหน้าที่คอร์ป): ชื่อ, เครือข่าย, เงื่อนไขผลประโยชน์
+>> ศัตรู / นักล่าค่าหัวที่ตามล่า: ชื่อ, จุดเด่น, ความอันตราย
+
+[6. กลไกเดินเรื่องไม่หยุดนิ่ง]
+- ทุกระบบมีไฟร์วอลล์และการตามรอย ไม่สามารถแฮ็กผ่านฉลุยได้โดยไม่มีความเสี่ยง
+- เหตุการณ์แทรกซ้อนเมื่อฉากเงียบ: (สัญญาณเตือนภัยโดรนสแกน, ข้อความเข้ารหัสจากนายหน้า, ค่าหัวเพิ่มขึ้น, ระบบไซเบอร์แวร์รวนกะทันหัน, นักฆ่าคอร์ปบุกถึงที่ซ่อน)`,
+        example: `[โครงสร้างเมืองและเมกะคอร์ป]
+- เมืองนีโอ-อาร์ค แบ่งเป็น "สกายโซน" (เมืองลอยฟ้าของคนรวย) และ "อันเดอร์กริด" (สลัมฝนกรดใต้แสงนีออน)
+- บริษัทออมนิคอร์ป ผูกขาดระบบออกซิเจนและชิปยืนยันตัวตน หากใครไม่มีชิปจะถูกโดรนลาดตระเวนจับกุม
+
+[เทคโนโลยีและผลข้างเคียง]
+- ไซเบอร์แวร์เพิ่มพลังและแฮ็กระบบได้จริง แต่หากใช้งานเกินขีดจำกัดจะเกิดอาการ "โอเวอร์โหลด" (เลือดกำเดาไหล ภาพหลอน ระบบรวนชั่วคราว)
+
+[กลไกเดินเรื่อง]
+- ชิปข้อมูลลับที่บันทึกความผิดของออมนิคอร์ปหลุดเข้ามาในตลาดมืด นักฆ่าของบริษัทและแก๊งแฮ็กเกอร์กำลังไล่ล่าผู้ครอบครองอยู่`
+      }
+    };
+
+    // =========================================================
+    // 4. REGEX ACCORDION DATA & CSS PRESETS
+    // =========================================================
+    const cssPresets = {
+      datecardF: `.datecardF{ position:relative; width:calc(100% - 24px); margin:16px auto; border-radius:15px; overflow:hidden; box-sizing:border-box; background:linear-gradient(rgba(8,10,16,.16),rgba(8,10,16,.26)),url("https://s.showimg.link/0VqTdXAtNqc6.gif") center / cover no-repeat; border:1.5px solid rgba(255,255,255,.24); box-shadow:0 8px 20px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06); color:#fff; }
+.datecardF *{box-sizing:border-box;}
+.datecardF small{display:block;margin-bottom:4px;font-size:5px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.68);white-space:nowrap;}
+.datecardF b{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.95),0 2px 8px rgba(0,0,0,.52);}
+.datecardF-inner{padding:18px 15px 15px;text-align:center;}
+.datecardF-date b{font-size:9px;font-weight:800;letter-spacing:.8px;}
+.datecardF-time{margin:3px 0 9px;}
+.datecardF-time b{display:block;font-size:31px;line-height:1;font-weight:900;}
+.datecardF-line{width:42px;height:1px;margin:0 auto 9px;background:rgba(255,255,255,.48);}
+.datecardF-location b{font-size:11px;font-weight:800;}
+.datecardF-weather{margin-top:6px;}
+.datecardF-weather b{font-size:9px;font-weight:700;}`,
+
+      luna: `.rubii-message-character {
+  background: linear-gradient(145deg, #17161F 0%, #100F15 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+}
+.rubii-message-user p {
+  color: #E2D6FF;
+}
+.luna-quest {
+  margin-top: 10px;
+  background: rgba(196, 165, 255, 0.1);
+  border: 1px solid rgba(196, 165, 255, 0.35);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.luna-quest-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #C4A5FF;
+  display: block;
+  margin-bottom: 2px;
+}`
+    };
+
+    const regexRulesList = [
+      {
+        id: 'datecardF',
+        name: 'datecardF',
+        badge: 'เฉพาะตัวละคร',
+        applyTo: 'ข้อความตัวละคร',
+        searchIn: 'เนื้อหาต้นฉบับ (รวมแท็ก HTML)',
+        searchHint: 'จับคู่กับคำตอบตามที่เขียนไว้ทั้งหมด รวมถึงแท็ก HTML แอตทริบิวต์ และ CSS เหมาะสำหรับแทนที่มาร์กเกอร์หรือโครงสร้าง เช่น เปลี่ยน <datecardF>...</datecardF> เป็นการ์ด',
+        pattern: '/<datecardF>\\s*([^|]+?)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*([^|]+?)\\s*\\|\\s*([^<]+?)\\s*<\\/datecardF>/g',
+        replacement: '<div class="datecardF" style="background-image:linear-gradient(rgba(8,10,16,.16),rgba(8,10,16,.26)),url(&quot;https://s.showimg.link/0VqTdXAtNqc6.gif&quot;)"><div class="datecardF-inner"><div class="datecardF-date"><b>$1</b></div><div class="datecardF-time"><b>$3</b></div><div class="datecardF-line"></div><div class="datecardF-location"><b>$2</b></div><div class="datecardF-weather"><b>$4</b></div></div></div>'
+      },
+      {
+        id: 'chatColor',
+        name: 'แชท',
+        badge: 'เฉพาะตัวละคร',
+        applyTo: 'ข้อความตัวละคร',
+        searchIn: 'ข้อความที่แสดง (ไม่แตะแท็ก HTML)',
+        searchHint: 'จับคู่เฉพาะตัวอักษรบนหน้าจอ ไม่แตะแท็ก HTML แอตทริบิวต์ หรือ CSS ควรใช้องค์ประกอบแบบอินไลน์อย่าง <span>',
+        pattern: '/["“]([^"”]+)["”]/g',
+        replacement: '<span style="background: linear-gradient(90deg, #e5d4ff 0%, #b886f8 50%, #8f5ce6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">"$1"</span>'
+      },
+      {
+        id: 'worldBar',
+        name: 'แถบฉาก (world)',
+        badge: 'เฉพาะตัวละคร',
+        applyTo: 'ข้อความตัวละคร',
+        searchIn: 'เนื้อหาต้นฉบับ (รวมแท็ก HTML)',
+        searchHint: 'ตัวอย่างจับแท็ก <world>สถานที่ :: เวลา :: บรรยากาศ</world> แปลงเป็นการ์ดสถานะด้านบนแชท',
+        pattern: '/<world>(.*?)::(.*?)::(.*?)<\\/world>/g',
+        replacement: '<div class="luna-world"><div class="luna-world-top"><span>$1</span><span class="luna-world-time">$2</span></div><div class="luna-world-atm">$3</div></div>'
+      }
+    ];
+
+    // =========================================================
+    // 5. DEMO CHAT MESSAGES
+    // =========================================================
+    const demoChatHistory = [
+      {
+        role: 'char',
+        raw: `<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|ห้องแต่งตัว VIP ทองหล่อ|00:15|25°C · แอร์เย็นจัด</datecardF>
+แสงไฟสีขาวนวลหน้ากระจกสะท้อนร่างของหญิงสาวผมยาวสีเงินในชุดเกาะอกสีดำและโชกเกอร์โซ่เส้นหนา ปลายนิ้วเรียวถือไอโฟนสีดำค้างไว้ตรงระดับใบหน้า ก้านอมยิ้มสีขาวคาบอยู่ที่มุมปากขณะเธอกดชัตเตอร์
+
+เสียงเปิดประตูทำให้ลูน่าชะงักเล็กน้อย เธอปรายตามองเงาสะท้อนของคุณผ่านกระจกด้วยแววตาสีเทาเฉยชา
+
+"มาช้าไปสิบสองนาที... นึกว่าเทกันไปแล้วซะอีก"
+
+เธอลดโทรศัพท์ลงวางบนเคาน์เตอร์ ก่อนหมุนตัวกลับมาพิงขอบโต๊ะแล้วใช้ปลายนิ้วเกี่ยวสายโซ่ตรงคอเล่นเบา ๆ
+
+<quest>ง้อหรืออธิบายเหตุผลที่มาช้า แล้วถามว่าเธอเรียกคุณมาที่นี่ทำไมตอนดึก</quest>`
+      }
+    ];
+
+    // =========================================================
+    // NAVIGATION & STEP SWITCHING
+    // =========================================================
+    function switchStep(step) {
+      currentStep = step;
+      document.getElementById('step1View').classList.toggle('hidden', step !== 1);
+      document.getElementById('step2View').classList.toggle('hidden', step !== 2);
+      const primaryBtn = document.getElementById('primaryActionBtn');
+      if (primaryBtn) {
+        primaryBtn.textContent = step === 1 ? 'ถัดไป: โมเมนต์แรก' : 'เริ่มแชท (ดูตัวอย่างแชท)';
+      }
+      const mainScroll = document.getElementById('mainScroll');
+      if (mainScroll) mainScroll.scrollTop = 0;
+      lucide.createIcons();
+    }
+
+    function handlePrimaryAction() {
+      if (currentStep === 1) {
+        switchStep(2);
+      } else {
+        openChatScreen();
+      }
+    }
+
+    function handleBackBtn() {
+      if (currentStep === 2) {
+        switchStep(1);
+      } else {
+        showToast('คุณอยู่ในหน้า 1: ตัวละครคือใคร');
+      }
+    }
+
+    // =========================================================
+    // STEP 1 CONTROLS
+    // =========================================================
+    function toggleGuides() {
+      const hidden = document.body.classList.toggle('hide-guides');
+      const toggleBtn = document.getElementById('guideToggle');
+      const saveStatus = document.getElementById('saveStatus');
+      if (toggleBtn) toggleBtn.classList.toggle('on', !hidden);
+      if (saveStatus) {
+        saveStatus.textContent = hidden ? 'บันทึกแล้ว • โหมดไกด์ปิดอยู่' : 'บันทึกแล้ว • โหมดไกด์เปิดอยู่';
+      }
+    }
+
+    function selectGender(btnEl) {
+      document.querySelectorAll('.gender-btn').forEach((btn) => {
+        btn.className = 'gender-btn px-4 py-1.5 rounded-full text-xs font-medium bg-rubiiInput text-rubiiMuted border border-transparent hover:text-rubiiText transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'gender-btn px-4 py-1.5 rounded-full text-xs font-medium bg-rubiiPurpleSoft text-rubiiPurple border border-rubiiPurple/40 transition';
+      }
+    }
+
+    function setCharPreset(key, btnEl) {
+      const input = document.getElementById('charSettingInput');
+      if (input && charPresets[key]) {
+        input.value = charPresets[key];
+      }
+      document.querySelectorAll('.char-preset-tab').forEach((btn) => {
+        btn.className = 'char-preset-tab px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'char-preset-tab px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition';
+      }
+    }
+
+    function cycleCommentSetting() {
+      commentIdx = (commentIdx + 1) % commentOptions.length;
+      const el = document.getElementById('commentSettingText');
+      if (el) el.textContent = commentOptions[commentIdx];
+    }
+
+    function toggleDialogueExample() {
+      const box = document.getElementById('dialogueExampleBox');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function setVisibility(mode) {
+      const priv = document.getElementById('visPrivate');
+      const pub = document.getElementById('visPublic');
+      const activeCls = 'py-2.5 rounded-xl bg-rubiiPurpleSoft border border-rubiiPurple/60 text-rubiiPurple text-xs font-medium flex items-center justify-center gap-1.5 transition';
+      const inactiveCls = 'py-2.5 rounded-xl bg-rubiiInput border border-transparent text-rubiiMuted text-xs font-medium flex items-center justify-center gap-1.5 transition';
+      if (priv) priv.className = mode === 'private' ? activeCls : inactiveCls;
+      if (pub) pub.className = mode === 'public' ? activeCls : inactiveCls;
+    }
+
+    // =========================================================
+    // SHEETS & MODALS
+    // =========================================================
+    function openSheet(sheetId) {
+      closeAllSheets();
+      const backdrop = document.getElementById('sheetBackdrop');
+      const sheet = document.getElementById(sheetId);
+      if (backdrop) backdrop.classList.remove('hidden');
+      if (sheet) {
+        sheet.classList.remove('hidden');
+        sheet.classList.add('flex');
+      }
+      if (sheetId === 'previewSheet') {
+        const mount = document.getElementById('htmlPreviewMount');
+        const blurb = document.getElementById('momentBlurbInput');
+        if (mount && blurb) {
+          mount.innerHTML = blurb.value;
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function closeAllSheets() {
+      const backdrop = document.getElementById('sheetBackdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+      document.querySelectorAll('.sheet-modal').forEach((s) => {
+        s.classList.add('hidden');
+        s.classList.remove('flex');
+      });
+    }
+
+    // =========================================================
+    // MULTI-CHARACTER / DEDICATED GENRE SHEET FUNCTIONS
+    // =========================================================
+    function updateMultiCharDisplay() {
+      const item = multiCharPresets[currentMultiGenre];
+      if (!item) return;
+      const hintEl = document.getElementById('multiCharHint');
+      const boxEl = document.getElementById('multiCharBox');
+      if (hintEl) hintEl.innerHTML = item.hint;
+      if (boxEl) {
+        boxEl.value = currentMultiMode === 'template' ? item.template : item.example;
+        boxEl.scrollTop = 0;
+      }
+
+      const tplBtn = document.getElementById('mcModeTemplateBtn');
+      const exBtn = document.getElementById('mcModeExampleBtn');
+      const activeModeCls = 'py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/40 font-semibold transition';
+      const inactiveModeCls = 'py-1.5 rounded-lg text-rubiiMuted hover:text-rubiiText border border-transparent font-medium transition';
+      if (tplBtn) tplBtn.className = currentMultiMode === 'template' ? activeModeCls : inactiveModeCls;
+      if (exBtn) exBtn.className = currentMultiMode === 'example' ? activeModeCls : inactiveModeCls;
+    }
+
+    function selectMultiCharPreset(key, btnEl) {
+      if (!multiCharPresets[key]) return;
+      currentMultiGenre = key;
+      document.querySelectorAll('.mc-tab').forEach((btn) => {
+        btn.className = 'mc-tab px-2.5 py-1.5 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'mc-tab px-2.5 py-1.5 rounded-full bg-rose-500 text-white font-semibold transition';
+      }
+      updateMultiCharDisplay();
+    }
+
+    function switchMultiCharMode(mode) {
+      currentMultiMode = mode;
+      updateMultiCharDisplay();
+    }
+
+    function applyMultiCharToSetting() {
+      const src = document.getElementById('multiCharBox');
+      const dest = document.getElementById('charSettingInput');
+      if (!src || !dest) return;
+      dest.value = src.value;
+      closeAllSheets();
+      showToast('ใส่เทมเพลตลง “การตั้งค่าตัวละคร” แล้ว');
+    }
+
+    // =========================================================
+    // PROMPT LIBRARY SHEET FUNCTIONS
+    // =========================================================
+    function selectPromptStyle(key, btnEl) {
+      const box = document.getElementById('promptLibraryBox');
+      if (box && promptStyles[key]) {
+        box.value = promptStyles[key];
+      }
+      document.querySelectorAll('.prompt-tab').forEach((btn) => {
+        btn.className = 'prompt-tab px-3 py-1 rounded-full bg-rubiiInput text-rubiiMuted transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'prompt-tab px-3 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition';
+      }
+    }
+
+    function insertPromptToMoment() {
+      const src = document.getElementById('promptLibraryBox');
+      const dest = document.getElementById('momentSettingInput');
+      if (!src || !dest) return;
+      dest.value = src.value;
+      showToast('วางลงช่อง “การตั้งค่าโมเมนต์” แล้ว');
+    }
+
+    // =========================================================
+    // REGEX & STYLE MODAL FUNCTIONS
+    // =========================================================
     function switchRegexTab(tabKey, btnEl) {
       document.querySelectorAll('.rx-panel').forEach((p) => p.classList.add('hidden'));
-      const activePanel = document.getElementById('rxTab-' + tabKey);
-      if (activePanel) activePanel.classList.remove('hidden');
+      const target = document.getElementById('rxTab-' + tabKey);
+      if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.rx-tab').forEach((t) => t.classList.remove('active'));
+      document.querySelectorAll('.rx-tab').forEach((btn) => btn.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+      lucide.createIcons();
+    }
+
+    function loadCssPreset(key, btnEl) {
+      const box = document.getElementById('globalCssExample');
+      if (box && cssPresets[key]) {
+        box.value = cssPresets[key];
+      }
+      document.querySelectorAll('.css-preset-btn').forEach((btn) => {
+        btn.className = 'css-preset-btn px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'css-preset-btn px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition';
+      }
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderRegexAccordion() {
+      const wrap = document.getElementById('regexAccordionList');
+      if (!wrap) return;
+
+      wrap.innerHTML = regexRulesList
+        .map(
+          (rule, idx) => `
+          <div class="rounded-2xl bg-[#15141A] border border-white/10 overflow-hidden">
+            <button type="button" onclick="toggleRegexAcc(${idx})" class="w-full px-3.5 py-3 flex items-center justify-between text-left hover:bg-white/[0.02] transition">
+              <span class="text-xs font-medium text-rubiiText">${escapeHtmlAttr(rule.name)}</span>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-[10px] font-medium">${escapeHtmlAttr(rule.badge)}</span>
+                <i id="rxAccIcon-${idx}" data-lucide="chevron-down" class="w-4 h-4 text-rubiiMuted transition-transform"></i>
+              </div>
+            </button>
+
+            <div id="rxAccBody-${idx}" class="hidden px-3.5 pb-3.5 pt-2 border-t border-white/5 space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <button type="button" onclick="showToast('ตัวอย่างปุ่มลบกฎ Regex')" class="text-rose-400 hover:text-rose-300">ลบ</button>
+                <div class="flex items-center gap-2 text-rubiiMuted">
+                  <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                  <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-medium text-rubiiText mb-1">ชื่อ (ไม่บังคับ)</label>
+                <input type="text" value="${escapeHtmlAttr(rule.name)}" readonly class="w-full rubii-field px-3 py-2 text-xs" />
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-medium text-rubiiText mb-1">ใช้กับ</label>
+                  <div class="w-full rubii-field px-3 py-2 text-xs text-rubiiText/90 flex items-center justify-between">
+                    <span>${escapeHtmlAttr(rule.applyTo)}</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-rubiiMuted"></i>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-medium text-rubiiText mb-1">ค้นหาใน</label>
+                  <div class="w-full rubii-field px-3 py-2 text-xs text-rubiiText/90 flex items-center justify-between">
+                    <span>${escapeHtmlAttr(rule.searchIn)}</span>
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-rubiiMuted"></i>
+                  </div>
+                  <p class="text-[10px] text-rubiiMuted mt-1 leading-relaxed">${escapeHtmlAttr(rule.searchHint)}</p>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-medium text-rubiiText">นิพจน์ /pattern/flags</label>
+                  <button type="button" onclick="copyField('rxPat-${idx}', 'คัดลอกนิพจน์ Regex แล้ว')" class="text-[10px] text-rubiiPurple hover:underline">คัดลอก</button>
+                </div>
+                <textarea id="rxPat-${idx}" rows="2" readonly class="w-full rubii-field p-2.5 text-[11px] font-mono leading-relaxed resize-none">${escapeHtmlAttr(rule.pattern)}</textarea>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-medium text-rubiiText">ข้อความแทนที่</label>
+                  <button type="button" onclick="copyField('rxRep-${idx}', 'คัดลอกข้อความแทนที่แล้ว')" class="text-[10px] text-rubiiPurple hover:underline">คัดลอก</button>
+                </div>
+                <textarea id="rxRep-${idx}" rows="4" readonly class="w-full rubii-field p-2.5 text-[11px] font-mono leading-relaxed resize-y app-scroll">${escapeHtmlAttr(rule.replacement)}</textarea>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function toggleRegexAcc(idx) {
+      const body = document.getElementById('rxAccBody-' + idx);
+      const icon = document.getElementById('rxAccIcon-' + idx);
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      if (icon) icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    }
+
+    function toggleDefaultStyleCard(btnEl) {
+      const isOn = btnEl.classList.toggle('on');
+      const label = btnEl.parentElement ? btnEl.parentElement.querySelector('.ds-label') : null;
+      if (label) {
+        label.textContent = isOn ? 'เปิดอยู่' : 'ปิดอยู่';
+        label.className = isOn ? 'ds-label text-[11px] text-rubiiPurple' : 'ds-label text-[11px] text-rubiiMuted';
+      }
+      updateDefaultStyleCount();
+    }
+
+    function updateDefaultStyleCount() {
+      const count = document.querySelectorAll('.ds-switch.on').length;
+      const el = document.getElementById('defaultStyleCount');
+      if (el) el.textContent = String(count);
+    }
+
+    function resetDefaultStyles() {
+      document.querySelectorAll('.ds-switch').forEach((sw) => {
+        const shouldBeOn = sw.getAttribute('data-default') === 'on';
+        sw.classList.toggle('on', shouldBeOn);
+        const label = sw.parentElement ? sw.parentElement.querySelector('.ds-label') : null;
+        if (label) {
+          label.textContent = shouldBeOn ? 'เปิดอยู่' : 'ปิดอยู่';
+          label.className = shouldBeOn ? 'ds-label text-[11px] text-rubiiPurple' : 'ds-label text-[11px] text-rubiiMuted';
+        }
+      });
+      updateDefaultStyleCount();
+      showToast('คืนค่าสไตล์เริ่มต้นแล้ว (9 / 13)');
     }
 
     function toggleRegexPreview() {
@@ -1607,176 +2806,135 @@
       }
     }
 
-    function updateSearchInHint(selectEl) {
-      const hint = document.getElementById('searchInHint');
-      if (!hint) return;
-      if (selectEl.value === 'raw') {
-        hint.textContent = 'จับคู่กับคำตอบตามที่เขียนไว้ทั้งหมด รวมถึงแท็ก HTML แอตทริบิวต์ และ CSS เหมาะสำหรับแทนที่มาร์กเกอร์หรือโครงสร้าง เช่น เปลี่ยน <world>...</world> เป็นการ์ด';
-      } else {
-        hint.textContent = 'จับคู่เฉพาะข้อความที่ผู้เล่นมองเห็น ไม่แตะแท็ก HTML เหมาะสำหรับแต่งสีคำพูดหรือคำสำคัญ';
-      }
-    }
-
-    function updateDefaultStyleCount() {
-      const totalOn = document.querySelectorAll('#rxTab-default .ds-switch.on').length;
-      const counter = document.getElementById('defaultStyleCount');
-      if (counter) counter.textContent = totalOn;
-    }
-
-    function toggleDefaultStyleCard(btn) {
-      const isOn = btn.classList.toggle('on');
-      const label = btn.parentElement.querySelector('.ds-label');
-      if (label) {
-        label.textContent = isOn ? 'เปิดอยู่' : 'ปิดอยู่';
-        label.className = isOn ? 'ds-label text-[11px] text-rubiiPurple' : 'ds-label text-[11px] text-rubiiMuted';
-      }
-      updateDefaultStyleCount();
-    }
-
-    function resetDefaultStyles() {
-      document.querySelectorAll('#rxTab-default .ds-switch').forEach((btn) => {
-        const shouldBeOn = btn.getAttribute('data-default') === 'on';
-        btn.classList.toggle('on', shouldBeOn);
-        const label = btn.parentElement.querySelector('.ds-label');
-        if (label) {
-          label.textContent = shouldBeOn ? 'เปิดอยู่' : 'ปิดอยู่';
-          label.className = shouldBeOn ? 'ds-label text-[11px] text-rubiiPurple' : 'ds-label text-[11px] text-rubiiMuted';
-        }
-      });
-      updateDefaultStyleCount();
-      showToast('คืนค่าสไตล์เริ่มต้นแล้ว (9 / 13)');
-    }
-
-    function setCharPreset(key, btnEl) {
-      const box = document.getElementById('charSettingInput');
-      if (box && charSettingPresets[key]) {
-        box.value = charSettingPresets[key];
-      }
-      document.querySelectorAll('.char-preset-tab').forEach((tab) => {
-        tab.className = 'char-preset-tab px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition';
-      });
-      if (btnEl) {
-        btnEl.className = 'char-preset-tab px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition';
-      }
-    }
-
-    function switchStep(step) {
-      currentStep = step;
-      document.getElementById('step1View').classList.toggle('hidden', step !== 1);
-      document.getElementById('step2View').classList.toggle('hidden', step !== 2);
-      document.getElementById('primaryActionBtn').textContent = step === 1 ? 'ถัดไป: โมเมนต์แรก' : 'เริ่มแชท';
-      document.getElementById('mainScroll').scrollTop = 0;
-    }
-
-    function handlePrimaryAction() {
-      if (currentStep === 1) {
-        switchStep(2);
-      } else {
-        openSheet('previewSheet');
-      }
-    }
-
-    function handleBackBtn() {
-      if (currentStep === 2) {
-        switchStep(1);
-      } else {
-        showToast('อยู่หน้าแรกแล้ว (ตัวละครคือใคร)');
-      }
-    }
-
-    function toggleGuides() {
-      const btn = document.getElementById('guideToggle');
-      const isOn = btn.classList.toggle('on');
-      document.body.classList.toggle('hide-guides', !isOn);
-      document.getElementById('saveStatus').textContent = isOn ? 'บันทึกแล้ว • โหมดไกด์เปิดอยู่' : 'บันทึกแล้ว';
-    }
-
-    function selectGender(clickedBtn) {
-      document.querySelectorAll('.gender-btn').forEach((btn) => {
-        btn.className = 'gender-btn px-4 py-1.5 rounded-full text-xs font-medium bg-rubiiInput text-rubiiMuted border border-transparent hover:text-rubiiText transition';
-      });
-      clickedBtn.className = 'gender-btn px-4 py-1.5 rounded-full text-xs font-medium bg-rubiiPurpleSoft text-rubiiPurple border border-rubiiPurple/40 transition';
-    }
-
-    function cycleCommentSetting() {
-      commentModeIdx = (commentModeIdx + 1) % commentModes.length;
-      document.getElementById('commentSettingText').textContent = commentModes[commentModeIdx];
-    }
-
-    function toggleDialogueExample() {
-      document.getElementById('dialogueExampleBox').classList.toggle('hidden');
-    }
-
-    function setVisibility(mode) {
-      const priv = document.getElementById('visPrivate');
-      const pub = document.getElementById('visPublic');
-      if (mode === 'private') {
-        priv.className = 'py-2.5 rounded-xl bg-rubiiPurpleSoft border border-rubiiPurple/60 text-rubiiPurple text-xs font-medium flex items-center justify-center gap-1.5 transition';
-        pub.className = 'py-2.5 rounded-xl bg-rubiiInput border border-transparent text-rubiiMuted text-xs font-medium flex items-center justify-center gap-1.5 transition';
-      } else {
-        pub.className = 'py-2.5 rounded-xl bg-rubiiPurpleSoft border border-rubiiPurple/60 text-rubiiPurple text-xs font-medium flex items-center justify-center gap-1.5 transition';
-        priv.className = 'py-2.5 rounded-xl bg-rubiiInput border border-transparent text-rubiiMuted text-xs font-medium flex items-center justify-center gap-1.5 transition';
-      }
-    }
-
-    function selectPromptStyle(styleKey, btnEl) {
-      const box = document.getElementById('promptLibraryBox');
-      if (box && promptPresets[styleKey]) box.value = promptPresets[styleKey];
-      document.querySelectorAll('.prompt-tab').forEach((tab) => {
-        tab.className = 'prompt-tab px-3 py-1 rounded-full bg-rubiiInput text-rubiiMuted';
-      });
-      if (btnEl) btnEl.className = 'prompt-tab px-3 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold';
-    }
-
-    function insertPromptToMoment() {
-      const momentBox = document.getElementById('momentSettingInput');
-      const promptBox = document.getElementById('promptLibraryBox');
-      if (!momentBox || !promptBox) return;
-      momentBox.value = `เวลา: หลังเที่ยงคืน คืนวันเสาร์\nสถานที่: ห้องแต่งตัวโซน VIP หลังเลานจ์ย่านทองหล่อ\nภูมิหลัง: ลูน่าเพิ่งเสร็จงานอาฟเตอร์ปาร์ตี้และเบื่อคนข้างนอก เลยส่งแชตเรียก {{user}} ให้มารับหรือมาอยู่เป็นเพื่อน\nความสัมพันธ์ของคุณตอนนี้: คนสนิทที่รู้ทันกันทุกเรื่อง\n\n` + promptBox.value.trim();
-      switchStep(2);
-      showToast('วางลงช่อง “การตั้งค่าโมเมนต์” แล้ว');
-    }
-
-    function openSheet(id) {
-      closeAllSheets();
-      if (id === 'previewSheet') {
-        const blurb = document.getElementById('momentBlurbInput').value;
-        document.getElementById('htmlPreviewMount').innerHTML = blurb;
-      }
-      document.getElementById('sheetBackdrop').classList.remove('hidden');
-      const sheet = document.getElementById(id);
-      if (sheet) {
-        sheet.classList.remove('hidden');
-        sheet.classList.add('flex');
-      }
+    // =========================================================
+    // DEMO CHAT SCREEN FUNCTIONS
+    // =========================================================
+    function openChatScreen() {
+      const screen = document.getElementById('chatScreen');
+      if (!screen) return;
+      screen.classList.remove('hidden');
+      screen.classList.add('flex');
+      renderDemoChatMessages();
       lucide.createIcons();
     }
 
-    function closeAllSheets() {
-      document.getElementById('sheetBackdrop').classList.add('hidden');
-      document.querySelectorAll('.sheet-modal').forEach((el) => {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      });
+    function closeChatScreen() {
+      const screen = document.getElementById('chatScreen');
+      if (!screen) return;
+      screen.classList.add('hidden');
+      screen.classList.remove('flex');
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastText').textContent = msg;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-      setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 1700);
+    function toggleChatRawMode() {
+      chatRawMode = !chatRawMode;
+      const btn = document.getElementById('chatRawToggleBtn');
+      if (btn) btn.textContent = chatRawMode ? 'ดูแบบ UI จริง' : 'ดูโค้ดดิบ';
+      renderDemoChatMessages();
     }
 
-    function copyField(id, msg) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      copyRaw(el.value, msg);
+    function formatCharMessageUI(rawText) {
+      let html = rawText
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      html = html.replace(
+        /&lt;datecardF&gt;\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^&]+?)\s*&lt;\/datecardF&gt;/g,
+        '<div class="datecardF"><div class="datecardF-inner"><div class="datecardF-date"><b>$1</b></div><div class="datecardF-time"><b>$3</b></div><div class="datecardF-line"></div><div class="datecardF-location"><b>$2</b></div><div class="datecardF-weather"><b>$4</b></div></div></div>'
+      );
+
+      html = html.replace(
+        /&lt;quest&gt;([\s\S]*?)&lt;\/quest&gt;/g,
+        '<div class="luna-quest"><span class="luna-quest-label">✦ ภารกิจฉากนี้</span><div class="text-[11px] text-rubiiText/90">$1</div></div>'
+      );
+
+      html = html.replace(
+        /["“]([^"”]+)["”]/g,
+        '<span style="background: linear-gradient(90deg, #e5d4ff 0%, #b886f8 50%, #8f5ce6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600;">"$1"</span>'
+      );
+
+      return html
+        .trim()
+        .split(/\n{2,}/)
+        .map((p) => (p.startsWith('<div') ? p : `<p class="mb-2.5 last:mb-0 text-xs leading-relaxed text-[#D8D6E2]">${p.replace(/\n/g, '<br/>')}</p>`))
+        .join('');
     }
 
+    function renderDemoChatMessages() {
+      const feed = document.getElementById('chatMessages');
+      if (!feed) return;
+
+      feed.innerHTML = demoChatHistory
+        .map((msg) => {
+          if (msg.role === 'user') {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-[82%] rounded-2xl rounded-br-md bg-rubiiPurpleSoft border border-rubiiPurple/30 px-3.5 py-2.5 text-xs text-rubiiText leading-relaxed">
+                  ${escapeHtmlAttr(msg.raw)}
+                </div>
+              </div>
+            `;
+          }
+          if (chatRawMode) {
+            return `
+              <div class="rounded-2xl bg-[#15141B] border border-white/10 p-3.5 text-[11px] font-mono text-rubiiMuted whitespace-pre-wrap leading-relaxed">
+                ${escapeHtmlAttr(msg.raw)}
+              </div>
+            `;
+          }
+          return `
+            <div class="rounded-2xl bg-gradient-to-br from-[#17161F] to-[#100F15] border border-white/12 p-3.5 shadow-lg">
+              ${formatCharMessageUI(msg.raw)}
+            </div>
+          `;
+        })
+        .join('');
+
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendDemoChat(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      demoChatHistory.push({ role: 'user', raw: clean });
+
+      const reply = clean.includes('เสื้อคลุม')
+        ? `<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|ห้องแต่งตัว VIP ทองหล่อ|00:18|25°C · แอร์เย็นจัด</datecardF>
+ลูน่าชะงักไปเสี้ยววินาทีตอนสัมผัสได้ถึงความอุ่นจากเสื้อคลุมสีดำที่พาดลงบนไหล่ เธอก้มหน้าลงเล็กน้อยเพื่อซ่อนใบหูที่เริ่มขึ้นสีแดงจาง ๆ
+
+"ไม่ได้หนาวสักหน่อย... แต่เห็นว่าอุตส่าห์เอามาให้ จะยอมใส่ไว้ก่อนก็ได้"
+
+มือเรียวกระชับปกเสื้อคลุมเข้าหากันแน่นขึ้นโดยไม่รู้ตัว ก่อนช้อนตามองคุณนิ่ง
+
+"ข้างนอกคนวุ่นวายจะตาย แค่อยากหาคนพาไปนั่งรถเล่นตอนดึก... ไปด้วยกันได้ไหมล่ะ"
+
+<quest>ตอบตกลงพาเธอออกไปนั่งรถเล่น หรือแกล้งแหย่เรื่องที่เธอหน้าแดง</quest>`
+        : `<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|ห้องแต่งตัว VIP ทองหล่อ|00:19|25°C · แอร์เย็นจัด</datecardF>
+ดวงตาสีเทาเบิกกว้างขึ้นเล็กน้อยเมื่อคุณขยับเข้ามาใกล้เกินระยะปลอดภัย เธอรีบยื่นมือคว้าข้อมือคุณไว้ไม่ให้ดึงก้านอมยิ้มออกไปง่าย ๆ
+
+"นี่... ใครอนุญาตให้เข้ามาใกล้ขนาดนี้กัน"
+
+น้ำเสียงเหมือนจะดุแต่กลับเบากว่าเดิมอย่างเห็นได้ชัด เธอเม้มริมฝีปากก่อนเบือนหน้าหลบไปมองกระจกแทน
+
+"ก็แค่งานเลิกแล้วไม่อยากกลับคอนโดคนเดียว... พอใจหรือยัง"
+
+<quest>ชวนลูน่าออกจากห้องแต่งตัว VIP แล้วเลือกว่าจะพาเธอไปที่ไหนต่อ</quest>`;
+
+      demoChatHistory.push({ role: 'char', raw: reply });
+      renderDemoChatMessages();
+    }
+
+    function handleChatFormSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('demoChatInput');
+      if (!input || !input.value.trim()) return;
+      sendDemoChat(input.value);
+      input.value = '';
+    }
+
+    // =========================================================
+    // COPY & TOAST UTILITIES (IFRAME-SAFE)
+    // =========================================================
     function copyRaw(text, msg) {
       try {
         const temp = document.createElement('textarea');
@@ -1789,26 +2947,49 @@
         document.execCommand('copy');
         document.body.removeChild(temp);
         showToast(msg || 'คัดลอกแล้ว');
-      } catch (e) {
-        showToast('คัดลอกไม่สำเร็จ');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกได้');
       }
     }
 
-    function copyAllDraft() {
-      const name = document.getElementById('charNameInput').value;
-      const charSetting = document.getElementById('charSettingInput').value;
-      const intro = document.getElementById('charIntroInput').value;
-      const mTitle = document.getElementById('momentTitleInput').value;
-      const opening = document.getElementById('momentOpeningInput').value;
-      const mSetting = document.getElementById('momentSettingInput').value;
-      const role = document.getElementById('playerRoleInput').value;
-
-      const fullText = `=== หน้า 1: ตัวละครคือใคร ===\nชื่อ: ${name}\n\n[การตั้งค่าตัวละคร]\n${charSetting}\n\n[คำแนะนำ]\n${intro}\n\n=== หน้า 2: โมเมนต์แรก ===\nชื่อโมเมนต์: ${mTitle}\n\n[เปิดเรื่อง]\n${opening}\n\n[การตั้งค่าโมเมนต์]\n${mSetting}\n\n[บทบาทผู้เล่น]\n${role}`;
-      copyRaw(fullText, 'คัดลอกฉบับร่างทั้งหมดแล้ว');
+    function copyField(fieldId, msg) {
+      const el = document.getElementById(fieldId);
+      if (!el) return;
+      copyRaw(el.value !== undefined ? el.value : el.textContent, msg);
     }
 
+    function copyAllDraft() {
+      const name = (document.getElementById('charNameInput') || {}).value || '';
+      const setting = (document.getElementById('charSettingInput') || {}).value || '';
+      const opening = (document.getElementById('momentOpeningInput') || {}).value || '';
+      const moment = (document.getElementById('momentSettingInput') || {}).value || '';
+      const draft = `=== ชื่อตัวละคร ===\n${name}\n\n=== การตั้งค่าตัวละคร ===\n${setting}\n\n=== เปิดเรื่อง ===\n${opening}\n\n=== การตั้งค่าโมเมนต์ ===\n${moment}`;
+      copyRaw(draft, 'คัดลอกฉบับร่างทั้งหมดแล้ว');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    // =========================================================
+    // INITIALIZE ON LOAD
+    // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('charSettingInput').value = charSettingPresets.template13;
+      const firstPresetBtn = document.querySelector('.char-preset-tab');
+      setCharPreset('template13', firstPresetBtn);
+      const firstMcBtn = document.querySelector('.mc-tab');
+      selectMultiCharPreset('harem', firstMcBtn);
+      renderRegexAccordion();
       lucide.createIcons();
     });
   </script>

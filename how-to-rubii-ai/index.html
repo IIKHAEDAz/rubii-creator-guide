@@ -2838,25 +2838,46 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
+      // แยกบล็อก HTML (datecardF / quest) เก็บไว้ก่อน เพื่อไม่ให้ Regex สีคำพูด "..." ไปแตะแอตทริบิวต์ HTML
+      const blocks = [];
+      const pushBlock = (blockHtml) => {
+        const idx = blocks.length;
+        blocks.push(blockHtml);
+        return `\n\n__RUBII_BLOCK_${idx}__\n\n`;
+      };
+
       html = html.replace(
         /&lt;datecardF&gt;\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^&]+?)\s*&lt;\/datecardF&gt;/g,
-        '<div class="datecardF"><div class="datecardF-inner"><div class="datecardF-date"><b>$1</b></div><div class="datecardF-time"><b>$3</b></div><div class="datecardF-line"></div><div class="datecardF-location"><b>$2</b></div><div class="datecardF-weather"><b>$4</b></div></div></div>'
+        (_, date, loc, time, weather) =>
+          pushBlock(
+            `<div class="datecardF"><div class="datecardF-inner"><div class="datecardF-date"><b>${date}</b></div><div class="datecardF-time"><b>${time}</b></div><div class="datecardF-line"></div><div class="datecardF-location"><b>${loc}</b></div><div class="datecardF-weather"><b>${weather}</b></div></div></div>`
+          )
       );
 
       html = html.replace(
         /&lt;quest&gt;([\s\S]*?)&lt;\/quest&gt;/g,
-        '<div class="luna-quest"><span class="luna-quest-label">✦ ภารกิจฉากนี้</span><div class="text-[11px] text-rubiiText/90">$1</div></div>'
+        (_, questText) =>
+          pushBlock(
+            `<div class="luna-quest"><span class="luna-quest-label">✦ ภารกิจฉากนี้</span><div class="text-[11px] text-rubiiText/90">${questText.trim()}</div></div>`
+          )
       );
 
+      // ใส่สีไล่เฉดม่วงเฉพาะข้อความคำพูด "..." (ไม่แตะแท็ก HTML)
       html = html.replace(
         /["“]([^"”]+)["”]/g,
         '<span style="background: linear-gradient(90deg, #e5d4ff 0%, #b886f8 50%, #8f5ce6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600;">"$1"</span>'
       );
 
+      // จัดย่อหน้าแล้วนำบล็อก HTML กลับมาวางคืน
       return html
         .trim()
         .split(/\n{2,}/)
-        .map((p) => (p.startsWith('<div') ? p : `<p class="mb-2.5 last:mb-0 text-xs leading-relaxed text-[#D8D6E2]">${p.replace(/\n/g, '<br/>')}</p>`))
+        .map((chunk) => {
+          const trimmed = chunk.trim();
+          const match = trimmed.match(/^__RUBII_BLOCK_(\d+)__$/);
+          if (match) return blocks[Number(match[1])];
+          return `<p class="mb-2.5 last:mb-0 text-xs leading-relaxed text-[#D8D6E2]">${trimmed.replace(/\n/g, '<br/>')}</p>`;
+        })
         .join('');
     }
 

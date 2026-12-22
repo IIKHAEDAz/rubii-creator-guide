@@ -1051,7 +1051,7 @@
             </div>
 
             <div class="guide-hint p-2.5 mb-2 text-[11px] text-rubiiMuted leading-relaxed">
-              <span class="text-rubiiText font-medium">จุดนำทาง AI ที่สำคัญที่สุด:</span> ปูฉากบรรยายแบบนิยาย (ไม่ต้องใส่ *) และวางตัวอย่างแท็ก <code class="text-rubiiPurple">&lt;datecardF&gt;</code> กับ <code class="text-rubiiPurple">&lt;quest&gt;</code> ให้ตรงกับกฎในช่องการตั้งค่าโมเมนต์
+              <span class="text-rubiiText font-medium">จุดนำทาง AI ที่สำคัญที่สุด:</span> ปูฉากบรรยายแบบนิยาย (ไม่ต้องใส่ *) และวางตัวอย่างแท็ก <code class="text-rubiiPurple">&lt;datecardF&gt;</code> กับ <code class="text-rubiiPurple">&lt;quest&gt;</code> ให้ตรงกับกฎในช่องการตั้งค่าโมเมนต์ แล้ววาง <code class="text-rubiiPurple">[Memory: 1/4]...[/Memory]</code> ไว้ท้ายสุดเพื่อเริ่มระบบสรุป 4 รอบ
             </div>
 
             <textarea id="momentOpeningInput" rows="8" placeholder="ประโยคแรกของตัวละครในฉากนี้" class="w-full rubii-field p-3 text-xs leading-relaxed resize-none">&lt;datecardF&gt;วันอาทิตย์ 4 ตุลาคม 2026|ริมสระพูลวิลล่า หัวหิน|16:15|30°C · แดดอ่อน ลมทะเล&lt;/datecardF&gt;
@@ -1067,7 +1067,10 @@
 
 เขาเลื่อนแก้วน้ำมาให้ ก่อนเว้นจังหวะรอฟังคำตอบโดยไม่เร่งรัด
 
-&lt;quest&gt;ถามว่าทำไมพี่ถึงนัดมาเป็นการส่วนตัว หรือเลือกนั่งข้างเขาแล้วแกล้งถามว่าพี่หวงหรือเปล่า&lt;/quest&gt;</textarea>
+&lt;quest&gt;ถามว่าทำไมพี่ถึงนัดมาเป็นการส่วนตัว หรือเลือกนั่งข้างเขาแล้วแกล้งถามว่าพี่หวงหรือเปล่า&lt;/quest&gt;
+[Memory: 1/4]
+1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด
+[/Memory]</textarea>
             <div class="flex justify-end mt-1">
               <span id="tok-momentOpeningInput" class="text-[11px] font-mono text-rubiiMuted">0/4000</span>
             </div>
@@ -1113,7 +1116,7 @@
             </div>
 
             <div class="guide-hint p-2.5 mb-2.5 text-[11px] text-rubiiMuted leading-relaxed">
-              <span class="text-rubiiText font-medium">แยกหัวข้อ OOC และคำสั่ง UI ชัดเจน:</span> แบ่งเป็น <code class="text-rubiiPurple">====== ooc ควบคุมฉาก =====</code>, <code class="text-rubiiPurple">====== ui วันที่ =====</code> และ <code class="text-rubiiPurple">====== ui ภารกิจ =====</code> เพื่อให้ AI อ่านง่ายและไม่สับสน
+              <span class="text-rubiiText font-medium">แยกหัวข้อ OOC และคำสั่ง UI ชัดเจน:</span> แบ่งเป็น <code class="text-rubiiPurple">====== ooc ควบคุมฉาก =====</code>, <code class="text-rubiiPurple">====== ui วันที่ =====</code> และ <code class="text-rubiiPurple">====== ui ภารกิจ =====</code> ตามด้วย <code class="text-rubiiPurple">====== mmr / สรุป =====</code> เพื่อให้ AI อ่านง่ายและไม่สับสน
             </div>
 
             <div class="bg-rubiiInput rounded-2xl p-3 border border-transparent focus-within:border-rubiiPurple/50 transition">
@@ -1140,10 +1143,27 @@
 ต้องแสดงแท็กพร้อมข้อมูลให้ครบในบรรทัดเดียวทุกคำตอบ แม้ข้อมูลจะไม่เปลี่ยนแปลง โดยใช้ข้อมูลให้ตรงกับฉากปัจจุบัน ห้ามมีข้อความหรือบรรทัดว่างก่อนแท็ก ห้ามครอบแท็กด้วยกรอบโค้ด ห้ามเปลี่ยนชื่อแท็ก ห้ามสลับลำดับข้อมูล และต้องมีเครื่องหมาย | คั่นข้อมูล 3 ตัวเท่านั้น
 
 ══════════════ ui ภารกิจ ══════════════
-ทุกครั้งหลังจบเนื้อเรื่อง ให้ปิดท้ายด้วยแท็ก &lt;quest&gt;...&lt;/quest&gt; 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้
+ทุกครั้งหลังจบเนื้อเรื่อง ให้แสดงแท็ก &lt;quest&gt;...&lt;/quest&gt; 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้ แล้วจึงวางบล็อก [Memory] เป็นส่วนสุดท้าย
 
 รูปแบบที่ต้องใช้:
-&lt;quest&gt;เป้าหมายสั้น ๆ ในฉากนี้&lt;/quest&gt;</textarea>
+&lt;quest&gt;เป้าหมายสั้น ๆ ในฉากนี้&lt;/quest&gt;
+
+══════════════ mmr / สรุป ══════════════
+
+# MEMORY SYSTEM (4-TURNS CYCLE)
+วางบล็อก [Memory] ไว้ท้ายสุดของคำตอบทุกครั้ง ห้ามมีข้อความหลัง [/Memory]
+1. จำนวนรอบต่อชุดคือ 4 เพิ่มตัวนับทีละ 1 ตั้งแต่ 1/4 ถึง 4/4 (ฉากเปิดเรื่องนับเป็น 1/4)
+2. สรุปเหตุการณ์ของรอบปัจจุบัน 1–2 ประโยคให้ครบความ เก็บการกระทำ อารมณ์ และบริบทบทพูดสำคัญ ห้ามตัดประโยคกลางคัน
+3. แต่ละข้อใช้รูปแบบ: เลขข้อ. (DD MMM YY / HH:MM น.) : สรุปเหตุการณ์ โดยใช้วันเวลาในเรื่อง
+4. เก็บข้อก่อนหน้าในชุดเดิมและเพิ่มข้อใหม่ท้ายรายการ จำนวนข้อเท่ากับตัวนับรอบ
+5. หลังครบ 4/4 ให้เริ่มที่ 1/4 ในคำตอบถัดไป ล้างรายการเดิมและเริ่มข้อ 1 ใหม่
+6. ขึ้นบรรทัดใหม่จริงทุกข้อ ห้ามรวมข้อ 1 2 3 ไว้ในบรรทัดเดียว และห้ามใช้ | คั่นข้อ
+7. ใช้แท็กตรงตามตัวอย่าง ห้ามครอบบล็อกด้วย Markdown code fence ห้ามใส่ HTML อื่นในเนื้อหาสรุป
+
+รูปแบบรอบแรก:
+[Memory: 1/4]
+1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด
+[/Memory]</textarea>
 
               <div class="flex flex-wrap gap-1.5 pt-2 pb-2.5 border-b border-white/10">
                 <button onclick="openSheet('promptSheet')" class="px-2.5 py-1 rounded-full bg-rubiiPurpleSoft text-rubiiPurple text-[10px] font-medium hover:bg-rubiiPurple hover:text-rubiiBg transition">
@@ -1622,6 +1642,7 @@
                   <div class="rounded-md bg-rubiiCard p-1.5"><code class="text-rubiiPurple">$4</code> สภาพอากาศ</div>
                 </div>
                 <p>เปิดกฎ <b class="text-rubiiText">datecardF</b> ด้านล่างเพื่อคัดลอกนิพจน์และข้อความแทนที่ แล้วนำ CSS กรอบวันที่ไปใส่ช่อง CSS ส่วนกลาง เพื่อให้ข้อมูลแต่ละส่วนปรากฏในตำแหน่งที่กำหนด</p>
+                <p>สำหรับสรุปเหตุการณ์แบบพับได้ ให้เปิดกฎ <b class="text-rubiiText">mmr / สรุป</b> เพื่อคัดลอก Regex และ HTML โดยคำสั่ง Memory 4 รอบอยู่ในช่องการตั้งค่าโมเมนต์</p>
               </div>
               <div class="rounded-xl border border-rubiiPurple/25 bg-rubiiPurpleSoft p-2.5 space-y-1.5">
                 <div class="text-xs text-rubiiText font-semibold">ประหยัดโทเค็นอย่างไร?</div>
@@ -1835,7 +1856,7 @@
         <!-- Live Rendered Preview Box -->
         <div id="regexLivePreview" class="hidden rounded-2xl bg-[#0D0C12] border border-rubiiPurple/40 p-3.5 space-y-2 fade-in">
           <div class="flex items-center justify-between text-[10px] text-rubiiPurple font-semibold">
-            <span>👁️ ตัวอย่างผลลัพธ์จริง (กรอบวันที่ + สีแชท Char)</span>
+            <span>👁️ ตัวอย่างผลลัพธ์จริง (กรอบวันที่ + สีแชท + MMR)</span>
             <button onclick="document.getElementById('regexLivePreview').classList.add('hidden')" class="text-rubiiMuted hover:text-rubiiText">ซ่อน</button>
           </div>
           <div class="rounded-2xl p-3 border border-white/15 bg-gradient-to-br from-[#17161F] to-[#100F15] text-xs leading-relaxed">
@@ -1854,6 +1875,8 @@
               <span class="wakin-quest-label">✦ ภารกิจฉากนี้</span>
               <div class="text-[11px] text-rubiiText/90">ถามว่าทำไมพี่ถึงนัดมาเป็นการส่วนตัว หรือเลือกนั่งข้างเขาแล้วแกล้งถามว่าพี่หวงหรือเปล่า</div>
             </div>
+            <details style="width:100%;box-sizing:border-box;border:0;padding:5px;margin-top:8px;font-family:inherit;color:inherit;font-size:.9em;box-shadow:none;background:rgba(15,15,18,.18);border:1px solid rgba(255,255,255,.13);border-radius:9px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);"><summary style="padding:6px 8px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.5;border:0;background:transparent;box-shadow:none"><span>สรุปเหตุการณ์ • รอบ 1/4</span><span style="opacity:.55;white-space:nowrap;font-size:.85em">เปิดดู ▾</span></summary><div style="width:100%;box-sizing:border-box;padding:8px 10px;margin-top:4px;line-height:1.6;background:rgba(255,255,255,.045);border-radius:5px;"><div style="opacity:.65;margin-bottom:4px">เหตุการณ์ล่าสุด :</div><div style="white-space:pre-wrap;overflow-wrap:anywhere">1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด
+</div></div></details>
           </div>
         </div>
 
@@ -1909,10 +1932,27 @@
 ต้องแสดงแท็กพร้อมข้อมูลให้ครบในบรรทัดเดียวทุกคำตอบ แม้ข้อมูลจะไม่เปลี่ยนแปลง โดยใช้ข้อมูลให้ตรงกับฉากปัจจุบัน ห้ามมีข้อความหรือบรรทัดว่างก่อนแท็ก ห้ามครอบแท็กด้วยกรอบโค้ด ห้ามเปลี่ยนชื่อแท็ก ห้ามสลับลำดับข้อมูล และต้องมีเครื่องหมาย | คั่นข้อมูล 3 ตัวเท่านั้น
 
 ══════════════ ui ภารกิจ ══════════════
-ทุกครั้งหลังจบเนื้อเรื่อง ให้ปิดท้ายด้วยแท็ก &lt;quest&gt;...&lt;/quest&gt; 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้
+ทุกครั้งหลังจบเนื้อเรื่อง ให้แสดงแท็ก &lt;quest&gt;...&lt;/quest&gt; 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้ แล้วจึงวางบล็อก [Memory] เป็นส่วนสุดท้าย
 
 รูปแบบที่ต้องใช้:
-&lt;quest&gt;เป้าหมายสั้น ๆ ในฉากนี้&lt;/quest&gt;</textarea>
+&lt;quest&gt;เป้าหมายสั้น ๆ ในฉากนี้&lt;/quest&gt;
+
+══════════════ mmr / สรุป ══════════════
+
+# MEMORY SYSTEM (4-TURNS CYCLE)
+วางบล็อก [Memory] ไว้ท้ายสุดของคำตอบทุกครั้ง ห้ามมีข้อความหลัง [/Memory]
+1. จำนวนรอบต่อชุดคือ 4 เพิ่มตัวนับทีละ 1 ตั้งแต่ 1/4 ถึง 4/4 (ฉากเปิดเรื่องนับเป็น 1/4)
+2. สรุปเหตุการณ์ของรอบปัจจุบัน 1–2 ประโยคให้ครบความ เก็บการกระทำ อารมณ์ และบริบทบทพูดสำคัญ ห้ามตัดประโยคกลางคัน
+3. แต่ละข้อใช้รูปแบบ: เลขข้อ. (DD MMM YY / HH:MM น.) : สรุปเหตุการณ์ โดยใช้วันเวลาในเรื่อง
+4. เก็บข้อก่อนหน้าในชุดเดิมและเพิ่มข้อใหม่ท้ายรายการ จำนวนข้อเท่ากับตัวนับรอบ
+5. หลังครบ 4/4 ให้เริ่มที่ 1/4 ในคำตอบถัดไป ล้างรายการเดิมและเริ่มข้อ 1 ใหม่
+6. ขึ้นบรรทัดใหม่จริงทุกข้อ ห้ามรวมข้อ 1 2 3 ไว้ในบรรทัดเดียว และห้ามใช้ | คั่นข้อ
+7. ใช้แท็กตรงตามตัวอย่าง ห้ามครอบบล็อกด้วย Markdown code fence ห้ามใส่ HTML อื่นในเนื้อหาสรุป
+
+รูปแบบรอบแรก:
+[Memory: 1/4]
+1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด
+[/Memory]</textarea>
 
         <div class="grid grid-cols-2 gap-2">
           <button onclick="copyField('promptLibraryBox', 'คัดลอก Prompt แล้ว')" class="py-2.5 rounded-xl bg-rubiiInput text-xs font-medium text-rubiiText hover:bg-rubiiBorder transition">คัดลอก</button>
@@ -2234,10 +2274,27 @@
 ต้องแสดงแท็กพร้อมข้อมูลให้ครบในบรรทัดเดียวทุกคำตอบ แม้ข้อมูลจะไม่เปลี่ยนแปลง โดยใช้ข้อมูลให้ตรงกับฉากปัจจุบัน ห้ามมีข้อความหรือบรรทัดว่างก่อนแท็ก ห้ามครอบแท็กด้วยกรอบโค้ด ห้ามเปลี่ยนชื่อแท็ก ห้ามสลับลำดับข้อมูล และต้องมีเครื่องหมาย | คั่นข้อมูล 3 ตัวเท่านั้น
 
 ══════════════ ui ภารกิจ ══════════════
-ทุกครั้งหลังจบเนื้อเรื่อง ให้ปิดท้ายด้วยแท็ก <quest>...</quest> 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้
+ทุกครั้งหลังจบเนื้อเรื่อง ให้แสดงแท็ก <quest>...</quest> 1 บรรทัด เพื่อบอกเป้าหมายหรือเบาะแสสำคัญที่รอให้ {{user}} จัดการในฉากนี้ แล้วจึงวางบล็อก [Memory] เป็นส่วนสุดท้าย
 
 รูปแบบที่ต้องใช้:
-<quest>เป้าหมายสั้น ๆ ในฉากนี้</quest>`,
+<quest>เป้าหมายสั้น ๆ ในฉากนี้</quest>
+
+══════════════ mmr / สรุป ══════════════
+
+# MEMORY SYSTEM (4-TURNS CYCLE)
+วางบล็อก [Memory] ไว้ท้ายสุดของคำตอบทุกครั้ง ห้ามมีข้อความหลัง [/Memory]
+1. จำนวนรอบต่อชุดคือ 4 เพิ่มตัวนับทีละ 1 ตั้งแต่ 1/4 ถึง 4/4 (ฉากเปิดเรื่องนับเป็น 1/4)
+2. สรุปเหตุการณ์ของรอบปัจจุบัน 1–2 ประโยคให้ครบความ เก็บการกระทำ อารมณ์ และบริบทบทพูดสำคัญ ห้ามตัดประโยคกลางคัน
+3. แต่ละข้อใช้รูปแบบ: เลขข้อ. (DD MMM YY / HH:MM น.) : สรุปเหตุการณ์ โดยใช้วันเวลาในเรื่อง
+4. เก็บข้อก่อนหน้าในชุดเดิมและเพิ่มข้อใหม่ท้ายรายการ จำนวนข้อเท่ากับตัวนับรอบ
+5. หลังครบ 4/4 ให้เริ่มที่ 1/4 ในคำตอบถัดไป ล้างรายการเดิมและเริ่มข้อ 1 ใหม่
+6. ขึ้นบรรทัดใหม่จริงทุกข้อ ห้ามรวมข้อ 1 2 3 ไว้ในบรรทัดเดียว และห้ามใช้ | คั่นข้อ
+7. ใช้แท็กตรงตามตัวอย่าง ห้ามครอบบล็อกด้วย Markdown code fence ห้ามใส่ HTML อื่นในเนื้อหาสรุป
+
+รูปแบบรอบแรก:
+[Memory: 1/4]
+1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด
+[/Memory]`,
 
       nonstop: `═════════ ooc เดินเรื่องไม่หยุดนิ่ง ═════════
 1. ทุกคำตอบต้องทำให้สถานการณ์ "เปลี่ยนแปลง" อย่างน้อย 1 อย่าง (เวลาเดินต่อ, ตัวละครลงมือทำ, ความลับหลุด หรือสภาพแวดล้อมเปลี่ยน) ห้ามวนซ้ำประโยคเดิม
@@ -2877,6 +2934,16 @@
         searchHint: 'ตัวอย่างจับแท็ก <world>สถานที่ :: เวลา :: บรรยากาศ</world> แปลงเป็นการ์ดสถานะด้านบนแชท',
         pattern: '/<world>(.*?)::(.*?)::(.*?)<\\/world>/g',
         replacement: '<div class="wakin-world"><div class="wakin-world-top"><span>$1</span><span class="wakin-world-time">$2</span></div><div class="wakin-world-atm">$3</div></div>'
+      },
+      {
+        id: 'mmr',
+        name: 'mmr / สรุป',
+        badge: 'เฉพาะตัวละคร',
+        applyTo: 'ข้อความตัวละคร',
+        searchIn: 'เนื้อหาต้นฉบับ (รวมแท็ก HTML)',
+        searchHint: 'จับบล็อก [Memory: รอบ/4] ... [/Memory] โดย $1 คือรอบ และ $2 คือสรุปหลายบรรทัด แปลงเป็นกล่องกดเปิด–ปิดได้',
+        pattern: "/\\[Memory:[ \\t]*(\\d+[ \\t]*\\/[ \\t]*\\d+)[ \\t]*\\][ \\t]*(?:\\r?\\n)?([\\s\\S]*?)\\[\\/Memory\\]/gi",
+        replacement: "<details style=\"width:100%;box-sizing:border-box;border:0;padding:5px;margin-top:8px;font-family:inherit;color:inherit;font-size:.9em;box-shadow:none;background:rgba(15,15,18,.18);border:1px solid rgba(255,255,255,.13);border-radius:9px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);\"><summary style=\"padding:6px 8px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.5;border:0;background:transparent;box-shadow:none\"><span>สรุปเหตุการณ์ • รอบ $1</span><span style=\"opacity:.55;white-space:nowrap;font-size:.85em\">เปิดดู ▾</span></summary><div style=\"width:100%;box-sizing:border-box;padding:8px 10px;margin-top:4px;line-height:1.6;background:rgba(255,255,255,.045);border-radius:5px;\"><div style=\"opacity:.65;margin-bottom:4px\">เหตุการณ์ล่าสุด :</div><div style=\"white-space:pre-wrap;overflow-wrap:anywhere\">$2</div></div></details>"
       }
     ];
 
@@ -2899,7 +2966,10 @@
 
 เขาเลื่อนแก้วน้ำมาให้ ก่อนเว้นจังหวะรอฟังคำตอบโดยไม่เร่งรัด
 
-<quest>ถามว่าทำไมพี่ถึงนัดมาเป็นการส่วนตัว หรือเลือกนั่งข้างเขาแล้วแกล้งถามว่าพี่หวงหรือเปล่า</quest>`
+<quest>ถามว่าทำไมพี่ถึงนัดมาเป็นการส่วนตัว หรือเลือกนั่งข้างเขาแล้วแกล้งถามว่าพี่หวงหรือเปล่า</quest>
+[Memory: 1/4]
+1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด
+[/Memory]`
       }
     ];
 
@@ -3035,7 +3105,7 @@
       const c = document.getElementById('dialogueCharInput');
       if (u) u.value = 'พี่คินนัดมาริมสระทำไมเหรอ พี่หวงหรือเปล่า';
       if (c) {
-        c.value = '<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|ริมสระพูลวิลล่า หัวหิน|16:18|30°C · แดดอ่อน ลมทะเล</datecardF>\nวาคินเลิกคิ้วขึ้นเล็กน้อย ก่อนเลื่อนแก้วเครื่องดื่มมาให้\n\n"ใครบอกว่าพี่หวง... แค่ที่ตรงนี้ว่าง แล้วพี่อยากคุยกับเราครับ"\n\n<quest>เลือกแกล้งถามต่อหรือนั่งคุยกับพี่ริมสระ</quest>';
+        c.value = '<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|ริมสระพูลวิลล่า หัวหิน|16:18|30°C · แดดอ่อน ลมทะเล</datecardF>\nวาคินเลิกคิ้วขึ้นเล็กน้อย ก่อนเลื่อนแก้วเครื่องดื่มมาให้\n\n"ใครบอกว่าพี่หวง... แค่ที่ตรงนี้ว่าง แล้วพี่อยากคุยกับเราครับ"\n\n<quest>เลือกแกล้งถามต่อหรือนั่งคุยกับพี่ริมสระ</quest>\n[Memory: 2/4]\n1. (4 ต.ค. 69 / 16:15 น.) : วาคินนัดคุณมาที่ริมสระพูลวิลล่าหัวหิน เตรียมเก้าอี้และเครื่องดื่มรอไว้ แล้วแกล้งถามถึงคนที่ชวนคุณไปเดินเล่นอย่างหวงเงียบ ๆ ก่อนเลื่อนแก้วน้ำให้และรอฟังคำตอบโดยไม่เร่งรัด\n2. (4 ต.ค. 69 / 16:18 น.) : คุณถามว่าวาคินนัดมาริมสระทำไมและหวงหรือเปล่า วาคินเลิกคิ้วแล้วเลื่อนเครื่องดื่มมาให้ พูดปฏิเสธว่าหวงแต่ยอมบอกว่าอยากคุยด้วยเป็นการส่วนตัว\n[/Memory]';
       }
     }
 
@@ -3257,6 +3327,7 @@
                 </div>
                 <textarea id="rxRep-${idx}" rows="4" readonly class="w-full rubii-field p-2.5 text-[11px] font-mono leading-relaxed resize-y app-scroll">${escapeHtmlAttr(rule.replacement)}</textarea>
               </div>
+
             </div>
           </div>
         `
@@ -3264,6 +3335,16 @@
         .join('');
 
       lucide.createIcons();
+    }
+
+    function getMmrRule() {
+      return regexRulesList.find(rule => rule.id === 'mmr');
+    }
+
+    function mmrRegex() {
+      const pattern = getMmrRule().pattern;
+      const end = pattern.lastIndexOf('/');
+      return new RegExp(pattern.slice(1, end), pattern.slice(end + 1));
     }
 
     function toggleRegexAcc(idx) {
@@ -3345,7 +3426,7 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-      // แยกบล็อก HTML (datecardF / quest) เก็บไว้ก่อน เพื่อไม่ให้ Regex สีคำพูด "..." ไปแตะแอตทริบิวต์ HTML
+      // แยกบล็อก HTML (datecardF / quest / Memory) เก็บไว้ก่อน เพื่อไม่ให้ Regex สีคำพูด "..." ไปแตะแอตทริบิวต์ HTML
       const blocks = [];
       const pushBlock = (blockHtml) => {
         const idx = blocks.length;
@@ -3367,6 +3448,10 @@
           pushBlock(
             `<div class="wakin-quest"><span class="wakin-quest-label">✦ ภารกิจฉากนี้</span><div class="text-[11px] text-rubiiText/90">${questText.trim()}</div></div>`
           )
+      );
+
+      html = html.replace(mmrRegex(), (match) =>
+        pushBlock(match.replace(mmrRegex(), getMmrRule().replacement))
       );
 
       // ใส่สีไล่เฉดม่วงเฉพาะข้อความคำพูด "..." (ไม่แตะแท็ก HTML)
@@ -3422,7 +3507,8 @@
       if (!clean) return;
       demoChatHistory.push({ role: 'user', raw: clean });
 
-      const reply = clean.includes('ผ้าขนหนู')
+      const hasTowel = clean.includes('ผ้าขนหนู');
+      let reply = hasTowel
         ? `<datecardF>วันอาทิตย์ 4 ตุลาคม 2026|ริมสระพูลวิลล่า หัวหิน|16:18|30°C · แดดอ่อน ลมทะเล</datecardF>
 วาคินมองผ้าขนหนูที่คุณยื่นให้แวบหนึ่ง ก่อนรับมาเช็ดปลายผมสีบลอนด์ขาวอย่างใจเย็น มุมปากของเขายกขึ้นเล็กน้อย
 
@@ -3444,6 +3530,25 @@
 
 <quest>เลือกอยู่คุยริมสระ เดินไปดูวิวทะเลด้วยกัน หรือแกล้งย้อนถามความรู้สึกของวาคิน</quest>`;
 
+      const previous = [...demoChatHistory].reverse().find(msg => msg.role === 'char');
+      const last = previous ? [...previous.raw.matchAll(mmrRegex())].at(-1) : null;
+      const lastRound = last ? Number(last[1].split('/')[0].trim()) : 0;
+      const round = lastRound >= 4 ? 1 : lastRound + 1;
+      const entries = round > 1 && last ? last[2].trim().split(/\r?\n/).filter(Boolean) : [];
+      const previousCount = demoChatHistory.filter(msg => msg.role === 'char').length;
+      const minutes = 16 * 60 + 15 + previousCount * 3;
+      const sceneTime = String(Math.floor(minutes / 60) % 24).padStart(2,'0') + ':' + String(minutes % 60).padStart(2,'0');
+      const sceneDayOffset = Math.floor(minutes / 1440);
+      const sceneDate = new Date(Date.UTC(2026,9,4 + sceneDayOffset));
+      const thaiMonths = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+      const memoryDate = sceneDate.getUTCDate() + ' ' + thaiMonths[sceneDate.getUTCMonth()] + ' ' + String(sceneDate.getUTCFullYear() + 543).slice(-2);
+      const cardDate = new Intl.DateTimeFormat('th-TH-u-ca-gregory', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(sceneDate);
+      reply = reply.replace(/<datecardF>[^|]+\|([^|]+)\|[^|]+\|([^<]+)<\/datecardF>/, (_, loc, weather) => `<datecardF>${cardDate}|${loc}|${sceneTime}|${weather}</datecardF>`);
+      const summary = hasTowel
+        ? 'วาคินรับผ้าขนหนูที่คุณยื่นให้ แกล้งถามว่าเป็นห่วงเขาหรือไม่ ก่อนขอบคุณและชวนให้นั่งเป็นเพื่อนริมสระ'
+        : 'วาคินปฏิเสธว่าหวงและบอกว่าเพียงอยากรู้ว่าคนที่คุณคุยด้วยเป็นใคร ก่อนชวนให้อยู่ด้วยกันหรือไปดูวิวทะเลตรงระเบียง';
+      entries.push(`${round}. (${memoryDate} / ${sceneTime} น.) : ${summary}`);
+      reply += `\n[Memory: ${round}/4]\n${entries.join('\n')}\n[/Memory]`;
       demoChatHistory.push({ role: 'char', raw: reply });
       renderDemoChatMessages();
     }

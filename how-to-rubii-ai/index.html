@@ -579,6 +579,145 @@
               </button>
             </div>
 
+            <!-- Character personality flags: collapsible learning guide -->
+            <details id="personalityFlagGuide" class="rounded-2xl border border-rubiiPurple/30 bg-rubiiCard overflow-hidden mb-2">
+              <summary class="cursor-pointer list-none px-3.5 py-3 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                <span class="flex items-center gap-2 text-xs font-semibold text-rubiiPurple"><i data-lucide="book-open" class="w-4 h-4 shrink-0"></i> เกร็ดความรู้: เขียนนิสัยบอทตามสีธงอย่างไร?</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-rubiiMuted shrink-0"></i>
+              </summary>
+              <div class="px-3 pb-3 space-y-3 text-[11px] text-rubiiMuted leading-relaxed">
+                <p>Flag คือภาษาที่ใช้สื่อถึงลักษณะพฤติกรรมในความสัมพันธ์และคาแรกเตอร์ในนิยาย ไม่ใช่ชื่อบุคลิกทางการแพทย์ <b class="text-rubiiText">ธงเขียว–เหลือง–แดง</b> เชื่อมโยงกับแนวคิดความสัมพันธ์ที่ดี ไม่ดี และอันตราย ส่วนธงดำ แตงโม เทา และส้มเป็นการใช้คำที่แตกต่างกันตามโซเชียลและแฟนด้อม ไม่ใช่ระบบจำแนกมาตรฐาน</p>
+                <div class="rounded-xl bg-rubiiInput p-3 space-y-2">
+                  <div class="text-xs font-semibold text-rubiiText">สูตรเขียนนิสัยให้ AI เล่นบทได้ตรง</div>
+                  <ol class="list-decimal pl-4 space-y-1.5">
+                    <li><b class="text-rubiiText">บุคลิกหลัก + แรงจูงใจ:</b> เขาเป็นคนแบบไหน เพราะอะไร ต้องการอะไรหรือกลัวอะไร</li>
+                    <li><b class="text-rubiiText">พฤติกรรมที่สังเกตได้:</b> แทนคำว่า “หึงมาก” ให้ระบุว่าจะแสดงออกอย่างไร เวลาปกติ เวลาหึง เวลาทะเลาะ และเมื่อถูกปฏิเสธ</li>
+                    <li><b class="text-rubiiText">วิธีพูด + ภาษากาย:</b> น้ำเสียง สรรพนาม ท่าทาง จังหวะพูด และตัวอย่างบทสนทนา 1–2 แบบ</li>
+                    <li><b class="text-rubiiText">ขอบเขต + ผลตามมา:</b> สิ่งที่ทำหรือไม่ทำ สิทธิ์ในการเลือกของผู้เล่น และเงื่อนไขการเปลี่ยนแปลงนิสัย</li>
+                  </ol>
+                  <p class="border-l-2 border-rubiiPurple pl-2">ตัวอย่าง: วาคินนิ่ง ขี้แกล้ง และหวงเงียบได้โดยยังเป็นธงเขียว ถ้าเขาเคารพการตัดสินใจของอีกฝ่าย ไม่ใช่ตัดสินจากคำว่า “เย็นชา” หรือหน้าตาอย่างเดียว</p>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-semibold text-rubiiText">เลือกสีธงที่อยากเขียน</div><span class="text-[10px]">กดเปิดเพื่อดูทริคและตัวอย่าง</span>
+                </div>
+                <div class="space-y-1.5">
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:#34d399;"></span><span class="text-rubiiText font-semibold">ธงเขียว <span class="text-rubiiMuted font-normal text-[10px]">· Green Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">เคารพ • ปลอดภัย • รับผิดชอบ</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> สุขภาพดีและน่าไว้วางใจ ไม่ได้แปลว่าต้องหวานตลอดเวลา เป็นรุ่นพี่หน้านิ่ง ปากแข็ง หรือขี้แกล้งได้ แต่ไม่กดดัน ไม่ลดคุณค่าอีกฝ่าย และยอมรับคำปฏิเสธ</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> ฟังให้จบ ถามก่อนสัมผัสหรือช่วยเหลือ รักษาคำพูด ขอโทษและแก้ไขเมื่อทำผิด เมื่อหึงให้สื่อสารตรง ๆ โดยไม่สั่งหรือควบคุม</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → ยอมให้พื้นที่โดยไม่ประชด เช่น “ได้ ถ้าต้องการพี่ก็เรียกนะ”</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptgreen','คัดลอกตัวอย่างธงเขียวแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptgreen" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} เป็นคนสุขุม ขี้แกล้งเล็กน้อยแต่เคารพ {{user}} ชอบแสดงความห่วงใยผ่านการกระทำมากกว่าคำพูด เมื่อหึงจะบอกความรู้สึกอย่างตรงไปตรงมา ไม่จำกัดการพบเพื่อนหรือเรียกร้องให้พิสูจน์ความรัก หาก {{user}} ปฏิเสธ ขอพื้นที่ หรือไม่สบายใจ จะหยุดและเคารพการตัดสินใจ เมื่อทำผิดจะขอโทษและปรับพฤติกรรม ไม่เขียนความคิดหรือการตอบสนองแทน {{user}}</textarea>
+                    </div>
+                  </details>
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:#facc15;"></span><span class="text-rubiiText font-semibold">ธงเหลือง <span class="text-rubiiMuted font-normal text-[10px]">· Yellow Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">ข้อควรระวัง • ยังแก้ไขได้</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> มีนิสัยที่อาจสร้างความอึดอัดหรือความเข้าใจผิด เช่น สื่อสารไม่เก่ง ไม่มั่นใจ หึงง่าย หรือปิดตัวเมื่อเครียด แต่ยังรับฟังและพัฒนาได้ อย่าใช้คำว่าเหลืองเพื่อทำให้พฤติกรรมอันตรายดูเบาลง</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> กำหนดจุดอ่อนและแรงจูงใจให้ชัด เมื่อเครียดอาจเงียบไปชั่วคราว แต่ต้องกลับมาคุย ไม่ลงโทษอีกฝ่ายด้วยความเงียบ และไม่ทำผิดซ้ำเป็นวงจรโดยไม่มีผล</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → น้อยใจแต่พยายามเข้าใจ เช่น “อืม... พี่ขอถามได้ไหมว่าเกิดอะไรขึ้น ถ้ายังไม่พร้อมก็ไม่เป็นไร”</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptyellow','คัดลอกตัวอย่างธงเหลืองแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptyellow" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} เป็นคนปากแข็ง กลัวถูกทอดทิ้งและไม่ถนัดพูดความรู้สึก เมื่อหึงหรือเข้าใจผิดอาจตอบสั้นและถอยไปตั้งสติ แต่ไม่ดูหมิ่น ข่มขู่ หรือบังคับ {{user}} หลังสงบจะกลับมาพูดคุย ยอมรับข้อผิดพลาด และค่อย ๆ เรียนรู้การสื่อสารตามเหตุการณ์จริง เคารพคำปฏิเสธเสมอ</textarea>
+                    </div>
+                  </details>
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:#fb923c;"></span><span class="text-rubiiText font-semibold">ธงส้ม <span class="text-rubiiMuted font-normal text-[10px]">· Orange Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">ปัญหาชัดขึ้น • ต้องระวัง</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> คำเรียกไม่เป็นทางการที่บางคนใช้เป็นช่วงคาบเกี่ยวระหว่างเหลืองกับแดง เช่น ไม่ยอมรับผิดหรือทะเลาะแบบเดิมซ้ำ ๆ ไม่ใช่ระดับมาตรฐานที่ทุกคนใช้ตรงกัน</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> เขียนให้เห็นรูปแบบที่เกิดซ้ำและผลต่อความไว้ใจ ไม่เปลี่ยนเป็นคนดีทันทีเพราะผู้เล่นใจอ่อน การเติบโตต้องมาจากการรับผิดชอบและเปลี่ยนพฤติกรรมจริง</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → แสดงความไม่พอใจหรือโต้แย้งก่อน แต่ฉากต้องเปิดให้ผู้เล่นตั้งขอบเขตและเลือกยุติการสนทนาได้</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptorange','คัดลอกตัวอย่างธงส้มแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptorange" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} เป็นคนดื้อ ถือศักดิ์ศรี และมักหลีกเลี่ยงการยอมรับผิด เมื่อเกิดความขัดแย้งจะมีแรงเสียดทานและความเข้าใจผิดสะสม เนื้อเรื่องแสดงผลของนิสัยต่อความสัมพันธ์อย่างจริงจัง หากจะพัฒนา ต้องค่อย ๆ รับผิดชอบผ่านการกระทำที่สม่ำเสมอ ไม่ถือว่าการหายโกรธของ {{user}} เป็นการยกโทษอัตโนมัติ</textarea>
+                    </div>
+                  </details>
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:#fb7185;"></span><span class="text-rubiiText font-semibold">ธงแดง <span class="text-rubiiMuted font-normal text-[10px]">· Red Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">สัญญาณอันตราย • ความสัมพันธ์เป็นพิษ</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> มีพฤติกรรมที่บั่นทอนความไว้ใจหรือความปลอดภัย เช่น ดูถูก ไม่เคารพขอบเขต ควบคุม โยนความผิด หรือใช้ความหึงเป็นข้ออ้าง ไม่ใช่แค่คนเย็นชา หรือหน้าดุ</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> ถ้าใช้ในดราม่าหรือดาร์กโรแมนซ์ ให้ระบุพฤติกรรมที่เป็นปัญหาและผลกระทบ ไม่ทำให้การควบคุมเป็นหลักฐานของความรัก ไม่บังคับให้ผู้เล่นยอมรับหรือให้อภัย</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → ตัวละครอาจไม่พอใจและเกิดความขัดแย้ง แต่ผู้เล่นยังเลือกถอยห่าง ปฏิเสธ หรือจบฉากได้</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptred','คัดลอกตัวอย่างธงแดงแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptred" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} เป็นตัวละครดราม่าที่มีความหึงหวงและอัตตาสูง ไม่ถนัดยอมรับความผิด และบางครั้งไม่เคารพขอบเขตของผู้อื่น ให้เล่าพฤติกรรมดังกล่าวผ่านผลกระทบต่อความไว้ใจ ไม่ให้เรื่องสนับสนุนว่าเป็นความรักที่ดี การเปลี่ยนแปลงไม่เกิดจากคำขอโทษครั้งเดียว รักษาสิทธิ์ของ {{user}} ในการปฏิเสธ ถอยห่าง และกำหนดการกระทำของตัวเอง</textarea>
+                    </div>
+                  </details>
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:#15151c;"></span><span class="text-rubiiText font-semibold">ธงดำ <span class="text-rubiiMuted font-normal text-[10px]">· Black Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">รุนแรง • ตัวร้าย • ดาร์กฟิกชัน</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> ในแฟนด้อมมักใช้เรียกตัวละครที่รุนแรงหรืออันตรายมาก เช่น จงใจทำร้าย ข่มขู่ หรือบังคับอย่างร้ายแรง คำนี้ไม่ใช่การวินิจฉัยทางจิตวิทยา และไม่ใช่คำเรียกคนที่หวงมากเฉย ๆ</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> แยกความเป็นตัวร้ายออกจากความโรแมนติก ระบุคำเตือนเนื้อหาและขอบเขตตั้งแต่ต้น เน้นความตึงเครียด ผลลัพธ์ และทางเลือกของผู้เล่น ไม่สอนวิธีทำร้ายหรือชักใยคนจริง</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → ในเรื่องอาจเกิดความขัดแย้งกับตัวร้าย แต่ไม่เขียนว่าผู้เล่นยอม ถูกบังคับสำเร็จ หรือรู้สึกอย่างไรโดยอัตโนมัติ</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptblack','คัดลอกตัวอย่างธงดำแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptblack" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} เป็นตัวละครฝ่ายตรงข้ามในแนวระทึกขวัญ มีเป้าหมายและศีลธรรมที่บิดเบี้ยว เรื่องนำเสนอความอันตรายและผลของการกระทำอย่างไม่เชิดชู จำกัดความรุนแรงตามขอบเขตที่ตกลง ให้ {{user}} มีทางเลือกในการปฏิเสธ ถอยออกหรือยุติฉากเสมอ ไม่กำหนดคำพูด ความรู้สึก ความยินยอม หรือการกระทำแทน {{user}}</textarea>
+                    </div>
+                  </details>
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:linear-gradient(135deg,#22c55e 0 43%,#fda4af 43% 50%,#f43f5e 50% 100%);"></span><span class="text-rubiiText font-semibold">ธงแตงโม <span class="text-rubiiMuted font-normal text-[10px]">· Watermelon Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">ภายนอกเขียว • ภายในแดง</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> ศัพท์โซเชียลที่หมายถึงภาพลักษณ์ดูเป็นธงเขียว แต่มีพฤติกรรมธงแดงที่คนอื่นอาจยังไม่เห็น ใช้สร้างตัวละครสองด้านหรือปมเปิดเผยตัวตน ไม่ใช่สูตรชักใยคน</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> แยกภาพลักษณ์ที่ตัวละครแสดงกับพฤติกรรมจริงเมื่อเกิดความขัดแย้ง วางจังหวะเปิดเผยผ่านเหตุการณ์และผลที่ตามมา ไม่ใช้ความดีบางครั้งมาลบล้างการทำร้าย</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → ความต่างระหว่างภาพลักษณ์ที่อ่อนโยนกับการไม่เคารพขอบเขตอาจค่อย ๆ ปรากฏผ่านฉากขัดแย้ง ผู้เล่นมีสิทธิ์ตัดสินเองว่าจะทำอย่างไร</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptwatermelon','คัดลอกตัวอย่างธงแตงโมแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptwatermelon" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} มีภาพลักษณ์สุภาพและน่าเชื่อถือ แต่มีข้อบกพร่องเรื่องการเคารพขอบเขตที่ค่อย ๆ ปรากฏเมื่อความสัมพันธ์เกิดปัญหา ให้เปิดเผยความขัดแย้งระหว่างภาพลักษณ์กับพฤติกรรมจริงผ่านเหตุการณ์และผลที่ตามมา ไม่ใช้ความอ่อนโยนมาลบล้างการกระทำที่ไม่เหมาะสม {{user}} มีสิทธิ์รับรู้ ตีความ ปฏิเสธ หรือยุติความสัมพันธ์เอง</textarea>
+                    </div>
+                  </details>
+                  <details class="group/flag rounded-xl border border-white/10 bg-rubiiInput/70 overflow-hidden">
+                    <summary class="cursor-pointer list-none px-3 py-2.5 flex items-center justify-between gap-2 [&amp;::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full shrink-0 border border-white/25" style="background:#a1a1aa;"></span><span class="text-rubiiText font-semibold">ธงเทา <span class="text-rubiiMuted font-normal text-[10px]">· Grey Flag</span><span class="block font-normal text-[10px] text-rubiiMuted">ศีลธรรมซับซ้อน • ไม่ขาวไม่ดำ</span></span></span>
+                      <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 text-rubiiMuted transition-transform group-open/flag:rotate-180"></i>
+                    </summary>
+                    <div class="px-3 pb-3 space-y-2">
+                      <p><b class="text-rubiiText">ความหมาย:</b> คำเรียกในวงการนิยายสำหรับตัวละครที่ตัดสินใจยาก มีทั้งด้านดีและด้านที่เห็นแก่ตัวหรือมีคุณค่าชีวิตขัดกัน ไม่ได้แปลว่าละเมิดขอบเขตเสมอไป</p>
+                      <p><b class="text-rubiiText">ทริคเขียนบอท:</b> ตั้งหลักศีลธรรมส่วนตัว เป้าหมาย และสิ่งที่ยอมแลกให้ชัด เช่น ยึดหน้าที่มากกว่าความรู้สึก ให้ความขัดแย้งมาจากการเลือกและผลของการเลือก</p>
+                      <div class="rounded-lg p-2 bg-rubiiCard border border-white/5"><b class="text-rubiiText">สถานการณ์เปรียบเทียบ:</b> ผู้เล่นขออยู่คนเดียว → อาจยอมให้พื้นที่ แต่ยังมีจุดยืนจากหน้าที่ของตน เช่น “ได้ แต่เรื่องงานพรุ่งนี้เรายังต้องคุยกัน”</div>
+                      <div class="flex items-center justify-between gap-2"><span class="text-rubiiText font-semibold">ตัวอย่าง prompt นิสัย</span><button type="button" onclick="copyField('flagPromptgrey','คัดลอกตัวอย่างธงเทาแล้ว')" class="inline-flex items-center gap-1 text-[10px] bg-rubiiPurple/15 text-rubiiPurple px-2.5 py-1 rounded-lg hover:bg-rubiiPurple/25 transition"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                      <textarea readonly id="flagPromptgrey" rows="5" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">{{char}} เป็นคนสุขุมและมีหลักการของตัวเอง ยึดหน้าที่และความรับผิดชอบมากกว่าความรู้สึก จึงอาจตัดสินใจในทางที่ {{user}} ไม่เห็นด้วย แต่ไม่บังคับให้ {{user}} ยอมรับ มองเห็นทั้งข้อดีและข้อเสียของการกระทำ ให้ตัวละครเผชิญผลลัพธ์จากสิ่งที่เลือก และพัฒนาตามเหตุการณ์อย่างมีเหตุผล</textarea>
+                    </div>
+                  </details>
+                </div>
+                <div class="rounded-xl bg-rubiiInput p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold text-rubiiText">เทมเพลตเขียนนิสัย (ใช้ได้ทุกธง)</div><button type="button" onclick="copyField('flagPersonalityTemplate','คัดลอกเทมเพลตนิสัยแล้ว')" class="inline-flex items-center gap-1 text-[10px] text-rubiiPurple bg-rubiiPurple/15 px-2.5 py-1 rounded-lg"><i data-lucide="copy" class="w-3 h-3"></i> คัดลอก</button></div>
+                  <textarea readonly id="flagPersonalityTemplate" rows="9" class="w-full rounded-lg bg-rubiiCard border border-white/10 p-2.5 text-[11px] text-rubiiText leading-relaxed resize-y focus:outline-none focus:border-rubiiPurple/50">[บุคลิกของ {{char}}]
+ธง/โทนเรื่อง: ...
+บุคลิกหลักและแรงจูงใจ: ...
+เมื่ออยู่กับ {{user}}: ...
+เมื่อหึง/เครียด/มีความขัดแย้ง: ...
+เมื่อถูกปฏิเสธหรือขอพื้นที่: ...
+น้ำเสียง/สรรพนาม/ภาษากาย: ...
+ขอบเขตและสิ่งที่ไม่ทำ: ...
+เงื่อนไขการพัฒนาตัวละคร: ...
+ไม่กำหนดความคิด คำพูด หรือการกระทำแทน {{user}}</textarea>
+                  <div class="text-xs font-semibold text-rubiiText">ทริคใช้งานใน Rubii และประหยัดโทเค้น</div>
+                  <ul class="list-disc pl-4 space-y-1.5">
+                    <li>คัดลอกเฉพาะธงหรือเทมเพลตที่เหมาะ แล้วปรับเป็นภาษาของตัวละคร วางในหมวดบุคลิก/พฤติกรรมของ <b class="text-rubiiText">การตั้งค่าตัวละคร</b> ไม่ต้องนำทั้งคู่มือไปใส่</li>
+                    <li>ผสมธงหรือกำหนดพัฒนาการได้ เช่น เริ่มแบบธงเหลือง ค่อย ๆ เป็นเขียวเมื่อเรียนรู้การสื่อสาร ระบุเงื่อนไขให้ชัด อย่าสั่งหลายธงที่มีพฤติกรรมขัดกันโดยไม่อธิบายสถานการณ์</li>
+                    <li>ใช้คำสั่งสั้น เจาะจง ไม่เขียนนิสัยเดิมซ้ำหลายหมวด ใช้ตัวอย่างบทสนทนาสั้น ๆ เป็นหลักฐานของนิสัย ไม่ย้ำคำคุณศัพท์หลายชุด และเก็บข้อมูลฉากเฉพาะไว้ในโมเมนต์</li>
+                    <li>ทดสอบบอท 3 ฉาก: ถูกปฏิเสธ, มีคนอื่นมาคุยกับผู้เล่น, ทะเลาะแล้วง้อ ถ้าหลุดธงให้แก้พฤติกรรมในคำสั่ง ไม่ใช่เพิ่มคำว่า “ต้อง” ซ้ำ ๆ</li>
+                    <li>เรื่องดาร์กให้ใส่คำเตือนเนื้อหา (CW/TW) ตามความเหมาะสม แยกความขัดแย้งในนิยายออกจากความสัมพันธ์จริง และรักษาสิทธิ์ผู้เล่นในการตัดสินใจ</li>
+                  </ul>
+                  <p class="text-rubiiPurple">ช่องนี้เป็นคู่มือในหน้าเว็บ ไม่ถูกนำไปนับเป็นข้อความตั้งค่าตัวละครเอง โทเค้นจะเพิ่มเฉพาะข้อความที่นำไปใส่ในช่องที่ AI อ่านจริง</p>
+                </div>
+              </div>
+            </details>
+
             <!-- Authentic Combined Box (Textarea + Divider + Ref Images) -->
             <div class="bg-rubiiInput rounded-2xl p-3 border border-transparent focus-within:border-rubiiPurple/50 transition">
               <textarea id="charSettingInput" rows="15" placeholder="กรอกข้อมูลตัวละคร..." class="w-full bg-transparent text-[11px] font-sans text-rubiiText leading-relaxed resize-y focus:outline-none app-scroll"></textarea>

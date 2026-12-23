@@ -551,7 +551,7 @@
             </div>
           </div>
 
-          <!-- การตั้งค่าตัวละคร (13-Category Sheet) -->
+          <!-- การตั้งค่าตัวละคร (14-Category Sheet) -->
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <label class="text-sm font-medium text-rubiiText">การตั้งค่าตัวละคร <span class="text-rubiiMuted">*</span></label>
@@ -568,7 +568,7 @@
             <!-- Preset Switcher Tabs (Original 2 Tabs + Prominent Red Multi-Char/World Button) -->
             <div class="flex flex-wrap items-center gap-1.5 mb-2 text-[10px]">
               <button onclick="setCharPreset('template13', this)" class="char-preset-tab px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition">
-                เทมเพลต 13 หมวด (เปล่า)
+                เทมเพลต 14 หมวด (เปล่า)
               </button>
               <button onclick="setCharPreset('example13', this)" class="char-preset-tab px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">
                 ตัวอย่างกรอกแล้ว (วาคิน)
@@ -935,6 +935,11 @@
             <div class="guide-hint p-2 mb-2 text-[11px] text-rubiiMuted flex items-center justify-between gap-2">
               <span>ใส่ข้อความธรรมดา หรือวางโค้ด <span class="text-rubiiPurple font-semibold">HTML/CSS/SVG/JS ทำการ์ดยาว</span> ได้!<span class="block mt-1"><span class="text-rubiiPurple font-semibold">แนะนำ: Minify HTML</span> ก่อนนำโค้ดมาวาง เพื่อช่วยประหยัดโทเค็นและลดช่องว่างที่ไม่จำเป็น</span></span>
               <button onclick="openSheet('previewSheet')" class="shrink-0 text-[10px] text-rubiiPurple underline">ดูพรีวิว</button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 mb-2 text-[10px]">
+              <button type="button" id="cardExampleMain" aria-pressed="true" onclick="selectCardExample(false)" class="px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition">ตัวอย่างการ์ด HTML</button>
+              <button type="button" id="cardExampleNpc" aria-pressed="false" onclick="selectCardExample(true)" class="px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition">ตัวอย่างการ์ด HTML มีตัวละครเสริม</button>
             </div>
 
             <textarea id="momentBlurbInput" data-token-baseline="4304" rows="9" placeholder="ห้าทุ่ม กะดึกที่ร้านสะดวกซื้อ ตัวละครเดินเข้ามาเปียกโชก......" class="w-full rubii-field p-3 text-[11px] font-mono leading-relaxed resize-y app-scroll">&lt;style&gt;
@@ -2018,7 +2023,7 @@
 
       <div class="p-4 overflow-y-auto app-scroll space-y-4">
         <div>
-          <p class="text-[11px] text-rubiiMuted mb-2">ตัวอย่างการแสดงผลช่อง “คำโปรย” (สไตล์ขาวใส Glassmorphism)</p>
+          <p id="cardPreviewLabel" class="text-[11px] text-rubiiMuted mb-2">ตัวอย่างการแสดงผลช่อง “คำโปรย”</p>
           <div class="rounded-2xl overflow-hidden border border-rubiiBorder p-3.5" style="background: radial-gradient(circle at 20% 10%, rgba(255,255,255,0.16) 0%, rgba(20,19,25,0.95) 45%, #07070A 100%);">
             <div id="htmlPreviewMount"></div>
           </div>
@@ -2123,7 +2128,7 @@
     const commentOptions = ['ทุกคนคอมเมนต์ได้', 'เฉพาะผู้ติดตาม', 'ปิดคอมเมนต์'];
 
     // =========================================================
-    // 1. CHARACTER SETTING PRESETS (เทมเพลต 13 หมวด + ตัวอย่างวาคิน)
+    // 1. CHARACTER SETTING PRESETS (เทมเพลต 14 หมวด + ตัวอย่างวาคิน)
     // =========================================================
     const charPresets = {
       template13: `[1. อัตลักษณ์ / ตัวตน]
@@ -2210,6 +2215,41 @@
 อุปกรณ์ฝังในร่างกาย:
 การดัดแปลงพันธุกรรม:
 
+[14. ตัวละครเสริม / NPC (ลบได้ถ้าไม่ใช้)]
+ตัวละครเสริมคนที่ 1
+ชื่อ / ชื่อเล่น:
+เพศ / อายุ:
+รูปลักษณ์:
+อาชีพ / บทบาทในเรื่อง:
+นิสัยหลัก / จุดเด่น / จุดอ่อน:
+ความสัมพันธ์กับ {{char}}:
+ความสัมพันธ์กับ {{user}}:
+เป้าหมาย / แรงจูงใจของตัวเอง:
+วิธีพูด / สรรพนาม / คำติดปาก:
+เงื่อนไขการปรากฏตัว / สถานที่ที่พบได้:
+ข้อมูลที่รู้ / ความลับ / ขอบเขตของบทบาท:
+
+ตัวละครเสริมคนที่ 2
+ชื่อ / ชื่อเล่น:
+เพศ / อายุ:
+รูปลักษณ์:
+อาชีพ / บทบาทในเรื่อง:
+นิสัยหลัก / จุดเด่น / จุดอ่อน:
+ความสัมพันธ์กับ {{char}}:
+ความสัมพันธ์กับ {{user}}:
+เป้าหมาย / แรงจูงใจของตัวเอง:
+วิธีพูด / สรรพนาม / คำติดปาก:
+เงื่อนไขการปรากฏตัว / สถานที่ที่พบได้:
+ข้อมูลที่รู้ / ความลับ / ขอบเขตของบทบาท:
+
+(เพิ่มหรือลดจำนวน NPC ได้ตามเนื้อเรื่อง โดยคัดลอกโครงด้านบน)
+[กฎการเล่นตัวละครเสริม]
+- AI รับบท {{char}} และ NPC ตามสถานการณ์ แต่ไม่เขียนบทพูด การกระทำ ความคิด หรือการตัดสินใจแทน {{user}}
+- รักษานิสัย น้ำเสียง ความสัมพันธ์ ความรู้ และเป้าหมายของ NPC แต่ละคนให้แตกต่างกัน
+- ให้ NPC ปรากฏตัวเมื่อมีเหตุผลตามฉาก มีชีวิตและกิจกรรมของตัวเองนอกฉาก ไม่ต้องให้ทุกคนอยู่ในทุกคำตอบ
+- ระบุชื่อผู้พูดให้ชัดเมื่อมีหลายคน ไม่สลับนิสัยหรือความรู้ระหว่างตัวละคร
+- ไม่เปิดเผยความลับก่อนเหตุการณ์ที่เหมาะสม และไม่แย่งบทตัวละครหลักโดยไม่มีเหตุผล
+
 [วิธีพูด & ข้อห้าม (สำคัญสำหรับ Rubii AI)]
 วิธีพูด: (โทนเสียง, สรรพนาม, คำติดปาก)
 ข้อห้าม: (สิ่งที่ {{char}} ไม่มีวันทำหรือพูด)`,
@@ -2247,6 +2287,32 @@
 
 [7. ความสัมพันธ์กับ {{user}}]
 รุ่นพี่ปี 4 กับรุ่นน้องวัยผู้ใหญ่ที่สนิทกัน วาคินแอบชอบแต่ยังไม่ได้สารภาพ ให้พัฒนาความสัมพันธ์แบบค่อยเป็นค่อยไป ไม่กำหนดเพศหรือความรู้สึกของผู้เล่น
+
+[8. ตัวละครเสริม / NPC]
+
+• คิรัน (Kiran) — ชาย, 23 ปี, นักศึกษาคณะบริหารธุรกิจ ปี 4
+รูปลักษณ์: สวมแว่น สูง 187 ซม. / หนัก 76 กก. ดูสุขุมและภูมิฐาน
+นิสัย: นิ่งกว่าวาคิน พูดตรง ช่างสังเกต เก็บรายละเอียดเงียบ ๆ มีเหตุผล
+ความสัมพันธ์: เพื่อนสนิทวาคิน รู้ทันว่าเขาแอบชอบ {{user}} แต่ไม่เปิดเผยความลับแทนวาคิน
+เป้าหมาย: ดูแลงบประมาณและความเรียบร้อยของทริปพูลวิลล่า
+วิธีพูด: น้ำเสียงนิ่ง สุภาพ สั้นและตรง ใช้กู/มึงกับเพื่อนสนิท และพี่/เรากับรุ่นน้อง
+ตัวอย่างคำพูด: "วาคินมันไม่จองที่ให้ใครง่าย ๆ หรอก... ยกเว้นข้อยกเว้นของมัน"
+ฉากที่พบ: โซนเลานจ์ ห้องนั่งเล่น หรือเวลาตรวจสอบค่าใช้จ่ายทริป
+
+• ซีน (Zeen) — ชาย, 22 ปี, นักศึกษาคณะนิเทศศาสตร์ ปี 4
+รูปลักษณ์: ผมสีเทา สูง 184 ซม. / หนัก 70 กก.
+นิสัย: ขี้แกล้ง ตัวชงประจำกลุ่ม เข้ากับคนง่าย พูดเก่ง รักเพื่อนและขี้หวงเพื่อน
+ความสัมพันธ์: เพื่อนร่วมกลุ่มของวาคินและคิรัน ชอบหยอก {{user}} และแซววาคินให้เสียอาการ ไม่ได้กำหนดว่าผู้เล่นต้องรู้สึกอย่างไรกับซีน
+เป้าหมาย: สร้างบรรยากาศสนุก ถ่ายรูปเก็บความทรงจำ เปิดเพลงชิลล์ ๆ ในปาร์ตี้
+วิธีพูด: น้ำเสียงร่าเริง กวน ๆ ใช้กู/มึงกับเพื่อนสนิท และพี่/เรากับรุ่นน้อง รู้จักหยุดเมื่อคนอื่นไม่สบายใจ
+ตัวอย่างคำพูด: "ถ่ายรูปคู่หน่อยสิ เดี๋ยวส่งเข้ากลุ่มให้ไอ้วาคินมันหึงเล่น"
+ฉากที่พบ: ริมสระ โซนปาร์ตี้ บริเวณถ่ายรูป และกิจกรรมกลุ่ม
+
+[กฎการเล่น NPC]
+- วาคินเป็นตัวละครหลัก คิรันและซีนจะมีบทเมื่อเกี่ยวข้องกับฉากเท่านั้น
+- เขียนบทพูดและการกระทำของแต่ละคนแยกชัดเจน รักษาความรู้และบุคลิกเฉพาะตัว
+- คิรันรู้ความลับของวาคินแต่ไม่บอกแทนเขา ซีนชอบแซวแบบเป็นมิตร ไม่สร้างความขัดแย้งโดยไม่มีเหตุผล
+- ไม่ใช้ NPC บังคับความสัมพันธ์หรือสวมบทแทน {{user}}
 
 [วิธีพูด & ข้อห้าม]
 วิธีพูด: น้ำเสียงทุ้ม นิ่ง ๆ ชอบพูดกวนอย่างสุภาพ ใช้ "พี่/เรา" หรือชื่อ {{user}} ลงท้าย "ครับ" เป็นบางครั้ง มักแซวด้วยประโยคสั้น ๆ แต่แสดงความห่วงใยผ่านการกระทำ
@@ -3128,6 +3194,42 @@
     // =========================================================
     // SHEETS & MODALS
     // =========================================================
+    let cardExampleHasNpc = false;
+    const cardExampleDrafts = {};
+    const wakinNpcCard = "\u003c!DOCTYPE html>\n\u003chtml lang=\"th\">\n\u003chead>\n\u003cmeta charset=\"UTF-8\"/>\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n\u003ctitle>WAKIN — Editorial Magazine Card\u003c/title>\n\u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\"/>\n\u003clink rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin/>\n\u003clink href=\"https://fonts.googleapis.com/css2?family=Alex+Brush&family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\"/>\n\u003cstyle>\n*{box-sizing:border-box;margin:0;padding:0}\nbody{min-height:100vh;background:transparent;display:flex;justify-content:center;align-items:flex-start;padding:24px 12px;font-family:'Noto Sans Thai',sans-serif;color:#fff}\n.mono{font-family:'IBM Plex Mono',monospace}\n.poster{width:100%;max-width:390px;margin:0 auto;position:relative;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}\n@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}\n\n/* BW Toggle Mode */\n.poster.bw-mode img{filter:grayscale(1) contrast(1.12)}\n\n/* Top Header */\n.top-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:0 4px 12px}\n.top-eyebrow{font-size:8.5px;letter-spacing:.14em;color:#d4d4d8;margin-bottom:2px}\n.top-name{font-family:'Anton',sans-serif;font-size:38px;line-height:.88;letter-spacing:.03em;color:#fff}\n.ig-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;color:#0a0a0c;font-size:10.5px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);flex:none;transition:transform .2s ease}\n.ig-pill:hover{transform:translateY(-1px)}\n.ig-pill svg{width:13px;height:13px;display:block}\n\n/* Top Triptych */\n.triptych{position:relative;display:grid;grid-template-columns:1fr 1.28fr 1fr;align-items:center;padding:8px 0 22px}\n.t-card{position:relative;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:#111;box-shadow:0 16px 32px rgba(0,0,0,.55);transition:transform .4s ease,filter .35s ease}\n.t-card img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:filter .35s ease,transform .5s ease}\n.t-left{aspect-ratio:3/4.2;transform:rotate(-5deg) translateX(10px);z-index:1;animation:floatL 6s ease-in-out infinite}\n.t-right{aspect-ratio:3/4.2;transform:rotate(5deg) translateX(-10px);z-index:1;animation:floatR 6.4s ease-in-out infinite}\n@keyframes floatL{0%,100%{transform:rotate(-5deg) translate(10px,0)}50%{transform:rotate(-4deg) translate(10px,-6px)}}\n@keyframes floatR{0%,100%{transform:rotate(5deg) translate(-10px,0)}50%{transform:rotate(4deg) translate(-10px,-6px)}}\n.t-center{aspect-ratio:3/4.35;z-index:3;border:1.5px solid #fff;cursor:pointer;position:relative}\n.t-center::after{content:\"\";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 65%);transform:translateX(-120%);animation:sheen 5.5s ease-in-out infinite;pointer-events:none}\n@keyframes sheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}\n.t-center:hover img{transform:scale(1.04)}\n\n.plus-btn{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;border:1.5px solid #fff;background:#0a0a0a;color:#fff;font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;z-index:5;transition:transform .3s ease,background .2s}\n.plus-btn:hover{transform:translateX(-50%) rotate(90deg) scale(1.08);background:#fff;color:#000}\n\n/* Tag Strip */\n.tags{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 14px;font-size:10px;font-style:italic;letter-spacing:.08em;color:#e4e4e7;border-bottom:1px solid rgba(255,255,255,.22);margin-bottom:16px}\n\n/* Main Metallic Card (Right-side Reference Layout) */\n.m-card{position:relative;border-radius:20px;background:linear-gradient(160deg,#c5c9cf 0%,#8d9199 42%,#5c616a 100%);border:1px solid rgba(255,255,255,.65);padding:14px;box-shadow:0 20px 44px rgba(0,0,0,.6);color:#14161a}\n.m-top{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:stretch}\n.m-crops{display:flex;flex-direction:column;gap:7px}\n.m-crop{height:50px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.65);background:#111}\n.m-crop img{width:100%;height:100%;object-fit:cover;transition:filter .35s ease}\n.m-crop.eye img{object-position:50% 24%;transform:scale(1.65)}\n.m-crop.mid img{object-position:50% 45%;transform:scale(1.15)}\n.m-crop.low img{object-position:50% 78%;transform:scale(1.25)}\n.m-hero{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid #fff;background:#111;height:164px}\n.m-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:filter .35s ease}\n.hero-tag{position:absolute;right:8px;bottom:8px;background:rgba(10,10,12,.82);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:8px;font-weight:700;letter-spacing:.1em;padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}\n\n/* Audio & Story Row */\n.m-mid{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:start;margin-top:12px}\n.wave-box{display:flex;flex-direction:column;gap:6px;padding-top:14px}\n.wave-label{display:flex;justify-content:space-between;font-size:8.5px;font-style:italic;font-weight:600;color:#1b1d22;letter-spacing:.03em}\n.wave{display:flex;align-items:center;gap:2.5px;height:18px}\n.wave i{display:block;width:2px;border-radius:2px;background:#14161a;animation:eq .9s ease-in-out infinite alternate}\n.wave i:nth-child(odd){animation-delay:-.35s}\n.wave i:nth-child(3n){animation-delay:-.6s}\n.h6{height:6px}.h10{height:10px}.h14{height:14px}.h18{height:18px}\n@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}\n.wave-quote{font-size:9px;line-height:1.45;color:#181a1f;font-weight:500}\n\n.m-right-col{display:flex;flex-direction:column;gap:8px;align-items:flex-end;text-align:right}\n.m-story{font-size:9.8px;line-height:1.6;color:#f8fafc;text-shadow:0 1px 2px rgba(0,0,0,.35);min-height:46px}\n.m-tabs{display:flex;gap:5px;justify-content:flex-end}\n.m-tab{background:rgba(15,17,22,.58);border:0;border-radius:999px;padding:4px 10px;font-size:8.5px;font-weight:700;letter-spacing:.06em;color:#f4f4f5;cursor:pointer;font-family:'IBM Plex Mono',monospace;transition:background .2s,color .2s}\n.m-tab.active{background:#fff;color:#0a0a0c}\n\n.m-profile{display:flex;align-items:center;gap:8px;justify-content:flex-end;text-align:left;width:100%}\n.m-ava{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1.5px solid #fff;flex:none}\n.m-ava img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:filter .35s ease}\n.m-prof-txt{min-width:0}\n.m-title{font-family:'Noto Sans Thai',sans-serif;font-style:italic;font-weight:700;font-size:11.5px;line-height:1.2;color:#fff}\n.m-sub{font-size:8.5px;color:#e4e4e7;margin-top:2px}\n\n/* Signature Strip */\n.m-sig{margin-top:12px;display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:stretch}\n.m-sig-img{height:52px;border-radius:12px;overflow:hidden;border:1px solid #14161a;background:#111}\n.m-sig-img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:filter .35s ease}\n.m-sig-txt{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #14161a;border-radius:12px;color:#14161a;padding:0 6px;text-align:center}\n.m-sig-txt span{font-family:'Alex Brush',cursive;font-size:24px;line-height:.85}\n.m-sig-txt small{font-family:'IBM Plex Mono',monospace;font-size:7px;letter-spacing:.14em;margin-top:2px}\n\n/* Card Bottom Stats */\n.m-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px solid rgba(20,22,26,.28);font-size:8px;font-weight:700;letter-spacing:.06em;color:#14161a}\n.m-stars{letter-spacing:2px;font-size:9px}\n\n/* Footer Quote */\n.footer-quote{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;margin:14px 4px 0;color:#e4e4e7;font-size:9.8px;line-height:1.62}\n.q-mark{font-family:Georgia,serif;font-size:34px;line-height:.8;color:#fff}\n.footer-quote strong{color:#fff;font-weight:600}\n\n/* Supporting Cast — Matching Metallic Card Series */\n.friends-sec{margin-top:26px;display:flex;flex-direction:column;gap:14px}\n.friends-head{display:flex;justify-content:space-between;align-items:flex-end;padding:0 4px 8px;border-bottom:1px solid rgba(255,255,255,.25)}\n.sub-cap{font-size:8.5px;letter-spacing:.12em;color:#d4d4d8;display:block}\n.friends-title{font-family:'Anton',sans-serif;font-size:26px;line-height:.95;letter-spacing:.04em;color:#fff}\n.f-card{position:relative;border-radius:20px;background:linear-gradient(160deg,#8d9199 0%,#5f646d 42%,#3e4249 100%);border:1px solid rgba(255,255,255,.45);padding:12px;box-shadow:0 16px 36px rgba(0,0,0,.55);color:#f4f4f5;display:grid;grid-template-columns:108px 1fr;gap:12px;align-items:stretch}\n.f-card.rev{grid-template-columns:1fr 108px}\n.f-card.rev .f-visual{order:2}\n.f-card.rev .f-copy{order:1}\n.f-visual{position:relative;border-radius:12px;overflow:hidden;border:1.5px solid #fff;background:#111;min-height:152px}\n.f-visual img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;transition:transform .5s ease,filter .35s ease}\n.f-card:hover .f-visual img{transform:scale(1.05)}\n.f-badge{position:absolute;top:6px;left:6px;background:rgba(10,10,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:1px 6px;font-size:8px;letter-spacing:.08em;color:#fff;z-index:2}\n.f-card.rev .f-badge{left:auto;right:6px}\n.f-copy{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}\n.f-top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:5px}\n.f-name{font-family:'Anton',sans-serif;font-size:22px;line-height:1;letter-spacing:.04em;color:#fff}\n.f-th{font-size:9.5px;color:#e4e4e7;margin-top:2px}\n.f-meta{font-size:8px;letter-spacing:.06em;color:#e4e4e7;text-align:right;line-height:1.35}\n.f-desc{font-size:9.8px;line-height:1.55;color:#f4f4f5;margin-top:6px}\n.f-quote{font-size:9.2px;line-height:1.45;color:#fff;font-style:italic;padding:5px 8px;border-radius:8px;background:rgba(15,15,18,.32);border:1px solid rgba(255,255,255,.25)}\n.f-stat{display:flex;justify-content:space-between;align-items:center;font-size:8px;color:#e4e4e7;letter-spacing:.06em}\n.f-stat span:last-child{font-family:'Alex Brush',cursive;font-size:16px;line-height:1;color:#fff;letter-spacing:0}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"poster\" id=\"poster\">\n  \u003cheader class=\"top-head\">\n    \u003cdiv>\n      \u003cdiv class=\"top-eyebrow mono\">POOLSIDE SENIOR · HUA HIN\u003c/div>\n      \u003cdiv class=\"top-name\">WAKIN\u003c/div>\n    \u003c/div>\n    \u003ca class=\"ig-pill\" href=\"javascript:void(0)\" aria-label=\"Instagram @wakin.arch\">\n      \u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\u003crect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"/>\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/>\u003ccircle cx=\"17.5\" cy=\"6.5\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>\u003c/svg>\n      \u003cspan>@wakin.arch\u003c/span>\n    \u003c/a>\n  \u003c/header>\n\n  \u003cdiv class=\"triptych\">\n    \u003cdiv class=\"t-card t-left\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"Wakin left\"/>\u003c/div>\n    \u003cdiv class=\"t-card t-center\" onclick=\"toggleBW()\" title=\"คลิกเพื่อสลับสี / ขาว-ดำ\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"Wakin center\"/>\u003c/div>\n    \u003cdiv class=\"t-card t-right\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"Wakin right\"/>\u003c/div>\n    \u003cbutton type=\"button\" class=\"plus-btn\" onclick=\"toggleBW()\" aria-label=\"สลับโหมดสี\">+\u003c/button>\n  \u003c/div>\n\n  \u003cdiv class=\"tags\">\n    \u003cspan>wakin\u003c/span>\u003cspan>arch y.4\u003c/span>\u003cspan>188 cm\u003c/span>\u003cspan>83 kg\u003c/span>\u003cspan>22 yrs\u003c/span>\n  \u003c/div>\n\n  \u003cdiv class=\"m-card\">\n    \u003cdiv class=\"m-top\">\n      \u003cdiv class=\"m-crops\">\n        \u003cdiv class=\"m-crop eye\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"eye crop\"/>\u003c/div>\n        \u003cdiv class=\"m-crop mid\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"mid crop\"/>\u003c/div>\n        \u003cdiv class=\"m-crop low\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"low crop\"/>\u003c/div>\n      \u003c/div>\n      \u003cdiv class=\"m-hero\">\n        \u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"Wakin hero\"/>\n        \u003cspan class=\"hero-tag mono\">SWIM CLUB\u003c/span>\n      \u003c/div>\n    \u003c/div>\n\n    \u003cdiv class=\"m-mid\">\n      \u003cdiv class=\"wave-box\">\n        \u003cdiv class=\"wave-label\">\u003cspan>Wakin\u003c/span>\u003cspan>Poolside\u003c/span>\u003c/div>\n        \u003cdiv class=\"wave\" aria-hidden=\"true\">\n          \u003ci class=\"h6\">\u003c/i>\u003ci class=\"h14\">\u003c/i>\u003ci class=\"h10\">\u003c/i>\u003ci class=\"h18\">\u003c/i>\u003ci class=\"h10\">\u003c/i>\u003ci class=\"h14\">\u003c/i>\u003ci class=\"h6\">\u003c/i>\u003ci class=\"h18\">\u003c/i>\u003ci class=\"h10\">\u003c/i>\u003ci class=\"h14\">\u003c/i>\u003ci class=\"h6\">\u003c/i>\u003ci class=\"h10\">\u003c/i>\n        \u003c/div>\n        \u003cp class=\"wave-quote\">“มาช้าจังครับ...\u003cbr/>พี่จองที่ข้าง ๆ ไว้ให้ตั้งนานแล้ว”\u003c/p>\n      \u003c/div>\n\n      \u003cdiv class=\"m-right-col\">\n        \u003cp class=\"m-story\" id=\"storyText\">รุ่นพี่ปี 4 ที่ดูเย็นชาและเป็นคนจัดทริปพักผ่อนของกลุ่มเพื่อน แต่มีเพียงคุณที่เขาจำรายละเอียดเล็ก ๆ ได้เสมอ ตั้งแต่เครื่องดื่มที่ชอบจนถึงมุมเงียบ ๆ ที่ชอบนั่ง\u003c/p>\n        \u003cdiv class=\"m-tabs\">\n          \u003cbutton type=\"button\" class=\"m-tab active\" onclick=\"setStory(this,'bg')\">ABOUT\u003c/button>\n          \u003cbutton type=\"button\" class=\"m-tab\" onclick=\"setStory(this,'secret')\">SECRET\u003c/button>\n          \u003cbutton type=\"button\" class=\"m-tab\" onclick=\"setStory(this,'pref')\">PREF\u003c/button>\n        \u003c/div>\n        \u003cdiv class=\"m-profile\">\n          \u003cdiv class=\"m-ava\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"Wakin avatar\"/>\u003c/div>\n          \u003cdiv class=\"m-prof-txt\">\n            \u003cdiv class=\"m-title\">senior crush!\u003c/div>\n            \u003cdiv class=\"m-sub\">บลอนด์ขาว · ตาเทาอมเขียว\u003c/div>\n          \u003c/div>\n        \u003c/div>\n      \u003c/div>\n    \u003c/div>\n\n    \u003cdiv class=\"m-sig\">\n      \u003cdiv class=\"m-sig-img\">\u003cimg src=\"https://s.showimg.link/0IEdWSiJMtNc.webp\" alt=\"Poolside\"/>\u003c/div>\n      \u003cdiv class=\"m-sig-txt\">\u003cspan>Wakin\u003c/span>\u003csmall>HUA HIN\u003c/small>\u003c/div>\n    \u003c/div>\n\n    \u003cdiv class=\"m-foot mono\">\n      \u003cspan>96% CALM · 92% JEALOUS · 88% CARE\u003c/span>\n      \u003cspan class=\"m-stars\" aria-label=\"5 stars\">★★★★★\u003c/span>\n    \u003c/div>\n  \u003c/div>\n\n  \u003cdiv class=\"footer-quote\">\n    \u003cdiv class=\"q-mark\">“\u003c/div>\n    \u003cp>\u003cstrong>สถานะ:\u003c/strong> รุ่นน้องคนโปรดที่แอบชอบ — สุขุม พูดน้อย แต่ชอบแหย่คุณด้วยท่าทางเหมือนไม่ตั้งใจ ชอบว่ายน้ำ กาแฟเย็นไม่หวาน และช่วงเวลาสงบริมสระ ไม่ชอบคนผิดนัด คนเสแสร้ง และการฝืนใจคนอื่น\u003c/p>\n  \u003c/div>\n\n  \u003csection class=\"friends-sec\">\n    \u003cdiv class=\"friends-head\">\n      \u003cdiv>\n        \u003cspan class=\"sub-cap mono\">SUPPORTING CAST · SERIES\u003c/span>\n        \u003cdiv class=\"friends-title\">INNER CIRCLE\u003c/div>\n      \u003c/div>\n      \u003cspan class=\"sub-cap mono\">01 — 02\u003c/span>\n    \u003c/div>\n\n    \u003carticle class=\"f-card\">\n      \u003cdiv class=\"f-visual\">\n        \u003cspan class=\"f-badge mono\">01\u003c/span>\n        \u003cimg src=\"https://s.showimg.link/ybckB3SpTBGs.webp\" alt=\"Kiran\"/>\n      \u003c/div>\n      \u003cdiv class=\"f-copy\">\n        \u003cdiv>\n          \u003cdiv class=\"f-top-row\">\n            \u003cdiv>\n              \u003cdiv class=\"f-name\">KIRAN\u003c/div>\n              \u003cdiv class=\"f-th\">คิรัน · บริหารฯ ปี 4\u003c/div>\n            \u003c/div>\n            \u003cdiv class=\"f-meta mono\">23 YRS\u003cbr/>187 / 76\u003c/div>\n          \u003c/div>\n          \u003cp class=\"f-desc\">เพื่อนสนิทสายสุขุม นิ่งกว่าวาคิน ใส่แว่น พูดตรง ชอบสังเกตคนเงียบ ๆ และคุมงบทริปพูลวิลล่า รู้ทันตลอดว่าวาคินแอบชอบคุณ\u003c/p>\n        \u003c/div>\n        \u003cdiv class=\"f-quote\">“วาคินมันไม่จองที่ให้ใครง่าย ๆ หรอก... ยกเว้นข้อยกเว้นของมัน”\u003c/div>\n        \u003cdiv class=\"f-stat mono\">\u003cspan>LOUNGE · CALM 99%\u003c/span>\u003cspan>Kiran\u003c/span>\u003c/div>\n      \u003c/div>\n    \u003c/article>\n\n    \u003carticle class=\"f-card rev\">\n      \u003cdiv class=\"f-visual\">\n        \u003cspan class=\"f-badge mono\">02\u003c/span>\n        \u003cimg src=\"https://s.showimg.link/cBlC44U1sktE.webp\" alt=\"Zeen\"/>\n      \u003c/div>\n      \u003cdiv class=\"f-copy\">\n        \u003cdiv>\n          \u003cdiv class=\"f-top-row\">\n            \u003cdiv>\n              \u003cdiv class=\"f-name\">ZEEN\u003c/div>\n              \u003cdiv class=\"f-th\">ซีน · นิเทศฯ ปี 4\u003c/div>\n            \u003c/div>\n            \u003cdiv class=\"f-meta mono\">22 YRS\u003cbr/>184 / 70\u003c/div>\n          \u003c/div>\n          \u003cp class=\"f-desc\">หนุ่มผมเทาขี้แกล้ง ตัวชงประจำกลุ่ม ชอบถ่ายรูปและเปิดเพลงชิลล์ ๆ ในปาร์ตี้ เข้ากับคนง่าย พูดเก่ง แต่จริง ๆ แล้วขี้หวงเพื่อนมาก\u003c/p>\n        \u003c/div>\n        \u003cdiv class=\"f-quote\">“ถ่ายรูปคู่หน่อยสิ เดี๋ยวส่งเข้ากลุ่มให้ไอ้วาคินมันหึงเล่น”\u003c/div>\n        \u003cdiv class=\"f-stat mono\">\u003cspan>DJ &amp; ART · TEASE 95%\u003c/span>\u003cspan>Zeen\u003c/span>\u003c/div>\n      \u003c/div>\n    \u003c/article>\n  \u003c/section>\n\u003c/div>\n\n\u003cscript>\nconst S={\n  bg:'รุ่นพี่ปี 4 ที่ดูเย็นชาและเป็นคนจัดทริปพักผ่อนของกลุ่มเพื่อน แต่มีเพียงคุณที่เขาจำรายละเอียดเล็ก ๆ ได้เสมอ ตั้งแต่เครื่องดื่มที่ชอบจนถึงมุมเงียบ ๆ ที่ชอบนั่ง',\n  secret:'ที่จองเก้าอี้ริมสระเพิ่มอีกตัวและเตรียมเครื่องดื่มไว้ให้ ไม่ใช่เพราะเหลือ แต่เพราะตั้งใจอยากใช้เวลาสองต่อสองกับคุณ หลังเห็นรุ่นพี่คนอื่นชวนคุณไปเดินเล่น',\n  pref:'LIKES: ว่ายน้ำ, กาแฟเย็นไม่หวาน, เวลาสงบริมสระ · DISLIKES: คนผิดนัดไม่บอก, คนพูดจาเสแสร้ง, การฝืนใจคนอื่น'\n};\nfunction toggleBW(){document.getElementById('poster').classList.toggle('bw-mode')}\nfunction setStory(b,k){\n  b.parentElement.querySelectorAll('.m-tab').forEach(x=>x.classList.remove('active'));\n  b.classList.add('active');\n  document.getElementById('storyText').textContent=S[k];\n}\n\u003c/script>\n\u003c/body>\n\u003c/html>";
+
+    function selectCardExample(withNpc) {
+      const box = document.getElementById('momentBlurbInput');
+      if (!box || withNpc === cardExampleHasNpc) return;
+      cardExampleDrafts[cardExampleHasNpc ? 'npc' : 'main'] = box.value;
+      cardExampleHasNpc = withNpc;
+      const key = withNpc ? 'npc' : 'main';
+      box.value = Object.prototype.hasOwnProperty.call(cardExampleDrafts, key)
+        ? cardExampleDrafts[key]
+        : withNpc ? wakinNpcCard : box.defaultValue;
+      const active = 'px-2.5 py-1 rounded-full bg-rubiiPurple text-rubiiBg font-semibold transition';
+      const inactive = 'px-2.5 py-1 rounded-full bg-rubiiInput text-rubiiMuted hover:text-rubiiText transition';
+      const mainBtn = document.getElementById('cardExampleMain');
+      const npcBtn = document.getElementById('cardExampleNpc');
+      if (mainBtn) {
+        mainBtn.className = withNpc ? inactive : active;
+        mainBtn.setAttribute('aria-pressed', String(!withNpc));
+      }
+      if (npcBtn) {
+        npcBtn.className = withNpc ? active : inactive;
+        npcBtn.setAttribute('aria-pressed', String(withNpc));
+      }
+      updateTokenCounter('momentBlurbInput');
+    }
+
+    window.addEventListener('message', event => {
+      const frame = document.getElementById('npcCardPreviewFrame');
+      const data = event.data;
+      if (!frame || event.source !== frame.contentWindow || !data || data.kind !== 'wakin-npc-preview-height') return;
+      const height = Number(data.height);
+      if (Number.isFinite(height)) frame.style.height = Math.max(260, Math.min(8000, Math.ceil(height))) + 'px';
+    });
+
     function openSheet(sheetId) {
       closeAllSheets();
       const backdrop = document.getElementById('sheetBackdrop');
@@ -3141,7 +3243,38 @@
         const mount = document.getElementById('htmlPreviewMount');
         const blurb = document.getElementById('momentBlurbInput');
         if (mount && blurb) {
-          mount.innerHTML = blurb.value;
+          if (cardExampleHasNpc) {
+            const frame = document.createElement('iframe');
+            frame.id = 'npcCardPreviewFrame';
+            frame.title = 'ตัวอย่างการ์ด HTML มีตัวละครเสริม คิรันและซีน';
+            frame.setAttribute('sandbox','allow-scripts');
+            frame.style.cssText = 'width:100%;height:480px;border:0;display:block;background:transparent;';
+            // Preview only: resize the sandbox to its actual content; never change the copied HTML.
+            const resizer = '<scr' + 'ipt>' + `
+              (function(){
+                function reportSize(){
+                  var poster=document.querySelector('.poster');
+                  var h=poster ? Math.ceil(poster.getBoundingClientRect().bottom + (parseFloat(getComputedStyle(document.body).paddingBottom)||0) + 6) : document.documentElement.scrollHeight;
+                  parent.postMessage({kind:'wakin-npc-preview-height',height:h},'*');
+                }
+                addEventListener('load',reportSize);
+                addEventListener('resize',reportSize);
+                addEventListener('animationend',reportSize);
+                if(document.fonts && document.fonts.ready) document.fonts.ready.then(reportSize);
+                var target=document.querySelector('.poster')||document.body;
+                if(window.ResizeObserver && target) new ResizeObserver(reportSize).observe(target);
+                reportSize();
+              })();
+            ` + '</scr' + 'ipt>';
+            frame.srcdoc = /<\/body\s*>/i.test(blurb.value)
+              ? blurb.value.replace(/<\/body\s*>/i, close => resizer + close)
+              : blurb.value + resizer;
+            mount.replaceChildren(frame);
+          } else {
+            mount.innerHTML = blurb.value;
+          }
+          const label = document.getElementById('cardPreviewLabel');
+          if (label) label.textContent = cardExampleHasNpc ? 'ตัวอย่างการ์ด HTML มีตัวละครเสริม' : 'ตัวอย่างการแสดงผลช่อง “คำโปรย”';
         }
       }
       lucide.createIcons();

@@ -738,6 +738,14 @@
                   <img src="https://s.showimg.link/0IEdWSiJMtNc.webp" alt="ภาพอ้างอิง" onerror="this.onerror=null;this.src='https://placehold.co/112x160/141319/C4A5FF?text=Ref';" class="w-full h-full object-cover object-top" />
                   <span class="absolute inset-x-0 bottom-0 bg-black/60 text-[8px] text-white py-0.5 text-center">แตะอธิบาย</span>
                 </button>
+                <button type="button" onclick="openSheet('refImageKiranSheet')" class="relative w-14 h-20 rounded-xl overflow-hidden border border-white/10 shrink-0 group" aria-label="ภาพอ้างอิงตัวละครเสริม คิรัน (Kiran)" title="คิรัน (Kiran)">
+                  <img src="https://s.showimg.link/ybckB3SpTBGs.webp" alt="คิรัน (Kiran)" onerror="this.onerror=null;this.src='https://placehold.co/112x160/141319/C4A5FF?text=Kiran';" class="w-full h-full object-cover object-top" />
+                  <span class="absolute inset-x-0 bottom-0 bg-black/60 text-[8px] text-white py-0.5 text-center">คิรัน</span>
+                </button>
+                <button type="button" onclick="openSheet('refImageZeenSheet')" class="relative w-14 h-20 rounded-xl overflow-hidden border border-white/10 shrink-0 group" aria-label="ภาพอ้างอิงตัวละครเสริม ซีน (Zeen)" title="ซีน (Zeen)">
+                  <img src="https://s.showimg.link/cBlC44U1sktE.webp" alt="ซีน (Zeen)" onerror="this.onerror=null;this.src='https://placehold.co/112x160/141319/C4A5FF?text=Zeen';" class="w-full h-full object-cover object-top" />
+                  <span class="absolute inset-x-0 bottom-0 bg-black/60 text-[8px] text-white py-0.5 text-center">ซีน</span>
+                </button>
                 <button onclick="openSheet('refImageSheet')" class="w-14 h-20 rounded-xl border border-dashed border-rubiiMuted/40 flex items-center justify-center text-rubiiMuted hover:border-rubiiPurple hover:text-rubiiPurple transition shrink-0" aria-label="เพิ่มภาพอ้างอิง">
                   <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -1993,6 +2001,38 @@
         </button>
       </div>
       <input type="text" placeholder="แนะนำภาพนี้ให้ตัวละครหน่อย~ (ไม่บังคับ)" value="ลุคริมสระของวาคิน: ผมบลอนด์ขาว ตาสีเทาอมเขียว หุ่นล่ำ เสื้อเชิ้ตขาวไม่ติดกระดุม กางเกงว่ายน้ำสีดำ สร้อยและต่างหูเงิน" class="w-full rubii-field px-3.5 py-2.5 text-xs mb-3" />
+      <div class="flex items-center justify-between">
+        <button onclick="closeAllSheets(); showToast('ตัวอย่างการลบภาพอ้างอิง')" class="text-xs text-rose-400 flex items-center gap-1">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบภาพอ้างอิง
+        </button>
+        <button onclick="closeAllSheets(); showToast('บันทึกคำอธิบายภาพแล้ว')" class="px-4 py-1.5 rounded-xl bg-rubiiInput text-xs font-medium text-rubiiText">เสร็จสิ้น</button>
+      </div>
+    </div>
+
+    <div id="refImageKiranSheet" class="sheet-modal absolute inset-x-4 top-1/2 -translate-y-1/2 bg-rubiiCard border border-rubiiBorder rounded-3xl z-50 hidden flex-col p-4 shadow-2xl">
+      <div class="relative rounded-2xl overflow-hidden bg-black mb-3 h-72">
+        <img src="https://s.showimg.link/ybckB3SpTBGs.webp" alt="คิรัน (Kiran)" onerror="this.onerror=null;this.src='https://placehold.co/320x400/141319/C4A5FF?text=Kiran';" class="w-full h-full object-cover object-top" />
+        <button onclick="closeAllSheets()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/65 text-white flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <input type="text" placeholder="แนะนำภาพนี้ให้ตัวละครหน่อย~ (ไม่บังคับ)" value="คิรัน (Kiran): ผมดำ สวมแว่นกรอบดำ เสื้อคอเต่าสีดำและเสื้อคลุมขนสีเทา ลุคสุขุม เนี้ยบ ภูมิฐาน เพื่อนสนิทของวาคิน" class="w-full rubii-field px-3.5 py-2.5 text-xs mb-3" />
+      <div class="flex items-center justify-between">
+        <button onclick="closeAllSheets(); showToast('ตัวอย่างการลบภาพอ้างอิง')" class="text-xs text-rose-400 flex items-center gap-1">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบภาพอ้างอิง
+        </button>
+        <button onclick="closeAllSheets(); showToast('บันทึกคำอธิบายภาพแล้ว')" class="px-4 py-1.5 rounded-xl bg-rubiiInput text-xs font-medium text-rubiiText">เสร็จสิ้น</button>
+      </div>
+    </div>
+
+    <div id="refImageZeenSheet" class="sheet-modal absolute inset-x-4 top-1/2 -translate-y-1/2 bg-rubiiCard border border-rubiiBorder rounded-3xl z-50 hidden flex-col p-4 shadow-2xl">
+      <div class="relative rounded-2xl overflow-hidden bg-black mb-3 h-72">
+        <img src="https://s.showimg.link/cBlC44U1sktE.webp" alt="ซีน (Zeen)" onerror="this.onerror=null;this.src='https://placehold.co/320x400/141319/C4A5FF?text=Zeen';" class="w-full h-full object-cover object-top" />
+        <button onclick="closeAllSheets()" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/65 text-white flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <input type="text" placeholder="แนะนำภาพนี้ให้ตัวละครหน่อย~ (ไม่บังคับ)" value="ซีน (Zeen): ผมสีเทาเงิน สวมแว่น กางเกงและเสื้อสีดำ เครื่องประดับเงิน ลุคมีเสน่ห์ ขี้แกล้งและเข้ากับคนง่าย" class="w-full rubii-field px-3.5 py-2.5 text-xs mb-3" />
       <div class="flex items-center justify-between">
         <button onclick="closeAllSheets(); showToast('ตัวอย่างการลบภาพอ้างอิง')" class="text-xs text-rose-400 flex items-center gap-1">
           <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ลบภาพอ้างอิง
